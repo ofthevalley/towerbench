@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train a bot · TowerBench</title>
+<meta name="description" content="How to train a bot for TowerBench, starting from public checkpoints.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="9" fill="#f2b01e"/>
+  <rect y="22" width="32" height="10" rx="0" fill="#e09a0a" opacity=".55"/>
+  <path d="M8 26V10h3v3h3.5v-3h3v3H21v-3h3v16Z" fill="#16245c"/>
+  <path d="M14 26v-4.2a2 2 0 0 1 4 0V26Z" fill="#f2b01e"/>
+  <rect x="11.2" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="./">Leaderboard</a><a href="about.html" aria-current="page">About</a><a href="spec.html">Technical details</a><a href="decks.html">Decks</a></nav>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">Train a bot</h1>
+
+  <p>TowerBench exists to see better bots. Our own bots are on the leaderboard, and we would like you to beat them. Everything below is free and public: the simulator, a replay dataset, our checkpoints and the code that trained them. No prior experience with training models is assumed.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>A computer with a recent NVIDIA GPU (ours had 24 GB; on a smaller card, run fewer games at once with <code>--envs</code>). Windows or Linux.</li>
+    <li>About 50 GB of free disk space while preparing the data.</li>
+    <li><a href="https://www.python.org/downloads/" rel="noopener">Python 3.12</a>, <a href="https://adoptium.net/temurin/releases/?version=21" rel="noopener">Java (JDK) 21</a> and <a href="https://git-scm.com/" rel="noopener">git</a>.</li>
+  </ul>
+
+  <h2>1. Get the environment</h2>
+  <p>The environment is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an open-source simulator. Bots on the leaderboard play crforge tag <code>v16.635.13-range-16.635.10-16.635.13</code> with game data version 16.635.8.</p>
+  <p>The simplest route is the copy of crforge inside our training code (step 2); you can also build crforge from its own repository. Either way:</p>
+  <ol>
+    <li>Follow the build instructions to build the engine and its game data tables for data version 16.635.8. crforge builds the tables on your own machine from the game's data files; they are not included in any repository.</li>
+    <li>If the build can no longer download the 16.635.8 data files, contact us (below) and we will help.</li>
+    <li>Run crforge's Python tests to check the install.</li>
+  </ol>
+
+  <h2>2. Get a starting checkpoint</h2>
+  <p>You don't have to start from zero. Our two models are public and were trained in exactly this environment (crforge observation schema 4, card and tower level 11, 20-tick command delay):</p>
+  <ul>
+    <li><b>Lily IL Nov 30</b> (<code>lily-il-20261130.pt</code>): learned by imitating top human players. A good base for your own training.</li>
+    <li><b>Lily PPO Dec 2</b> (<code>lily-ppo-20261202.pt</code>): Lily IL improved with reinforcement learning. The one to beat.</li>
+  </ul>
+  <p>Both are in the <code>checkpoints/</code> folder of the <code>lily</code> branch of <a href="https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints" rel="noopener">ofthevalley/clash-ai</a>, a fork of <a href="https://github.com/ethan-mcgee/clash-ai" rel="noopener">ethan-mcgee/clash-ai</a> (MIT). Getting the code also gets the checkpoints:</p>
+  <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
+cd clash-ai
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -e third_party/crforge/python
+python -m pip install -e ".[dev]"</code></pre>
+  <p>The repository includes its own copy of crforge (<code>third_party/crforge</code>), which is what our models were trained with; <code>docs/SETUP.md</code> shows how to build it with its tables and where the code looks for them. To load a checkpoint in Python:</p>
+  <pre><code>from clashai.model.policy import load_net
+net, meta = load_net("checkpoints/lily-ppo-20261202.pt")</code></pre>
+  <p>Play it against crforge's scripted bot to check everything works:</p>
+  <pre><code>python -m clashai.eval.scorecard --policy checkpoints/lily-ppo-20261202.pt --opponent scripted --seeds 20</code></pre>
+
+  <h2>3. Get the dataset</h2>
+  <p><a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> on Hugging Face holds 156,160 top-ladder replays (about 540 MB) on the same game data version. The repository turns them into crforge battles and training rows. Each step prints the folder name the next step takes:</p>
+  <pre><code>python -m clashai.data.download                    # download and check the dataset
+python -m clashai.data.convert --deck all --limit 30000   # replay the battles in crforge
+python -m clashai.data.label --run &lt;converted folder&gt;     # turn each battle into decisions
+python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1   # training rows</code></pre>
+  <p>Converting 30,000 replays takes about an hour on an 8-core CPU. <code>docs/DATA.md</code> explains what each step does and how accurate the conversion is.</p>
+
+  <h2>4. Imitation learning (optional)</h2>
+  <p>Imitation learning teaches a network to copy the moves human players made. It is how Lily IL was made, and a fast way to a decent bot:</p>
+  <pre><code>python -m clashai.train.bc --name my-il --rows &lt;rows folder&gt; --steps 40000</code></pre>
+  <p>Add <code>--init checkpoints/lily-il-20261130.pt</code> to continue from our model instead of starting from scratch. <code>docs/IMITATION.md</code> has our results and what mattered (more decks helped more than anything else).</p>
+
+  <h2>5. Reinforcement learning</h2>
+  <p>Reinforcement learning makes the bot play many games and shifts it toward the moves that won. The repository uses PPO, the standard algorithm for this: it plays a batch of games, scores each decision by how the game went, and nudges the network a small step toward the better decisions. A penalty keeps it close to a reference model so it doesn't forget how to play while it explores.</p>
+  <pre><code>python -m clashai.train.ppo --generalist --name my-ppo \
+    --init checkpoints/lily-ppo-20261202.pt \
+    --index dataset/&lt;labelled folder&gt;/index.jsonl --hours 8</code></pre>
+  <ul>
+    <li><code>--generalist</code> trains on every deck in the dataset, which is what TowerBench requires.</li>
+    <li><code>--init</code> is your starting checkpoint; <code>--reference</code> (default: the same) is the model it stays close to.</li>
+    <li>The run keeps the best checkpoint by its own held-out scorecard as <code>best.pt</code>, and <code>--resume</code> continues a stopped run.</li>
+    <li>Lily PPO used a learning rate of 5e-6 to 1e-5, a KL target of 0.03, self-play against its past versions in 30–50% of games, and win/loss plus a small tower-damage reward. The checkpoint's README lists every setting.</li>
+  </ul>
+
+  <h2>6. Test against ours</h2>
+  <p>Before you submit, play your checkpoint against Lily PPO, our strongest model:</p>
+  <pre><code>python -m clashai.eval.scorecard --policy runs/my-ppo/best.pt --opponent checkpoints/lily-ppo-20261202.pt --seeds 50</code></pre>
+  <p>A score above 0.5 means you are ahead on those decks. TowerBench then tests that over 200 decks and every other bot.</p>
+
+  <h2>Ideas to beat us</h2>
+  <ul>
+    <li>Train longer, on more replays: we used only 17,000 of the 156,160.</li>
+    <li>Use a bigger network, or add search that looks a few moves ahead.</li>
+    <li>Train against the deck pool on the <a href="decks.html">Decks</a> page, with every tower troop.</li>
+    <li>Or ignore all of this and build something new: any method is welcome, as long as the weights are public.</li>
+  </ul>
+
+  <h2>7. Submit</h2>
+  <p>Release your weights publicly on GitHub or Hugging Face, then message us on Discord (lilykarenina) or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>). The rules your bot will play under are on <a href="spec.html">Technical details</a>.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · TowerBench</title>
+<meta name="description" content="About TowerBench.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="9" fill="#f2b01e"/>
+  <rect y="22" width="32" height="10" rx="0" fill="#e09a0a" opacity=".55"/>
+  <path d="M8 26V10h3v3h3.5v-3h3v3H21v-3h3v16Z" fill="#16245c"/>
+  <path d="M14 26v-4.2a2 2 0 0 1 4 0V26Z" fill="#f2b01e"/>
+  <rect x="11.2" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="./">Leaderboard</a><a href="about.html" aria-current="page">About</a><a href="spec.html">Technical details</a><a href="decks.html">Decks</a></nav>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">About</h1>
+  <p>TowerBench is a fan-made leaderboard that ranks publicly released bots in one uniform environment: the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> simulator. TowerBench runs every bot on the same engine, the same game data version and the same rules, and has them play each other head to head.</p>
+
+  <h2>FAQ</h2>
+
+  <dl class="faq">
+    <dt>I want to train a bot that beats yours. How do I start?</dt>
+    <dd>Please do: our <a href="train.html">step-by-step guide</a> takes you from our public checkpoints and dataset to your first trained bot, no experience needed.</dd>
+
+    <dt>Which models are included?</dt>
+    <dd>Every publicly released model we are aware of, with weights released on GitHub or Hugging Face. If we've missed one, tell us on Discord (lilykarenina) or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</dd>
+
+    <dt>How do I submit my bot?</dt>
+    <dd>Release its weights publicly on GitHub or Hugging Face, then message us on Discord (lilykarenina) or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</dd>
+
+    <dt>What does the "!" next to a name mean?</dt>
+    <dd>The bot wasn't trained in crforge or on this game data version and plays through an adapter, so its rating may understate its real strength.</dd>
+
+    <dt>How often is the leaderboard updated?</dt>
+    <dd>Not very often: when new models are added or the engine changes.</dd>
+
+    <dt>How does the rating compare to the game's ranked medals?</dt>
+    <dd>It doesn't: the rating has no meaning in the real game and only compares the bots on this leaderboard with each other.</dd>
+
+    <dt>Are these bots stronger than human players?</dt>
+    <dd>To our knowledge, no: human players can reliably beat every current bot.</dd>
+
+    <dt>Are these bots stronger than the best closed-source bots?</dt>
+    <dd>To our knowledge, no: the best closed-source bots are stronger.</dd>
+
+    <dt>Can I see the games?</dt>
+    <dd>We don't publish the games, but contact us and we can share them.</dd>
+
+    <dt>Is the code open?</dt>
+    <dd>Yes: the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>, the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> engine and every model on the leaderboard are open.</dd>
+
+    <dt>What is the game environment?</dt>
+    <dd>It is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an independent, open-source, fan-made simulator, used as a frozen snapshot of one game data version (16.635.8).</dd>
+
+    <dt>Doesn't this violate Clash Royale's terms of service?</dt>
+    <dd>Nothing here touches the real game, and no game assets or files are distributed.</dd>
+
+    <dt>Why no single-deck specialists?</dt>
+    <dd>We want bots that are versatile, not ones optimized for a single deck.</dd>
+
+    <dt>Why can ratings reset?</dt>
+    <dd>A new engine version or deck pool starts a new leaderboard, since ratings under different setups measure different things.</dd>
+
+    <dt>What if a bot is rated unfairly?</dt>
+    <dd>Mistakes happen: a matchup or configuration may have a bug. If you think a model is rated too high or too low, tell us on Discord (lilykarenina) or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>) and we'll fix it.</dd>
+  </dl>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

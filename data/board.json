@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "preview": false,
+  "season": {
+    "name": "Leaderboard",
+    "status": "Run 1",
+    "updated": "2026-12-02",
+    "engine": "crforge",
+    "engine_tag": "v16.635.13-range-16.635.10-16.635.13",
+    "engine_commit": "1f4243c4aec474199ba83edc329b651686c350c6",
+    "engine_url": "https://github.com/voonhous/crforge",
+    "data_version": "16.635.8",
+    "card_level": 11,
+    "tower_level": 11,
+    "command_delay_ticks": 20,
+    "decision_ticks": 5,
+    "deck_pool_size": 200,
+    "games_total": 1000,
+    "pairings_total": 500,
+    "adapted_tooltip": "This model wasn't trained in this environment. It runs through an adapter and may perform worse than it would natively.",
+    "type_tooltips": {
+      "RL": "Reinforcement learning: trained by playing games against itself and other bots.",
+      "IL": "Imitation learning: trained to copy moves from recorded human games.",
+      "Scripted": "Hand-written rules, no learning."
+    }
+  },
+  "models": [
+    {
+      "id": "lily-ppo",
+      "name": "Lily PPO Dec 2",
+      "adapted": false,
+      "type": "RL",
+      "type_detail": "PPO fine-tuning on top of imitation learning",
+      "author": {
+        "name": "Liliana Xi",
+        "url": "https://github.com/ofthevalley"
+      },
+      "credit": [
+        {
+          "name": "clash-ai by ethan-mcgee",
+          "url": "https://github.com/ethan-mcgee/clash-ai",
+          "note": "Original trainer and architecture (MIT). Lily is fine-tuned on a fork of it."
+        }
+      ],
+      "checkpoint": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+      "native": "crforge",
+      "rating": 1218,
+      "games": 400,
+      "pairs": 160,
+      "opponents": 4,
+      "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+      "wins": 299,
+      "draws": 0,
+      "losses": 101,
+      "run_id": "lily-ppo-20261202"
+    },
+    {
+      "id": "royalefish-general",
+      "name": "RoyaleFish 12M",
+      "adapted": true,
+      "type": "RL",
+      "type_detail": "Imitation learning (to be confirmed with the author)",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "credit": [
+        {
+          "name": "RoyaleFish by fabiospalla9-tech",
+          "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+          "note": "Original model and training code. TowerBench wrote the adapter that lets it play in crforge."
+        }
+      ],
+      "checkpoint": "https://github.com/fabiospalla9-tech/RoyaleFish",
+      "native": "RoyaleSim",
+      "rating": 1151,
+      "games": 400,
+      "pairs": 160,
+      "opponents": 4,
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+      "wins": 262,
+      "draws": 0,
+      "losses": 138,
+      "run_id": "royalefish-b-general-12m-424k"
+    },
+    {
+      "id": "firstlight-general",
+      "name": "FirstLight General",
+      "adapted": true,
+      "type": "RL",
+      "type_detail": "Imitation learning (to be confirmed with the author)",
+      "author": {
+        "name": "Jaasssoooonnnnn",
+        "url": "https://github.com/Jaasssoooonnnnn"
+      },
+      "credit": [
+        {
+          "name": "FirstLight_CR by Jaasssoooonnnnn",
+          "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
+          "note": "Original model and training framework. TowerBench wrote the adapter that lets it play in crforge."
+        }
+      ],
+      "checkpoint": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
+      "native": "its own engine",
+      "rating": 1067,
+      "games": 400,
+      "pairs": 120,
+      "opponents": 3,
+      "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
+      "wins": 214,
+      "draws": 0,
+      "losses": 186,
+      "run_id": "firstlight-general"
+    },
+    {
+      "id": "lily-il",
+      "name": "Lily IL Nov 30",
+      "adapted": false,
+      "type": "IL",
+      "type_detail": "Imitation learning from public replays",
+      "author": {
+        "name": "Liliana Xi",
+        "url": "https://github.com/ofthevalley"
+      },
+      "credit": [
+        {
+          "name": "clash-ai by ethan-mcgee",
+          "url": "https://github.com/ethan-mcgee/clash-ai",
+          "note": "Original trainer and architecture (MIT). Lily is fine-tuned on a fork of it."
+        }
+      ],
+      "checkpoint": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+      "native": "crforge",
+      "rating": 1067,
+      "games": 400,
+      "pairs": 160,
+      "opponents": 4,
+      "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+      "wins": 214,
+      "draws": 0,
+      "losses": 186,
+      "run_id": "lily-il-20261130"
+    },
+    {
+      "id": "crforge-scripted",
+      "name": "crforge",
+      "adapted": false,
+      "reference": true,
+      "type": "Scripted",
+      "type_detail": "Hand-written rules shipped with crforge (crforge_env.ScriptedBot)",
+      "author": {
+        "name": "voonhous",
+        "url": "https://github.com/voonhous"
+      },
+      "credit": [
+        {
+          "name": "crforge by voonhous",
+          "url": "https://github.com/voonhous/crforge",
+          "note": "The simulator and its scripted reference bot (Apache-2.0)."
+        }
+      ],
+      "checkpoint": "https://github.com/voonhous/crforge",
+      "native": "crforge",
+      "rating": 496,
+      "games": 400,
+      "pairs": 120,
+      "opponents": 3,
+      "url": "https://github.com/voonhous/crforge",
+      "wins": 11,
+      "draws": 0,
+      "losses": 389,
+      "run_id": "crforge-scripted"
+    }
+  ],
+  "h2h": [
+    {
+      "a": "crforge-scripted",
+      "b": "firstlight-general",
+      "games": 100,
+      "a_wdl": [
+        3,
+        0,
+        97
+      ]
+    },
+    {
+      "a": "crforge-scripted",
+      "b": "lily-il",
+      "games": 100,
+      "a_wdl": [
+        7,
+        0,
+        93
+      ]
+    },
+    {
+      "a": "crforge-scripted",
+      "b": "lily-ppo",
+      "games": 100,
+      "a_wdl": [
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "a": "crforge-scripted",
+      "b": "royalefish-general",
+      "games": 100,
+      "a_wdl": [
+        1,
+        0,
+        99
+      ]
+    },
+    {
+      "a": "firstlight-general",
+      "b": "lily-il",
+      "games": 100,
+      "a_wdl": [
+        49,
+        0,
+        51
+      ]
+    },
+    {
+      "a": "firstlight-general",
+      "b": "lily-ppo",
+      "games": 100,
+      "a_wdl": [
+        30,
+        0,
+        70
+      ]
+    },
+    {
+      "a": "firstlight-general",
+      "b": "royalefish-general",
+      "games": 100,
+      "a_wdl": [
+        38,
+        0,
+        62
+      ]
+    },
+    {
+      "a": "lily-il",
+      "b": "lily-ppo",
+      "games": 100,
+      "a_wdl": [
+        30,
+        0,
+        70
+      ]
+    },
+    {
+      "a": "lily-il",
+      "b": "royalefish-general",
+      "games": 100,
+      "a_wdl": [
+        40,
+        0,
+        60
+      ]
+    },
+    {
+      "a": "lily-ppo",
+      "b": "royalefish-general",
+      "games": 100,
+      "a_wdl": [
+        59,
+        0,
+        41
+      ]
+    }
+  ],
+  "recent_games": []
+}

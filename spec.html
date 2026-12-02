@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical details · TowerBench</title>
+<meta name="description" content="TowerBench engine, match, rating and seed settings.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="9" fill="#f2b01e"/>
+  <rect y="22" width="32" height="10" rx="0" fill="#e09a0a" opacity=".55"/>
+  <path d="M8 26V10h3v3h3.5v-3h3v3H21v-3h3v16Z" fill="#16245c"/>
+  <path d="M14 26v-4.2a2 2 0 0 1 4 0V26Z" fill="#f2b01e"/>
+  <rect x="11.2" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="./">Leaderboard</a><a href="about.html">About</a><a href="spec.html" aria-current="page">Technical details</a><a href="decks.html">Decks</a></nav>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">Technical details</h1>
+
+  <h2>Engine</h2>
+  <ul class="spec-list">
+    <li><b>Simulator:</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code>v16.635.13-range-16.635.10-16.635.13</code>, commit <code>1f4243c</code></li>
+    <li><b>Game data:</b> 16.635.8</li>
+    <li><b>Environment:</b> <code>crforge-env 0.1.0</code></li>
+    <li><b>Observation:</b> schema 4, 7,024 int32 per seat</li>
+    <li><b>Actions:</b> 2,307</li>
+    <li><b>Determinism:</b> same seed and actions give byte-identical games</li>
+  </ul>
+
+  <h2>Matches</h2>
+  <ul class="spec-list">
+    <li><b>Mode:</b> 1v1 ladder battle</li>
+    <li><b>Schedule:</b> full round robin: every bot plays every other bot</li>
+    <li><b>Matchups per pair of bots:</b> 50</li>
+    <li><b>Decks:</b> each matchup, each bot draws a deck, with its tower troop, uniformly at random from the <a href="decks.html">200-deck pool</a></li>
+    <li><b>Deck swap:</b> each matchup is two games with the same seed; the bots swap decks and seats in the second</li>
+    <li><b>Card level:</b> 11</li>
+    <li><b>Tower troop:</b> the one that comes with each deck; all 4 are allowed</li>
+    <li><b>Tower level:</b> 11</li>
+    <li><b>Tick:</b> 50 ms</li>
+    <li><b>Decision interval:</b> 5 ticks (250 ms)</li>
+    <li><b>Command delay:</b> 20 ticks (1 s)</li>
+    <li><b>Length:</b> 180 s, then up to 120 s overtime</li>
+    <li><b>Missed deadline:</b> no action that turn</li>
+  </ul>
+
+  <h2>Rating</h2>
+  <ul class="spec-list">
+    <li><b>Model:</b> Bradley-Terry, maximum-likelihood fit over all games</li>
+    <li><b>Scale:</b> 400, base 10</li>
+    <li><b>Draw:</b> ½ win</li>
+    <li><b>Mean rating:</b> 1000</li>
+    <li><b>Refit:</b> after every run</li>
+  </ul>
+
+  <h2>Seeds</h2>
+  <ul class="spec-list">
+    <li><b>Method:</b> commit-reveal with a SHA-256 salt hash and a future drand round</li>
+    <li><b>Game seed:</b> 32-bit, from salt, drand value and game id</li>
+  </ul>
+
+  <h2>Game records</h2>
+  <ul class="spec-list">
+    <li><b>Format:</b> one JSON line per game: pins, decks, seed, actions, state hashes every 100 ticks, result</li>
+    <li><b>Replay:</b> bit for bit, without the bots</li>
+  </ul>
+
+  <h2>Adapters</h2>
+  <ul class="spec-list">
+    <li><b>May:</b> translate observations and actions; wait on unused decision turns</li>
+    <li><b>Must not:</b> add information or decisions of its own</li>
+  </ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

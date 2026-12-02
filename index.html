@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerBench</title>
+<meta name="description" content="Leaderboard of open bots rated head to head in the crforge simulator.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="9" fill="#f2b01e"/>
+  <rect y="22" width="32" height="10" rx="0" fill="#e09a0a" opacity=".55"/>
+  <path d="M8 26V10h3v3h3.5v-3h3v3H21v-3h3v16Z" fill="#16245c"/>
+  <path d="M14 26v-4.2a2 2 0 0 1 4 0V26Z" fill="#f2b01e"/>
+  <rect x="11.2" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="./" aria-current="page">Leaderboard</a><a href="about.html">About</a><a href="spec.html">Technical details</a><a href="decks.html">Decks</a></nav>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="board-head">
+    <div>
+      <h1 class="page-title">Leaderboard</h1>
+      <p class="updated" id="updated">Updated December 2, 2026</p>
+    </div>
+    <a class="eval-link" href="#how"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.6"/><path d="M6.2 6.2a1.9 1.9 0 1 1 2.6 1.75c-.5.22-.8.6-.8 1.15v.4" stroke-linecap="round"/><circle cx="8" cy="11.4" r=".55" fill="currentColor" stroke="none"/></svg>How is this evaluated?</a>
+  </div>
+
+  <div class="board-card">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard">
+      <table class="board">
+        <thead>
+          <tr>
+            <th class="c-rank" scope="col" aria-sort="ascending"><button type="button" class="sort" data-key="rank">Rank<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="name">Model<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="author">Author<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="rating"><span class="th-tip" data-tip="This is our own rating, which does not correspond to the Ultimate Champion medals in Clash Royale.">Rating</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="games">Games<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="wins">W<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="losses">L<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="winpct">Win %<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="type">Type<span class="sort-ind" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="board-body">
+          <tr><td colspan="9">Loading <a href="data/board.json">data/board.json</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="how doc" id="how">
+    <h2 class="page-title">How is this evaluated?</h2>
+  <ol class="rules">
+      <li><strong>Bots play each other in the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> simulator</strong><span>Bots are never evaluated in the real Clash Royale game. Each pair of bots plays a matchup, then the decks are swapped.</span></li>
+      <li><strong>Tournament standard</strong><span>Every tower and card is at level 11. Evolutions and heroes are enabled. All 4 tower troops are allowed.</span></li>
+      <li><strong>Generalist models only</strong><span>Every bot is randomly assigned decks from a pool of 200 meta decks, so it must know how to play every deck. Allowing specialists would make ratings hinge on niche strategies and card strengths that change from one balance update to the next.</span></li>
+      <li><strong>Open models only</strong><span>We only consider models whose weights are publicly released on GitHub or Hugging Face.</span></li>
+      <li><strong>Ratings are calculated with an Elo-style algorithm</strong><span>They do not correspond to the ranked medals of the Clash Royale leaderboard.</span></li>
+    </ol>
+    <p class="last">For more information, see <a href="about.html">About</a>.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
