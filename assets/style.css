@@ -883,19 +883,15 @@ html { scroll-behavior: smooth; }
 .board.decks thead th:first-child { background: var(--thead-bg); z-index: 3; }
 .board.decks tbody tr:nth-child(even) td:first-child { background: var(--row-alt); }
 
-/* Leaderboard columns (3 Dec): text left, numbers right, roomier header row */
-/* numbers right-aligned; their header text ends exactly at the numbers' edge (sort arrow moves to the left) */
-.board:not(.decks) .r { text-align: right; }
-.board:not(.decks) th.r button.sort { justify-content: flex-end; }
-.board:not(.decks) th.r .sort-ind { order: -1; text-align: left; }
+/* Leaderboard columns (3 Dec): original alignment, roomier header row and cells */
 .board:not(.decks) th button.sort { padding: 10px 14px; gap: 4px; }
 .board:not(.decks) td { padding-left: 14px; padding-right: 14px; }
 @media (max-width: 640px) {
-  .board:not(.decks) { --rank-w: 58px; }
+  .board:not(.decks) { --rank-w: 52px; }
   .board:not(.decks) th button.sort { padding: 10px 10px; }
-  .board:not(.decks) th.c-rank button.sort { padding: 10px 10px; justify-content: flex-start; }
+  .board:not(.decks) th.c-rank button.sort { padding: 10px 4px; justify-content: center; }
   .board:not(.decks) td { padding-left: 10px; padding-right: 10px; }
-  .board:not(.decks) td.c-rank { text-align: left; padding-left: 10px; padding-right: 10px; }
+  .board:not(.decks) td.c-rank { padding-left: 4px; padding-right: 4px; }
 }
 
 /* smallest phones (or ~360 px phones with larger text): keep the header on one row */
