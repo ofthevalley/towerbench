@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerBench</title>
+<meta name="description" content="开源对战 AI 排行榜：所有 AI 在 crforge 模拟器中两两对战并评分。">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=a23baf79">
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">预览</span>并非真实结果。</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench 首页"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="主导航"><a href="about.html">关于</a><a href="./" aria-current="page">排行榜</a><a href="getstarted.html">快速开始</a><a href="spec.html">规则</a><a href="decks.html">卡组</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="切换主题">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="加入我们的 Discord 服务器" title="加入我们的 Discord 服务器"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="board-head">
+    <h1 class="page-title">排行榜</h1>
+    <p class="updated" id="updated">更新于 2026年12月3日</p>
+  </div>
+
+  <div class="board-card">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="排行榜">
+      <table class="board">
+        <thead>
+          <tr>
+            <th class="c-rank" scope="col" aria-sort="ascending"><button type="button" class="sort" data-key="rank">排名<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="c-model" scope="col" aria-sort="none"><button type="button" class="sort" data-key="name">模型<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r c-rating" scope="col" aria-sort="none"><button type="button" class="sort" data-key="rating"><span class="th-tip" data-tip="TowerBench 自有评分，与皇室战争天梯的奖牌数无关。">评分</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="winpct">胜率<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="wl">胜 / 负<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="games">对局数<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="author">作者<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="released"><span class="th-tip" data-tip="模型权重的发布日期。">发布日期</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="base"><span class="th-tip" data-tip="本模型基于该模型的权重微调而来。">上游</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="board-body">
+          <tr><td colspan="9">正在加载 <a href="../data/board.json">data/board.json</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="how doc" id="how">
+    <h2 class="page-title">评分是怎么计算的？</h2>
+  <ol class="rules">
+      <li><strong>AI 之间在 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 模拟器里对战</strong><span>所有评测均在模拟器中进行，并非正式 CR 服务器。每两个 AI 打一组对局，然后交换卡组再打。</span></li>
+      <li><strong>锦标赛标准</strong><span>所有防御塔和卡牌均为 11 级，可使用觉醒和精英，4 种皇家塔部队均可选择。</span></li>
+      <li><strong>仅限通用 AI</strong><span>每个 AI 都会从 200 套主流卡组中随机分配卡组，因此必须每套都会打。如果允许只擅长某套卡组的专精 AI 参加，排名就会取决于冷门打法和卡牌强度，而这些会随每次平衡调整而变化。以后我们可能会单独设立专精榜。</span></li>
+      <li><strong>仅限开源模型</strong><span>只收录在 GitHub 或 Hugging Face 上公开权重的模型。如果你想让你的模型上榜，请先将其权重公开。</span></li>
+      <li><strong>评分采用类 Elo 算法</strong><span>评分与皇室战争天梯的奖牌数无关。我们的模型 Lily's IL 作为基准，评分固定为 1000。</span></li>
+    </ol>
+  </section>
+
+  <section class="how doc" id="use">
+    <h2 class="page-title">如何在游戏中使用这些 AI？</h2>
+    <p>这些 AI 并不用于正式游戏。</p>
+  </section>
+
+  <section class="how doc" id="run">
+    <h2 class="page-title">如何下载模型并在本地运行？</h2>
+    <p>见快速开始：下载<a href="getstarted.html#simulator">模拟器</a>和<a href="getstarted.html#models">模型</a>。</p>
+  </section>
+
+  <section class="how doc" id="train">
+    <h2 class="page-title">如何训练自己的 AI？</h2>
+    <p>见快速开始中的<a href="getstarted.html#train">如何训练模型？</a></p>
+  </section>
+
+  <section class="how doc" id="submit">
+    <h2 class="page-title">我训练出了比你们都强的 AI。</h2>
+    <p>太好了！如果你想上榜，请先在 GitHub 或 Hugging Face 公开权重，再在我们 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>的 #submissions 频道发布，或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）联系我们。</p>
+    <p class="last">更多信息见<a href="about.html">关于</a>页面。</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
+</footer>
+<script src="../assets/app.js?v=b2cc7043" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

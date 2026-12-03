@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · TowerBench</title>
+<meta name="description" content="How to download the simulator and the models, run a model, play against one, train one and submit it.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/getstarted.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/getstarted.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/getstarted.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=a23baf79">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="./">Leaderboard</a><a href="getstarted.html" aria-current="page">Get started</a><a href="spec.html">Rules</a><a href="decks.html">Decks</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">English</span><span class="lang-short">EN</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Language"><li><a href="getstarted.html" hreflang="en" lang="en" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="zh/getstarted.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="Join our Discord server" title="Join our Discord server"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">Get started</h1>
+
+  <h2 id="simulator">How do I download the simulator?</h2>
+  <p>The simulator is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an open-source project under the Apache-2.0 license. Bots play crforge tag <code>v16.635.13-range-16.635.10-16.635.13</code> with game data version 16.635.8.</p>
+  <p>It needs <a href="https://adoptium.net/temurin/releases/?version=21" rel="noopener">Java (JDK) 21</a>. It builds the game tables on your own machine from the game's files, which are not in any repository. The steps are in crforge's <a href="https://github.com/voonhous/crforge#readme" rel="noopener">README</a>.</p>
+  <p>crforge also has a desktop app where you can play a battle by hand and watch replays.</p>
+
+  <h2 id="models">How do I download the models?</h2>
+  <p>Click a model's name on the <a href="./">leaderboard</a>. It takes you to the model's GitHub or Hugging Face page, where you can download the weights.</p>
+  <p>Models marked "!" were trained in other simulators. Their own repositories explain how to run them.</p>
+
+  <h2 id="run">How do I run a model locally?</h2>
+  <p>Each model's repository says how to load it. For a model trained with <a href="https://github.com/ofthevalley/clash-ai/tree/lily" rel="noopener">clash-ai</a>, install the code with its copy of crforge:</p>
+  <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
+cd clash-ai
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -e third_party/crforge/python
+python -m pip install -e ".[dev]"</code></pre>
+  <p><code>docs/SETUP.md</code> in the repository shows how to build crforge's tables. To load a checkpoint in Python:</p>
+  <pre><code>from clashai.model.policy import load_net
+net, meta = load_net("&lt;model&gt;.pt")</code></pre>
+  <p>Play it against crforge's scripted bot:</p>
+  <pre><code>python -m clashai.eval.scorecard --policy &lt;model&gt;.pt --opponent scripted --seeds 20</code></pre>
+
+  <h2 id="play">How do I play against a model locally?</h2>
+  <p>Export the model to ONNX:</p>
+  <pre><code>python -m pip install -e ".[export]"
+python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.onnx</code></pre>
+  <p>Then run crforge's desktop app from the crforge folder (<code>third_party/crforge</code>):</p>
+  <pre><code>./gradlew :desktop:run --args="--model &lt;full path to model.onnx&gt; --level 11"</code></pre>
+  <p>The desktop app plays at level 16 unless you pass <code>--level</code>. TowerBench uses level 11.</p>
+
+  <h2 id="versus">How do I pit two models against each other?</h2>
+  <p>For two models trained with clash-ai, give one as the policy and the other as the opponent:</p>
+  <pre><code>python -m clashai.eval.scorecard --policy &lt;model A&gt;.pt --opponent &lt;model B&gt;.pt --seeds 20</code></pre>
+  <p>It prints model A's score; above 0.5 means A won more. To run a full round robin the way TowerBench does, use the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>.</p>
+
+  <h2 id="watch">How do I watch two models play?</h2>
+  <p>crforge's desktop app plays replay files: see <a href="https://github.com/voonhous/crforge#watching-a-replay" rel="noopener">Watching a replay</a> in its README. A battle played in crforge's Python environment can be saved as a replay file and opened there.</p>
+
+  <h2 id="train">How do I train a model?</h2>
+  <p>Imitation learning trains a network to copy the moves human players made. Reinforcement learning then has it play many games and shifts it toward the moves that won.</p>
+  <p>You can start from our checkpoints instead of from zero. One of the replay datasets is <a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> on Hugging Face. You need a computer with an NVIDIA GPU.</p>
+  <p>The <a href="train.html">step-by-step training guide</a> covers every step.</p>
+
+  <h2 id="port">How do I port a model from another simulator?</h2>
+  <p>Write an adapter that sits between crforge and your model:</p>
+  <ul>
+    <li>Turn crforge's observation into the input your model expects: card names, unit positions, elixir, the cards in hand and the tower troops.</li>
+    <li>Turn your model's output back into a crforge action: the card or ability, and the tile to play it on.</li>
+    <li>Check the timing: one decision every 5 ticks (250 ms), plays landing 20 ticks (1 s) after they are made, and cards and towers at level 11.</li>
+    <li>Check evolutions, heroes and champions, which simulators often handle differently.</li>
+  </ul>
+  <p>Every simulator gets the game's physics slightly differently: unit speeds, ranges, targeting and timing. A model that only runs through an adapter keeps the habits of its old simulator and is marked "!" on the leaderboard.</p>
+  <p>A short fine-tuning run in crforge usually fixes most of this. Continue training from your model for a while, with imitation learning on replays converted to crforge or a short reinforcement learning run that stays close to the original model. The <a href="train.html">training guide</a> shows both. The fine-tuned model is a new model: list your original as its upstream when you submit it.</p>
+
+  <h2 id="submit">I have trained a stronger bot than all of you.</h2>
+  <p>Great! If you want to get on the leaderboard, first release its weights publicly on GitHub or Hugging Face. It must be a generalist that can play any deck. Then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js?v=b2cc7043" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

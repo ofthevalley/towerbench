@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练 AI · TowerBench</title>
+<meta name="description" content="从公开的 checkpoint 出发，为 TowerBench 训练一个对战 AI。">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/train.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/train.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/train.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=a23baf79">
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">预览</span>并非真实结果。</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench 首页"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="主导航"><a href="about.html">关于</a><a href="./">排行榜</a><a href="getstarted.html" aria-current="page">快速开始</a><a href="spec.html">规则</a><a href="decks.html">卡组</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../train.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="train.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="切换主题">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="加入我们的 Discord 服务器" title="加入我们的 Discord 服务器"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">训练 AI</h1>
+
+  <p>我们做 TowerBench，是希望看到更强的 AI。我们自己的 AI 也在榜上，欢迎你来超越它们。下面用到的一切都免费公开：模拟器、回放数据集、我们的 checkpoint 以及训练代码。即使没有训练模型的经验，也可以照着步骤完成。</p>
+
+  <h2>准备工作</h2>
+  <ul>
+    <li>一台配有较新 NVIDIA 显卡的电脑（我们使用 24 GB 显存；显存较小时可用 <code>--envs</code> 减少并行对局数）。Windows 和 Linux 均可。</li>
+    <li>准备数据时需要约 50 GB 可用磁盘空间。</li>
+    <li><a href="https://www.python.org/downloads/" rel="noopener">Python 3.12</a>、<a href="https://adoptium.net/temurin/releases/?version=21" rel="noopener">Java (JDK) 21</a> 和 <a href="https://git-scm.com/" rel="noopener">git</a>。</li>
+  </ul>
+
+  <h2>1. 搭建环境</h2>
+  <p>环境是开源模拟器 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>。榜上的 AI 使用 crforge 的 tag <code>v16.635.13-range-16.635.10-16.635.13</code>，游戏数据版本为 16.635.8。</p>
+  <p>最简单的方式是使用训练代码中自带的 crforge（见第 2 步），也可以从 crforge 官方仓库构建。无论哪种方式：</p>
+  <ol>
+    <li>按照构建说明，为数据版本 16.635.8 构建引擎和游戏数据表。数据表由 crforge 在你本地用游戏数据文件生成，不包含在任何代码仓库中。</li>
+    <li>如果已无法下载 16.635.8 的数据文件，请联系我们（联系方式见文末），我们会提供帮助。</li>
+    <li>运行 crforge 的 Python 测试，确认安装无误。</li>
+  </ol>
+
+  <h2>2. 下载初始 checkpoint</h2>
+  <p>你不必从零开始。我们的两个模型均已公开，且都是在该环境中训练的（crforge 观测 schema 4，卡牌和防御塔 11 级，指令延迟 20 tick）：</p>
+  <ul>
+    <li><b>Lily's IL</b>（<code>lily-il-20261130.pt</code>）：模仿顶尖人类玩家训练而成，适合作为你训练的起点。</li>
+    <li><b>Lily's PPO</b>（<code>lily-ppo-20261202.pt</code>）：在 Lily's IL 的基础上经强化学习进一步提升，是你需要超越的目标。</li>
+  </ul>
+  <p>两个模型都位于 <a href="https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints" rel="noopener">ofthevalley/clash-ai</a> 仓库 <code>lily</code> 分支的 <code>checkpoints/</code> 目录中。该仓库 fork 自 <a href="https://github.com/ethan-mcgee/clash-ai" rel="noopener">ethan-mcgee/clash-ai</a>（MIT 许可证），克隆后即可获得 checkpoint：</p>
+  <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
+cd clash-ai
+python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -e third_party/crforge/python
+python -m pip install -e ".[dev]"</code></pre>
+  <p>仓库自带一份 crforge（<code>third_party/crforge</code>），我们的模型就是用它训练的。如何构建 crforge 及数据表、代码从何处读取数据表，见 <code>docs/SETUP.md</code>。在 Python 中加载 checkpoint：</p>
+  <pre><code>from clashai.model.policy import load_net
+net, meta = load_net("checkpoints/lily-ppo-20261202.pt")</code></pre>
+  <p>让它与 crforge 自带的脚本 AI 对战几局，确认一切正常：</p>
+  <pre><code>python -m clashai.eval.scorecard --policy checkpoints/lily-ppo-20261202.pt --opponent scripted --seeds 20</code></pre>
+
+  <h2>3. 下载数据集</h2>
+  <p>Hugging Face 上的 <a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> 收录了 156,160 局天梯高杯段回放（约 540 MB），游戏数据版本与本榜相同。仓库中的脚本会将其转换为 crforge 对局和训练样本，每一步都会输出下一步所需的目录名：</p>
+  <pre><code>python -m clashai.data.download                    # download and check the dataset
+python -m clashai.data.convert --deck all --limit 30000   # replay the battles in crforge
+python -m clashai.data.label --run &lt;converted folder&gt;     # turn each battle into decisions
+python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1   # training rows</code></pre>
+  <p>在 8 核 CPU 上转换 30,000 局回放约需一小时。各步骤的具体作用及转换精度，见 <code>docs/DATA.md</code>。</p>
+
+  <h2>4. 模仿学习（可选）</h2>
+  <p>模仿学习让网络模仿人类玩家的出牌。Lily's IL 就是这样训练出来的，这也是快速得到一个不错 AI 的方法：</p>
+  <pre><code>python -m clashai.train.bc --name my-il --rows &lt;rows folder&gt; --steps 40000</code></pre>
+  <p>加上 <code>--init checkpoints/lily-il-20261130.pt</code> 就能在我们的模型上微调，而不必从头训练。我们的实验结果和影响效果的关键因素见 <code>docs/IMITATION.md</code>（其中最重要的一点：训练用的卡组越多，效果越好）。</p>
+
+  <h2>5. 强化学习</h2>
+  <p>强化学习让 AI 进行大量对局，并朝着更容易获胜的打法调整。仓库使用的是 PPO，这是此类任务的标准算法：先进行一批对局，根据结果为每个决策打分，再将网络朝更优决策的方向小幅更新。另有一个惩罚项约束模型不偏离参考模型太远，以免在探索过程中丢掉原有的能力。</p>
+  <pre><code>python -m clashai.train.ppo --generalist --name my-ppo \
+    --init checkpoints/lily-ppo-20261202.pt \
+    --index dataset/&lt;labelled folder&gt;/index.jsonl --hours 8</code></pre>
+  <ul>
+    <li><code>--generalist</code> 表示使用数据集中的所有卡组训练，这是 TowerBench 的要求。</li>
+    <li><code>--init</code> 指定初始 checkpoint；<code>--reference</code> 指定需要保持接近的参考模型，默认与初始 checkpoint 相同。</li>
+    <li>训练过程中会根据内置的留出集 scorecard 将最佳 checkpoint 保存为 <code>best.pt</code>；中断后可用 <code>--resume</code> 继续训练。</li>
+    <li>Lily's PPO 的训练设置：学习率 5e-6 至 1e-5，KL 目标 0.03，30–50% 的对局与自身历史版本自我对弈，奖励为胜负结果加少量防御塔伤害。完整设置见 checkpoint 的 README。</li>
+  </ul>
+
+  <h2>6. 与我们的模型对比</h2>
+  <p>提交前，先让你的 checkpoint 与我们最强的模型 Lily's PPO 对战：</p>
+  <pre><code>python -m clashai.eval.scorecard --policy runs/my-ppo/best.pt --opponent checkpoints/lily-ppo-20261202.pt --seeds 50</code></pre>
+  <p>得分高于 0.5 说明你在这些卡组上占优。TowerBench 会用全部 200 套卡组、与榜上所有 AI 对战来验证这一结果。</p>
+
+  <h2>超越我们的思路</h2>
+  <ul>
+    <li>训练更久，使用更多回放：156,160 局中我们只用了 17,000 局。</li>
+    <li>使用更大的网络，或加入能向前多看几步的搜索。</li>
+    <li>使用<a href="decks.html">卡组</a>页面中的卡组池训练，覆盖全部皇家塔部队。</li>
+    <li>也可以另辟蹊径：任何方法都欢迎，只要公开权重。</li>
+  </ul>
+
+  <h2>7. 提交</h2>
+  <p>在 GitHub 或 Hugging Face 公开你的权重，然后在我们 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>的 #submissions 频道发布，或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）联系我们。</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
+</footer>
+<script src="../assets/app.js?v=b2cc7043" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

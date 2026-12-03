@@ -6,12 +6,14 @@
 <title>Train a bot · TowerBench</title>
 <meta name="description" content="How to train a bot for TowerBench, starting from public checkpoints.">
 <meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/train.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/train.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/train.html">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=a23baf79">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,18 +21,19 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-  <rect width="32" height="32" rx="9" fill="#f2b01e"/>
-  <rect y="22" width="32" height="10" rx="0" fill="#e09a0a" opacity=".55"/>
-  <path d="M8 26V10h3v3h3.5v-3h3v3H21v-3h3v16Z" fill="#16245c"/>
-  <path d="M14 26v-4.2a2 2 0 0 1 4 0V26Z" fill="#f2b01e"/>
-  <rect x="11.2" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
-  <rect x="18.6" y="15.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="Main"><a href="./">Leaderboard</a><a href="about.html" aria-current="page">About</a><a href="spec.html">Technical details</a><a href="decks.html">Decks</a></nav>
+    <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="./">Leaderboard</a><a href="getstarted.html" aria-current="page">Get started</a><a href="spec.html">Rules</a><a href="decks.html">Decks</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">English</span><span class="lang-short">EN</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Language"><li><a href="train.html" hreflang="en" lang="en" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="zh/train.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
     </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="Join our Discord server" title="Join our Discord server"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
   </div>
 </header>
 <main id="main">
@@ -58,8 +61,8 @@
   <h2>2. Get a starting checkpoint</h2>
   <p>You don't have to start from zero. Our two models are public and were trained in exactly this environment (crforge observation schema 4, card and tower level 11, 20-tick command delay):</p>
   <ul>
-    <li><b>Lily IL Nov 30</b> (<code>lily-il-20261130.pt</code>): learned by imitating top human players. A good base for your own training.</li>
-    <li><b>Lily PPO Dec 2</b> (<code>lily-ppo-20261202.pt</code>): Lily IL improved with reinforcement learning. The one to beat.</li>
+    <li><b>Lily's IL</b> (<code>lily-il-20261130.pt</code>): learned by imitating top human players. A good base for your own training.</li>
+    <li><b>Lily's PPO</b> (<code>lily-ppo-20261202.pt</code>): Lily's IL improved with reinforcement learning. The one to beat.</li>
   </ul>
   <p>Both are in the <code>checkpoints/</code> folder of the <code>lily</code> branch of <a href="https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints" rel="noopener">ofthevalley/clash-ai</a>, a fork of <a href="https://github.com/ethan-mcgee/clash-ai" rel="noopener">ethan-mcgee/clash-ai</a> (MIT). Getting the code also gets the checkpoints:</p>
   <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
@@ -82,7 +85,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
   <p>Converting 30,000 replays takes about an hour on an 8-core CPU. <code>docs/DATA.md</code> explains what each step does and how accurate the conversion is.</p>
 
   <h2>4. Imitation learning (optional)</h2>
-  <p>Imitation learning teaches a network to copy the moves human players made. It is how Lily IL was made, and a fast way to a decent bot:</p>
+  <p>Imitation learning teaches a network to copy the moves human players made. It is how Lily's IL was made, and a fast way to a decent bot:</p>
   <pre><code>python -m clashai.train.bc --name my-il --rows &lt;rows folder&gt; --steps 40000</code></pre>
   <p>Add <code>--init checkpoints/lily-il-20261130.pt</code> to continue from our model instead of starting from scratch. <code>docs/IMITATION.md</code> has our results and what mattered (more decks helped more than anything else).</p>
 
@@ -95,11 +98,11 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
     <li><code>--generalist</code> trains on every deck in the dataset, which is what TowerBench requires.</li>
     <li><code>--init</code> is your starting checkpoint; <code>--reference</code> (default: the same) is the model it stays close to.</li>
     <li>The run keeps the best checkpoint by its own held-out scorecard as <code>best.pt</code>, and <code>--resume</code> continues a stopped run.</li>
-    <li>Lily PPO used a learning rate of 5e-6 to 1e-5, a KL target of 0.03, self-play against its past versions in 30–50% of games, and win/loss plus a small tower-damage reward. The checkpoint's README lists every setting.</li>
+    <li>Lily's PPO used a learning rate of 5e-6 to 1e-5, a KL target of 0.03, self-play against its past versions in 30–50% of games, and win/loss plus a small tower-damage reward. The checkpoint's README lists every setting.</li>
   </ul>
 
   <h2>6. Test against ours</h2>
-  <p>Before you submit, play your checkpoint against Lily PPO, our strongest model:</p>
+  <p>Before you submit, play your checkpoint against Lily's PPO, our strongest model:</p>
   <pre><code>python -m clashai.eval.scorecard --policy runs/my-ppo/best.pt --opponent checkpoints/lily-ppo-20261202.pt --seeds 50</code></pre>
   <p>A score above 0.5 means you are ahead on those decks. TowerBench then tests that over 200 decks and every other bot.</p>
 
@@ -112,12 +115,13 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
   </ul>
 
   <h2>7. Submit</h2>
-  <p>Release your weights publicly on GitHub or Hugging Face, then message us on Discord (lilykarenina) or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>). The rules your bot will play under are on <a href="spec.html">Technical details</a>.</p>
+  <p>Release your weights publicly on GitHub or Hugging Face, then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
 </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p>TowerBench is not affiliated with or endorsed by Supercell.</p></div>
+  <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=b2cc7043" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

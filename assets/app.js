@@ -4,6 +4,12 @@
 
   /* ---------- theme ---------- */
   var root = document.documentElement;
+  /* language: Chinese pages live in zh/ and set <html lang="zh-CN"> */
+  var ZH = /^zh/i.test(root.lang || "");
+  function T(en, zh) { return ZH ? zh : en; }
+  /* site root, from this script's own URL (assets/app.js), so data paths work from zh/ too */
+  var BASE = "";
+  try { BASE = new URL("../", document.currentScript.src).href; } catch (err) { /* keep page-relative */ }
   function currentTheme() {
     var t = root.getAttribute("data-theme");
     if (t) return t;
@@ -13,8 +19,9 @@
     var btn = document.querySelector(".theme-btn");
     if (!btn) return;
     var next = currentTheme() === "dark" ? "light" : "dark";
-    btn.setAttribute("aria-label", "Switch to " + next + " theme");
-    btn.setAttribute("title", "Switch to " + next + " theme");
+    var label = T("Switch to " + next + " theme", next === "dark" ? "切换到深色主题" : "切换到浅色主题");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
   }
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest(".theme-btn");
@@ -96,18 +103,15 @@
     return t;
   }
   var ADAPTED_TIP = "This model wasn't trained in this environment. It runs through an adapter and may perform worse than it would natively.";
+  var ADAPTED_TIP_ZH = "该模型并非在当前环境中训练，需通过适配器运行，表现可能不及其原环境。";
   function adaptedMark() {
-    var t = esc((BOARD && BOARD.season && BOARD.season.adapted_tooltip) || ADAPTED_TIP);
+    var s = (BOARD && BOARD.season) || {};
+    var t = esc(ZH ? (s.adapted_tooltip_zh || ADAPTED_TIP_ZH) : (s.adapted_tooltip || ADAPTED_TIP));
     return '<span class="adapted-mark" tabindex="0" role="img" aria-label="' + t + '" data-tip="' + t + '">!</span>';
   }
   function displayName(m) { return esc(m.name) + (m.adapted ? " " + adaptedMark() : ""); }
 
   /* ---------- board ---------- */
-  var TYPE_TIPS = {
-    RL: "Reinforcement learning: trained by playing games against itself and other bots.",
-    IL: "Imitation learning: trained to copy moves from recorded human games.",
-    Scripted: "Hand-written rules, no learning."
-  };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function shortDate(iso) {
     var p = String(iso).split("-");
@@ -116,29 +120,35 @@
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function longDate(iso) {
     var p = String(iso).split("-");
+    if (ZH && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
     return p.length === 3 ? MONTHS_LONG[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
-  function typeCell(t, board) {
-    var tips = (board.season && board.season.type_tooltips) || TYPE_TIPS;
-    var tip = esc(tips[t] || "");
-    return '<span class="type-tip" tabindex="0" role="note" aria-label="' + esc(t) + ". " + tip + '" data-tip="' + tip + '">' + esc(t) + "</span>";
+  function medDate(iso) {
+    var p = String(iso).split("-");
+    if (ZH && p.length === 3) return p[0] + "-" + p[1] + "-" + p[2];
+    return p.length === 3 ? MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
   /* sorting: every column, both ways. The rank number always follows the rating. */
   var SORT = { key: "rank", dir: 1 };
-  var TEXT_KEYS = { rank: 1, name: 1, author: 1, type: 1 };
+  var TEXT_KEYS = { rank: 1, name: 1, author: 1, base: 1 };
   function sortValue(m, key) {
     switch (key) {
       case "rank": return m._rank;
       case "name": return m.name.toLowerCase();
       case "author": return m.author.name.toLowerCase();
+      case "base": return m._base ? m._base.name.toLowerCase() : "~";
+      case "released": return m.released || "";
+      case "wl": return m.wins;
       case "winpct": return m.games ? m.wins / m.games : -1;
-      case "type": return String(m.type).toLowerCase();
       default: return +m[key];
     }
   }
   function renderBoard(board) {
     var body = $("#board-body");
     if (!body) return;
+    var byId = {};
+    board.models.forEach(function (m) { byId[m.id] = m; });
+    board.models.forEach(function (m) { m._base = m.base_model ? byId[m.base_model] || { name: m.base_model, url: "" } : null; });
     var ranked = board.models.slice().sort(function (a, b) { return b.rating - a.rating; });
     ranked.forEach(function (m, i) { m._rank = (i > 0 && m.rating === ranked[i - 1].rating) ? ranked[i - 1]._rank : i + 1; });
     var models = ranked.slice().sort(function (a, b) {
@@ -152,14 +162,14 @@
       var pct = m.games ? (100 * m.wins / m.games).toFixed(1) : "–";
       return "<tr>" +
         '<td class="c-rank"><span class="rank r' + rank + '">' + rank + "</span></td>" +
-        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" rel="noopener">' + esc(m.name) + "</a>" + (m.adapted ? adaptedMark() : "") + "</span></td>" +
-        '<td class="c-author"><a href="' + esc(m.author.url) + '" rel="noopener">' + esc(m.author.name) + "</a></td>" +
+        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" rel="noopener" title="' + esc(m.name) + '">' + esc(m.name) + "</a>" + (m.adapted ? adaptedMark() : "") + "</span></td>" +
         '<td class="r num c-rating">' + m.rating + "</td>" +
-        '<td class="r num">' + m.games + "</td>" +
-        '<td class="r num">' + m.wins + "</td>" +
-        '<td class="r num">' + m.losses + "</td>" +
         '<td class="r num">' + pct + "</td>" +
-        "<td>" + typeCell(m.type, board) + "</td>" +
+        '<td class="r num c-dim">' + m.wins + " / " + m.losses + "</td>" +
+        '<td class="r num c-dim">' + m.games + "</td>" +
+        '<td class="c-author"><a href="' + esc(m.author.url) + '" rel="noopener">' + esc(m.author.name) + "</a></td>" +
+        '<td class="c-released">' + (m.released ? medDate(m.released) : "") + "</td>" +
+        '<td class="c-base">' + (m._base ? (m._base.url ? '<a href="' + esc(m._base.url) + '" rel="noopener">' + esc(m._base.name) + "</a>" : esc(m._base.name)) : "") + "</td>" +
         "</tr>";
     }).join("");
     document.querySelectorAll("table.board th").forEach(function (th) {
@@ -169,7 +179,7 @@
       th.setAttribute("aria-sort", on ? (SORT.dir > 0 ? "ascending" : "descending") : "none");
     });
     var up = $("#updated");
-    if (up) up.textContent = "Updated " + longDate(board.season.updated);
+    if (up) up.textContent = T("Updated ", "更新于 ") + longDate(board.season.updated);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("table.board button.sort");
@@ -308,14 +318,43 @@
   function renderDecks() {
     var body = $("#decks-body");
     if (!body) return;
-    fetch("data/decks.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
+    /* zh pages show the client's Simplified Chinese card names; missing names fall back to English */
+    var names = ZH
+      ? fetch(BASE + "data/cards_zh.json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .catch(function () { return {}; })
+      : Promise.resolve({});
+    Promise.all([
+      fetch(BASE + "data/decks.json", { cache: "no-cache" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      names
+    ])
+      .then(function (res) {
+        var d = res[0], zh = res[1];
+        function card(n) { return esc(zh[n] || n); }
+        /* Evo cells purple; Hero and Champion cells gold (they share the deck's hero slot, as in the game).
+           Cards show in the game's slot order: slot 1 Evo, slot 2 Hero or Champion, slot 3 the second Evo, Hero or Champion, then the rest. The form stays in the text for screen readers. */
+        var CHAMPS = ["Archer Queen", "Boss Bandit", "Goblinstein", "Golden Knight", "Little Prince", "Mighty Miner", "Monk", "Skeleton King"];
+        var FORM = { Evo: ["f-evo", T("Evo", "觉醒")], Hero: ["f-hero", T("Hero", "精英")], Champion: ["f-hero", T("Champion", "英雄")] };
+        function parse(c) {
+          var m = /^(.*) \((Evo|Hero)\)$/.exec(c);
+          if (m) return { name: zh[m[1]] || (zh[c] ? zh[c].replace(/^(觉醒|精英)/, "") : m[1]), form: m[2] };
+          return { name: zh[c] || c, form: CHAMPS.indexOf(c) >= 0 ? "Champion" : "" };
+        }
+        function cell(x) {
+          if (!x.form) return '<td class="card">' + esc(x.name) + "</td>";
+          var f = FORM[x.form];
+          return '<td class="card ' + f[0] + '" title="' + f[1] + '">' + esc(x.name) + '<span class="sr-only"> (' + f[1] + ")</span></td>";
+        }
         body.innerHTML = d.decks.map(function (deck, i) {
-          return '<tr><td class="r num">' + (deck.id || i + 1) + "</td><td>" + deck.cards.map(esc).join(", ") + "</td><td>" + esc(deck.tower) + "</td></tr>";
+          var E = [], H = [], R = [];
+          deck.cards.forEach(function (c) { var x = parse(c); (x.form === "Evo" ? E : x.form ? H : R).push(x); });
+          var cs = [E.shift() || R.shift(), H.shift() || R.shift(), E.shift() || H.shift() || R.shift()]
+            .concat(E, H, R).filter(Boolean);
+          return '<tr><td class="r num">' + (deck.id || i + 1) + "</td>" + cs.map(cell).join("") + '<td class="tower">' + card(deck.tower) + "</td></tr>";
         }).join("");
       })
-      .catch(function () { body.innerHTML = '<tr><td colspan="3">Could not load <code>data/decks.json</code>.</td></tr>'; });
+      .catch(function () { body.innerHTML = '<tr><td colspan="10">' + T("Could not load <code>data/decks.json</code>.", "无法加载 <code>data/decks.json</code>。") + "</td></tr>"; });
   }
   renderDecks();
 
@@ -330,12 +369,12 @@
   window.__tbRerender = function () { var c = $("#history-chart"); if (c) render(); };
 
   if (document.querySelector("#board-body, #model-root, [data-preview]")) {
-    fetch("data/board.json", { cache: "no-cache" })
+    fetch(BASE + "data/board.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (b) { BOARD = b; render(); })
       .catch(function () {
         var el = $("#board-body") || $("#model-root");
-        if (el) el.innerHTML = '<tr><td colspan="7">Could not load <code>data/board.json</code>.</td></tr>';
+        if (el) el.innerHTML = '<tr><td colspan="9">' + T("Could not load <code>data/board.json</code>.", "无法加载 <code>data/board.json</code>。") + "</td></tr>";
       });
   }
 })();
@@ -375,4 +414,67 @@ document.querySelectorAll("a.mail[data-u]").forEach(function (a) {
   var addr = a.getAttribute("data-u") + "@" + a.getAttribute("data-d");
   a.href = "mailto:" + addr;
   a.textContent = addr;
+});
+
+/* Language menu. The page ships a <details> menu of plain links, which works without JS;
+   here it becomes a button + listbox: Enter/Space/arrows open it, arrows/Home/End move,
+   Esc closes and returns focus, a click outside closes it. */
+document.querySelectorAll("details.lang-menu").forEach(function (det, n) {
+  var sum = det.querySelector("summary"), list = det.querySelector(".lang-list");
+  if (!sum || !list) return;
+  var wrap = document.createElement("div");
+  wrap.className = "lang-menu";
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "lang-btn";
+  btn.innerHTML = sum.innerHTML;
+  btn.setAttribute("aria-label", sum.getAttribute("aria-label") || "");
+  btn.title = sum.title;
+  btn.setAttribute("aria-haspopup", "listbox");
+  btn.setAttribute("aria-expanded", "false");
+  list.id = "lang-list-" + n;
+  btn.setAttribute("aria-controls", list.id);
+  list.setAttribute("role", "listbox");
+  list.hidden = true;
+  [].forEach.call(list.querySelectorAll("li"), function (li) { li.setAttribute("role", "none"); });
+  var opts = [].slice.call(list.querySelectorAll("a"));
+  var current = 0;
+  opts.forEach(function (a, i) {
+    var on = a.hasAttribute("aria-current");
+    if (on) current = i;
+    a.setAttribute("role", "option");
+    a.setAttribute("aria-selected", on ? "true" : "false");
+    a.tabIndex = -1;
+  });
+  wrap.appendChild(btn);
+  wrap.appendChild(list);
+  det.parentNode.replaceChild(wrap, det);
+
+  function open(i) {
+    list.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    opts[i == null ? current : i].focus();
+  }
+  function close(refocus) {
+    if (list.hidden) return;
+    list.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+    if (refocus) btn.focus();
+  }
+  btn.addEventListener("click", function () { if (list.hidden) open(); else close(true); });
+  btn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
+    else if (e.key === "Escape") close(true);
+  });
+  list.addEventListener("keydown", function (e) {
+    var i = opts.indexOf(document.activeElement), last = opts.length - 1;
+    if (e.key === "ArrowDown") { e.preventDefault(); opts[i < last ? i + 1 : 0].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); opts[i > 0 ? i - 1 : last].focus(); }
+    else if (e.key === "Home") { e.preventDefault(); opts[0].focus(); }
+    else if (e.key === "End") { e.preventDefault(); opts[last].focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); close(true); }
+    else if (e.key === " ") { e.preventDefault(); if (i >= 0) opts[i].click(); }
+    else if (e.key === "Tab") close(false);
+  });
+  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(false); });
 });
