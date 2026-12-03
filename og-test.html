@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerBench</title>
+<meta name="description" content="Leaderboard of open bots rated head to head in the crforge simulator.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TowerBench">
+<meta property="og:title" content="TowerBench">
+<meta property="og:description" content="Leaderboard of open bots rated head to head in the crforge simulator.">
+<meta property="og:url" content="https://ofthevalley.cc/towerbench/og-test.html">
+<meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4a88faa8">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TowerBench: open bots, rated head to head in the crforge simulator.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16245c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=c2f802d9">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">PREVIEW</span>Not real results.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="./" aria-current="page">Leaderboard</a><a href="getstarted.html">Get started</a><a href="spec.html">Rules</a><a href="decks.html">Decks</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">English</span><span class="lang-short">EN</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Language"><li><a href="./" hreflang="en" lang="en" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="zh/" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="Join our Discord server" title="Join our Discord server"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="board-head">
+    <h1 class="page-title">Leaderboard</h1>
+    <p class="updated" id="updated">Updated December 3, 2026</p>
+  </div>
+
+  <div class="board-card">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Leaderboard">
+      <table class="board">
+        <thead>
+          <tr>
+            <th class="c-rank" scope="col" aria-sort="ascending"><button type="button" class="sort" data-key="rank">Rank<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="c-model" scope="col" aria-sort="none"><button type="button" class="sort" data-key="name">Model<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r c-rating" scope="col" aria-sort="none"><button type="button" class="sort" data-key="rating"><span class="th-tip" data-tip="This is our own rating, which does not correspond to the ranked medals in Clash Royale.">Rating</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="winpct">Win %<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="wl">W / L<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th class="r" scope="col" aria-sort="none"><button type="button" class="sort" data-key="games">Games<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="author">Author<span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="released"><span class="th-tip" data-tip="When this model's weights were published.">Released</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="none"><button type="button" class="sort" data-key="base"><span class="th-tip" data-tip="The model this one was fine-tuned from.">Upstream</span><span class="sort-ind" aria-hidden="true"></span></button></th>
+          </tr>
+        </thead>
+        <tbody id="board-body">
+          <tr><td colspan="9">Loading <a href="data/board.json">data/board.json</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <section class="how doc" id="how">
+    <h2 class="page-title">How are ratings calculated?</h2>
+  <ol class="rules">
+      <li><strong>Bots play each other in the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> simulator</strong><span>All evaluation takes place in the simulator, not on the official Clash Royale servers. Each pair of bots plays a matchup, then the decks are swapped.</span></li>
+      <li><strong>Tournament standard</strong><span>Every tower and card is at level 11. Evolutions and heroes are enabled. All 4 tower troops are allowed.</span></li>
+      <li><strong>Generalist models only</strong><span>Every bot is randomly assigned decks from a pool of 200 meta decks, so it must know how to play every deck. Allowing specialists would make ratings hinge on niche strategies and card strengths that change from one balance update to the next. We will consider adding a separate specialist leaderboard in the future.</span></li>
+      <li><strong>Open models only</strong><span>We only consider models whose weights are publicly released on GitHub or Hugging Face. If you want your model ranked here, release its weights publicly first.</span></li>
+      <li><strong>Ratings are calculated with an Elo-style algorithm</strong><span>Ratings do not correspond to the ranked medals of the Clash Royale leaderboard. Our model Lily's IL is fixed as the baseline with a rating of 1000.</span></li>
+    </ol>
+  </section>
+
+  <section class="how doc" id="use">
+    <h2 class="page-title">How do I use the bots in the game?</h2>
+    <p>The bots are not meant to be used in the real game.</p>
+  </section>
+
+  <section class="how doc" id="run">
+    <h2 class="page-title">How do I download and run the models locally?</h2>
+    <p>See Get started to download <a href="getstarted.html#simulator">the simulator</a> and <a href="getstarted.html#models">the models</a>.</p>
+  </section>
+
+  <section class="how doc" id="train">
+    <h2 class="page-title">How do I train my own bot?</h2>
+    <p>See <a href="getstarted.html#train">How do I train a model?</a> on Get started.</p>
+  </section>
+
+  <section class="how doc" id="submit">
+    <h2 class="page-title">I have trained a stronger bot than all of you.</h2>
+    <p>Great! If you want to get on the leaderboard, first release its weights publicly on GitHub or Hugging Face. Then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
+    <p class="last">For more information, see <a href="about.html">About</a>.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
+</footer>
+<script src="assets/app.js?v=a2f94e99" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
