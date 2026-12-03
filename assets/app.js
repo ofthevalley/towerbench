@@ -162,7 +162,7 @@
       var pct = m.games ? (100 * m.wins / m.games).toFixed(1) : "–";
       return "<tr>" +
         '<td class="c-rank"><span class="rank r' + rank + '">' + rank + "</span></td>" +
-        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" rel="noopener" title="' + esc(m.name) + '">' + esc(m.name) + "</a>" + (m.adapted ? adaptedMark() : "") + "</span></td>" +
+        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" rel="noopener" title="' + esc(m.name) + '">' + esc(m.name) + "</a>" + (m.adapted ? "\u00a0" + adaptedMark() : "") + "</span></td>" +
         '<td class="r num c-rating">' + m.rating + "</td>" +
         '<td class="r num">' + pct + "</td>" +
         '<td class="r num c-dim">' + m.wins + " / " + m.losses + "</td>" +

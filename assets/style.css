@@ -686,7 +686,7 @@ table.board { min-width: 720px; }
   .board-head .btn { width: 100%; justify-content: center; }
 }
 
-.board .c-model .adapted-mark { margin-left: 6px; }
+.board .c-model .adapted-mark { margin-left: 2px; }  /* after a no-break space */
 .formula .frac { margin: 0 4px; line-height: 1.3; }
 .board td.c-model, .board td.c-author { white-space: nowrap; }
 @media (max-width: 720px) { .formula { font-size: 1rem; padding: 12px; } }
@@ -806,10 +806,12 @@ html { scroll-behavior: smooth; }
   .board:not(.decks) td.c-rank { padding: 0 4px; text-align: center; }
   .board:not(.decks) th.c-rank button.sort { padding: 7px 2px; justify-content: center; }
   .board:not(.decks) .rank, .board:not(.decks) .rank.r1, .board:not(.decks) .rank.r2, .board:not(.decks) .rank.r3 { font-weight: 700; font-size: 1rem; }
-  /* Model: long names end in an ellipsis (full name in the link's title) */
-  .board:not(.decks) .name-wrap { display: inline-flex; align-items: center; max-width: 100%; vertical-align: middle; }
-  .board:not(.decks) .c-model a { display: inline-block; max-width: calc(100vw - 222px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
-  .board:not(.decks) .c-model .adapted-mark { flex: none; margin-left: 4px; }
+  /* Model: long names wrap onto a second line rather than being cut off */
+  .board:not(.decks) td.c-model { white-space: normal; padding-top: 5px; padding-bottom: 5px; }
+  .board:not(.decks) .name-wrap { display: inline; white-space: nowrap; }  /* keeps the "!" on the last word; the link itself still wraps */
+  .board:not(.decks) .c-model a { display: inline; max-width: none; white-space: normal; }
+  .board:not(.decks) td.c-model { min-width: min(12em, calc(100vw - 180px)); }
+  .board:not(.decks) .c-model .adapted-mark { margin-left: 0; }
   /* pinned columns, painted with the row's own colour so nothing shows through */
   .board:not(.decks) .c-rank, .board:not(.decks) .c-model { position: sticky; z-index: 2; }
   .board:not(.decks) .c-rank { left: 0; }
@@ -844,6 +846,15 @@ html { scroll-behavior: smooth; }
   .theme-btn, .disc-btn { width: 34px; height: 34px; border-radius: 10px; }
   .disc-btn svg { width: 18px; height: 18px; }
   .lang-btn { padding-left: 8px; padding-right: 8px; gap: 4px; }
+}
+/* very narrow (small phones, or Android text size / zoom above 100%): drop the globe so the row still fits */
+@media (max-width: 380px) {
+  .site-header .wrap { gap: 5px; }
+  .lang-btn .globe { display: none; }
+  .lang-btn { padding-left: 7px; padding-right: 6px; gap: 2px; }
+  .brand-name { font-size: 1.05rem; }
+  .site-header .wrap > * { flex-shrink: 0; }
+  .brand { flex-shrink: 1; min-width: 0; }
 }
 
 /* decks: one column per card, then the tower troop. Fixed column widths (long names wrap), the table only as wide as its columns. */
