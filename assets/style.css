@@ -882,3 +882,26 @@ html { scroll-behavior: smooth; }
 .board.decks th:first-child, .board.decks td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
 .board.decks thead th:first-child { background: var(--thead-bg); z-index: 3; }
 .board.decks tbody tr:nth-child(even) td:first-child { background: var(--row-alt); }
+
+/* Leaderboard columns (3 Dec): every header and cell left-aligned, roomier header row */
+.board:not(.decks) .r { text-align: left; }
+.board:not(.decks) th.r button.sort { justify-content: flex-start; }
+.board:not(.decks) th button.sort { padding: 10px 14px; gap: 4px; }
+.board:not(.decks) td { padding-left: 14px; padding-right: 14px; }
+@media (max-width: 640px) {
+  .board:not(.decks) { --rank-w: 58px; }
+  .board:not(.decks) th button.sort, .board:not(.decks) th.c-rank button.sort { padding: 10px 10px; justify-content: flex-start; }
+  .board:not(.decks) td, .board:not(.decks) td.c-rank { padding-left: 10px; padding-right: 10px; text-align: left; }
+}
+
+/* smallest phones (or ~360 px phones with larger text): keep the header on one row */
+@media (max-width: 330px) {
+  .site-header .wrap { gap: 4px; }
+  .brand { gap: 6px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-name { font-size: .98rem; }
+  .lang-btn .chev { display: none; }
+  .lang-btn { padding-left: 6px; padding-right: 6px; }
+  .theme-btn, .disc-btn { width: 32px; height: 32px; }
+  .lang-btn { height: 32px; }
+}
