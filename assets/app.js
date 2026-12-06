@@ -164,9 +164,9 @@
         '<td class="c-rank"><span class="rank r' + rank + '">' + rank + "</span></td>" +
         '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" class="mname" rel="noopener" title="' + esc(m.name) + '">' + esc(m.model || m.name) + "</a>" + (m.adapted ? "\u00a0" + adaptedMark() : "") + "</span></td>" +
         '<td class="r num c-rating">' + m.rating + "</td>" +
-        '<td class="r num c-dim">' + m.wins + " / " + m.losses + "</td>" +
-        '<td class="r num c-dim">' + m.games + "</td>" +
-        '<td class="r num c-dim">' + pct + "</td>" +
+        '<td class="r num c-dim c-wl"><span class="w">' + m.wins + '</span><span class="sep"> / </span><span class="l">' + m.losses + "</span></td>" +
+        '<td class="r num c-dim c-games">' + m.games + "</td>" +
+        '<td class="r num c-dim c-win">' + pct + "</td>" +
         '<td class="c-author"><a href="' + esc(m.author.url) + '" class="trunc" rel="noopener" title="' + esc(m.author.name) + '">' + esc(m.author.name) + "</a></td>" +
         '<td class="c-released">' + (m.released ? medDate(m.released) : "") + "</td>" +
         "</tr>";
@@ -375,10 +375,18 @@
       fetch(BASE + "data/decks.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
       names,
-      fetch(BASE + "data/card_rarity.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch(BASE + "data/card_rarity.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      fetch(BASE + "data/card_elixir.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ])
       .then(function (res) {
-        var d = res[0], zh = res[1], RAR = (res[2] && res[2].rarity) || {};
+        var d = res[0], zh = res[1], RAR = (res[2] && res[2].rarity) || {}, ELX = (res[3] && res[3].elixir) || {};
+        /* the deck's average elixir cost, as a tile after the tower troop (left out if any cost is unknown) */
+        function elixir(cards) {
+          var s = 0;
+          for (var i = 0; i < cards.length; i++) { if (ELX[cards[i]] == null) return ""; s += ELX[cards[i]]; }
+          return '<li class="cr-elixir"><span class="drop" aria-hidden="true"></span><span class="el">' + T("Avg. elixir", "平均圣水") + '</span><span class="ev">' +
+            (s / cards.length).toFixed(1) + "</span></li>";
+        }
         function card(n) { return esc(zh[n] || n); }
         /* Evo cells purple; Hero and Champion cells gold (they share the deck's hero slot, as in the game).
            Cards show in the game's slot order: slot 1 Evo, slot 2 Hero or Champion, slot 3 the second Evo, Hero or Champion, then the rest. The form stays in the text for screen readers. */
@@ -394,9 +402,10 @@
         var HYPH = {"Berserker": "Berser­ker", "Skeletons": "Skele­tons", "Barbarian": "Barbar­ian", "Executioner": "Execu\u00adtioner", "Lumberjack": "Lumber\u00adjack", "Musketeers": "Muske\u00adteers", "Musketeer": "Muske\u00adteer", "Earthquake": "Earth\u00adquake", "Firecracker": "Fire\u00adcracker", "Demolisher": "Demol\u00adisher", "Goblinstein": "Goblin\u00adstein", "Tombstone": "Tomb\u00adstone", "Cannoneer": "Cannon\u00adeer", "Barbarians": "Barbar\u00adians", "Suspicious": "Suspi\u00adcious", "Fisherman": "Fisher\u00adman", "Graveyard": "Grave\u00adyard"};
         function hy(n) { return n.split(" ").map(function (w) { return HYPH[w] || w; }).join(" "); }
         function tile(x) {
-          if (!x.form) return '<li class="cr-card r-' + x.rar + '"><span class="cr-name">' + esc(hy(x.name)) + "</span></li>";
+          var cond = x.name.indexOf("P.E.K.K.A") >= 0 ? " cond" : "";  /* set tighter so it never breaks inside the name */
+          if (!x.form) return '<li class="cr-card r-' + x.rar + cond + '"><span class="cr-name">' + esc(hy(x.name)) + "</span></li>";
           var f = FORM[x.form];
-          return '<li class="cr-card ' + f[0] + '" title="' + f[1] + '"><span class="gem" aria-hidden="true"></span><span class="cr-name">' + esc(hy(x.name)) +
+          return '<li class="cr-card ' + f[0] + cond + '" title="' + f[1] + '"><span class="gem" aria-hidden="true"></span><span class="cr-name">' + esc(hy(x.name)) +
             '</span><span class="sr-only"> (' + f[1] + ")</span></li>";
         }
         var TOWER = T("Tower troop", "皇家塔部队");
@@ -410,7 +419,7 @@
           var fine = deck.fine;
           var sub = fine && fine !== deck.group ? ' title="' + esc(fine) + '"' : "";
           return '<li class="deck-item"><ul class="cr-deck"' + sub + ">" + cs.map(tile).join("") +
-            '<li class="cr-card tower" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li></ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
+            '<li class="cr-card tower" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
         }
         /* each deck's draw chance: under 1% with two decimals */
         function pct(x) { var v = 100 * x; return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }

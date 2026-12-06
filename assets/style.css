@@ -977,7 +977,7 @@ main .wrap.board-page { max-width: 1000px; }
 .deck-list > .deck-item:last-child { border-bottom: 0; }
 /* tower troop: a tile the same size as a card, shaped like a tower, with three battlements on top (drawn with clip-path:
    the outer shape is the border colour, ::before is the face, inset by the border width) */
-.cr-card.tower { width: 74px; height: 88px; margin-left: 22px; padding: 14px 2px 4px; border: 0; border-radius: 0; box-shadow: none; background: #8d96ab;
+.cr-card.tower { width: 74px; height: 88px; margin-left: 22px; padding: 5px 2px; border: 0; border-radius: 0; box-shadow: none; background: #8d96ab;
   clip-path: path("M 0 5 Q 0 0 5 0 L 13 0 Q 18 0 18 5 L 18 11 L 28 11 L 28 5 Q 28 0 33 0 L 41 0 Q 46 0 46 5 L 46 11 L 56 11 L 56 5 Q 56 0 61 0 L 69 0 Q 74 0 74 5 L 74 80 Q 74 88 66 88 L 8 88 Q 0 88 0 80 Z"); color: var(--text); font-weight: 700; }
 .cr-card.tower::before { content: ""; position: absolute; inset: 3px; background: #f3f5f9; clip-path: path("M 0 3 Q 0 0 3 0 L 9 0 Q 12 0 12 3 L 12 11 L 28 11 L 28 3 Q 28 0 31 0 L 37 0 Q 40 0 40 3 L 40 11 L 56 11 L 56 3 Q 56 0 59 0 L 65 0 Q 68 0 68 3 L 68 77 Q 68 82 63 82 L 5 82 Q 0 82 0 77 Z"); }
 .cr-card.tower .cr-name { position: relative; }
@@ -1010,3 +1010,94 @@ main .wrap.board-page { max-width: 1000px; }
 .deck-col { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .doc .deck-group h2.arch-head { display: flex; align-items: baseline; }
 .deck-group .arch-share { margin-left: auto; font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---- Phones and tablets up to 900 px (7 Dec): each leaderboard entry is two lines instead of a sideways-scrolling table.
+   Line 1: model; line 2: the deck (specialists), W / L and winrate. Rank on the left and rating on the
+   right span both lines. Games, author and released are left out on phones. ---- */
+@media (max-width: 900px) {
+  .board-card > .table-scroll { overflow: visible; }
+  .board:not(.decks), .board:not(.decks) > thead, .board:not(.decks) > tbody { display: block; width: 100%; min-width: 0; }
+  .board:not(.decks) tr { display: grid; grid-template-columns: 44px max-content max-content minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+  .board:not(.decks) > thead > tr > th, .board:not(.decks) > tbody > tr > td { position: static !important; box-shadow: none !important; height: auto; min-width: 0; width: auto; max-width: none; padding: 0; border: 0; background: transparent !important; text-align: left; }
+  .board:not(.decks) .c-games, .board:not(.decks) .c-author, .board:not(.decks) .c-released { display: none; }
+  /* header: Rank, Model and Rating only */
+  .board:not(.decks) > thead > tr { background: var(--thead-bg); }
+  .board:not(.decks) > thead > tr > th:not(.c-rank):not(.c-model):not(.c-rating) { display: none; }
+  .board:not(.decks) > thead th.c-rank { grid-column: 1; }
+  .board:not(.decks) > thead th.c-model { grid-column: 2 / 5; }
+  .board:not(.decks) > thead th.c-rating { grid-column: 5; }
+  .board:not(.decks) > thead th button.sort { padding: 9px 0; }
+  .board:not(.decks) > thead th.c-rank button.sort { padding: 9px 0; width: 100%; justify-content: center; }
+  .board:not(.decks) > thead th.c-rating button.sort { padding-right: 12px; }
+  /* entries */
+  .board:not(.decks) > tbody > tr { padding: 9px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .board:not(.decks):not(.spec) > tbody > tr:nth-child(even),
+  .board.spec > tbody > tr.spec-row:nth-child(4n+3), .board.spec > tbody > tr.deck-row:nth-child(4n+4) { background: var(--row-alt); }
+  .board:not(.decks) > tbody > tr > td.c-rank { grid-column: 1; grid-row: 1 / span 2; align-self: center; text-align: center; }
+  .board:not(.decks) > tbody > tr > td.c-model { grid-column: 2 / 5; grid-row: 1; white-space: nowrap; }
+  .board:not(.decks) > tbody > tr > td.c-rating { grid-column: 5; grid-row: 1 / span 2; align-self: center; text-align: right; padding-right: 12px; font-size: 1.05rem; font-weight: 700; }
+  .board:not(.decks) > tbody > tr > td.c-arch, .board:not(.decks) > tbody > tr > td.c-wl, .board:not(.decks) > tbody > tr > td.c-win { grid-row: 2; margin-top: 4px; font-size: .86rem; white-space: nowrap; }
+  .board.spec > tbody > tr > td.c-arch { grid-column: 2; }
+  .board.spec > tbody > tr > td.c-wl { grid-column: 3; }
+  .board.spec > tbody > tr > td.c-win { grid-column: 4; }
+  .board:not(.spec):not(.decks) > tbody > tr > td.c-wl { grid-column: 2; }
+  .board:not(.spec):not(.decks) > tbody > tr > td.c-win { grid-column: 3; }
+  /* an open deck: full width under its entry */
+  .board.spec > tbody > tr.deck-row { display: block; padding: 0 0 6px; }
+  .board.spec > tbody > tr.deck-row[hidden] { display: none; }
+  .board.spec > tbody > tr.deck-row > td { display: block; padding: 0 !important; }
+  .board.spec > tbody > tr.deck-row .cr-deck { margin: 0 auto; }
+  .board.spec > tbody > tr.spec-row:has(+ tr.deck-row:not([hidden])) { border-bottom: 0; }
+}
+
+/* ---- Phones: a deck is two rows of four cards, then the tower troop on a third row ---- */
+@media (max-width: 640px) {
+  .cr-deck { flex-wrap: wrap; gap: 12px; padding: 14px 0 4px; max-width: calc(4 * 66px + 3 * 12px); }
+  .cr-card, .cr-card.tower { width: 66px; height: 80px; font-size: .78rem; }
+  .cr-card .gem { width: 16px; height: 16px; margin-left: -8px; top: -11px; }
+  .cr-card.tower { margin-left: 0; padding: 5px 2px;
+    clip-path: path("M 0 4.5 Q 0 0 4.5 0 L 11.6 0 Q 16.1 0 16.1 4.5 L 16.1 10 L 25 10 L 25 4.5 Q 25 0 29.4 0 L 36.6 0 Q 41 0 41 4.5 L 41 10 L 49.9 10 L 49.9 4.5 Q 49.9 0 54.4 0 L 61.5 0 Q 66 0 66 4.5 L 66 72.7 Q 66 80 58.9 80 L 7.1 80 Q 0 80 0 72.7 Z"); }
+  .cr-card.tower::before { clip-path: path("M 0 2.7 Q 0 0 2.6 0 L 7.9 0 Q 10.6 0 10.6 2.7 L 10.6 9.9 L 24.7 9.9 L 24.7 2.7 Q 24.7 0 27.4 0 L 32.6 0 Q 35.3 0 35.3 2.7 L 35.3 9.9 L 49.4 9.9 L 49.4 2.7 Q 49.4 0 52.1 0 L 57.4 0 Q 60 0 60 2.7 L 60 69.5 Q 60 74 55.6 74 L 4.4 74 Q 0 74 0 69.5 Z"); }
+  /* Decks page: the draw chance sits to the right of the tower troop */
+  .deck-list > .deck-item { display: block; position: relative; padding: 4px 0 12px; }
+  .deck-item .deck-share { position: absolute; right: 0; bottom: 46px; line-height: 20px; padding-left: 0; }
+}
+/* draw chance: level with the middle of the (last) row of tiles: 10 px list padding + half an 88 px tile, minus half its 20 px line */
+@media (min-width: 641px) { .deck-list > .deck-item > .deck-share { align-self: flex-end; line-height: 20px; margin-bottom: 44px; } }
+/* "P.E.K.K.A" can't break, so names with it are set a little tighter to fit the tile */
+.cr-card.cond .cr-name { font-size: .8em; letter-spacing: -.02em; }
+
+/* ---- Header (7 Dec): with six nav links the one-row header needs about 1040 px, so below 1080 px
+   the nav moves to its own row under the brand and buttons (as on phones). ---- */
+@media (max-width: 1080px) {
+  .site-header .wrap { height: auto; min-height: 58px; flex-wrap: wrap; gap: 8px 10px; padding-top: 8px; padding-bottom: 8px; }
+  .nav { order: 3; width: 100%; overflow-x: auto; margin: 0 -4px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+  [id] { scroll-margin-top: 140px; }
+}
+/* tablets: full-size deck tiles that wrap instead of scrolling */
+@media (min-width: 641px) and (max-width: 900px) {
+  .cr-deck { flex-wrap: wrap; row-gap: 18px; }
+}
+
+/* average elixir after the tower troop, as RoyaleAPI shows it: the elixir drop, then "Avg. elixir 3.0" in one size, centred on one line */
+.cr-elixir { flex: none; height: 88px; margin-left: 16px; display: flex; align-items: center; gap: 6px; font-size: .9rem; line-height: 1.2; white-space: nowrap; }
+.cr-elixir .drop { flex: none; width: 13px; height: 13px; margin: 0 3px 0 2px; background: #d23fe0; border-radius: 0 50% 50% 50%; transform: rotate(45deg); }
+.cr-elixir .el { font-weight: 500; color: var(--text-2); }
+.cr-elixir .ev { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .cr-elixir { height: 80px; margin-left: 0; }
+}
+@media (max-width: 900px) {
+  /* W / L and winrate on the second line of an entry get short labels */
+  .board:not(.decks) td.c-wl .sep { display: none; }
+  .board:not(.decks) td.c-wl .w::before { content: "W"; }
+  .board:not(.decks) td.c-wl .l::before { content: "L"; margin-left: .45em; }
+  .board:not(.decks) td.c-win::before { content: "WR "; }
+  /* specialists: the deck and W / L only (the winrate made the line too wide) */
+  .board.spec > tbody > tr > td.c-win { display: none; }
+  :lang(zh) .board:not(.decks) td.c-wl .w::before { content: "胜"; }
+  :lang(zh) .board:not(.decks) td.c-wl .l::before { content: "负"; }
+  :lang(zh) .board:not(.decks) td.c-win::before { content: "胜率 "; }
+}
