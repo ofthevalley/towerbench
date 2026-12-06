@@ -384,7 +384,7 @@
         function elixir(cards) {
           var s = 0;
           for (var i = 0; i < cards.length; i++) { if (ELX[cards[i]] == null) return ""; s += ELX[cards[i]]; }
-          return '<li class="cr-elixir"><span class="drop" aria-hidden="true"></span><span class="el">' + T("Avg. elixir", "平均圣水") + '</span><span class="ev">' +
+          return '<li class="cr-elixir" title="' + T("Avg. elixir", "平均圣水") + '"><span class="drop" aria-hidden="true"></span><span class="el">' + T("Avg. elixir", "平均圣水") + '</span><span class="ev">' +
             (s / cards.length).toFixed(1) + "</span></li>";
         }
         function card(n) { return esc(zh[n] || n); }

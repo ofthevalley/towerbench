@@ -1101,3 +1101,42 @@ main .wrap.board-page { max-width: 1000px; }
   :lang(zh) .board:not(.decks) td.c-wl .l::before { content: "负"; }
   :lang(zh) .board:not(.decks) td.c-win::before { content: "胜率 "; }
 }
+
+/* ---- Desktop deck rows (7 Dec): the average elixir made a deck wider than the table.
+   Slightly tighter spacing, an open deck never widens the table (it wraps instead), and on the
+   Decks page the elixir shows as the drop and number only (the label stays as a tooltip). ---- */
+@media (min-width: 641px) {
+  .cr-deck { gap: 10px; padding-left: 12px; padding-right: 12px; }
+  .cr-card.tower { margin-left: 14px; }
+  .cr-elixir { margin-left: 10px; }
+  .deck-mini-wrap { width: 0; min-width: 100%; }
+  .board.spec .deck-mini-wrap .cr-deck { flex-wrap: wrap; row-gap: 18px; }
+  .deck-list .cr-elixir .el { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .deck-list .cr-elixir { min-width: 46px; }
+}
+/* an opened deck sits on the page's own grid paper (as on the Decks page), sunk slightly into the table */
+.board.spec > tbody > tr.deck-row > td, .board.spec > tbody > tr.deck-row:nth-child(n) > td, .board.spec > tbody > tr.deck-row:hover > td {
+  background-color: var(--bg); background-image: var(--bg-grad);
+  box-shadow: inset 0 7px 8px -7px rgba(22, 36, 92, .22), inset 0 -7px 8px -7px rgba(22, 36, 92, .22);
+}
+.board.spec tbody tr.deck-row td { padding-top: 12px; padding-bottom: 12px; }
+@media (max-width: 640px) {
+  .board.spec > tbody > tr.deck-row, .board.spec > tbody > tr.deck-row:nth-child(n) {
+    background-color: var(--bg); background-image: var(--bg-grad); padding: 12px 0;
+    box-shadow: inset 0 7px 8px -7px rgba(22, 36, 92, .22), inset 0 -7px 8px -7px rgba(22, 36, 92, .22);
+  }
+  .board.spec > tbody > tr.deck-row > td, .board.spec > tbody > tr.deck-row:nth-child(n) > td { background: transparent; box-shadow: none; }
+}
+/* laptop and up: the elixir tile stacks, "Avg. elixir" over the drop and the number, to save width */
+@media (min-width: 641px) {
+  .cr-elixir, .deck-list .cr-elixir {
+    display: grid; grid-template-columns: auto auto; grid-template-areas: "el el" "drop ev";
+    align-content: center; justify-content: center; column-gap: 5px; row-gap: 3px; min-width: 0;
+  }
+  .cr-elixir .el, .deck-list .cr-elixir .el {
+    grid-area: el; justify-self: center; position: static; width: auto; height: auto; overflow: visible; clip: auto;
+    font-size: .78rem;
+  }
+  .cr-elixir .drop { grid-area: drop; justify-self: end; align-self: center; }
+  .cr-elixir .ev { grid-area: ev; justify-self: start; font-size: 1.05rem; }
+}
