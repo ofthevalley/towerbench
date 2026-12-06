@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>评测 · TowerBench</title>
+<meta name="description" content="TowerBench 如何为通用 AI 和专精 AI 评分。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TowerBench">
+<meta property="og:title" content="评测 · TowerBench">
+<meta property="og:description" content="TowerBench 如何为通用 AI 和专精 AI 评分。">
+<meta property="og:url" content="https://ofthevalley.cc/towerbench/zh/evaluation.html">
+<meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TowerBench: Elo ratings for open bots in the Clash Royale simulator crforge.">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16245c">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=9fe864a4">
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">预览</span>并非真实结果。</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench 首页"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="主导航"><a href="./">专精</a><a href="generalists.html">通用</a><a href="about.html">关于</a><a href="evaluation.html" aria-current="page">评测</a><a href="decks.html">卡组</a><a href="getstarted.html">训练</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="evaluation.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="切换主题">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="加入我们的 Discord 服务器" title="加入我们的 Discord 服务器"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">评测</h1>
+
+  <h2 id="generalists">通用 AI</h2>
+  <p>每个通用 AI 都会与其他所有通用 AI 对战，每组对局两局。第一局中，双方各从 200 套主流卡组中分配到一套；第二局双方交换卡组，因此谁也不能只靠抽到更好的卡组取胜。卡组按顶尖玩家的使用频率抽取。</p>
+  <p>评分由所有对局一起用类 Elo 模型拟合得出，因此战胜强 AI 比战胜弱 AI 更有分量。这是我们自己的评分，与皇室战争的天梯奖牌数无关。</p>
+  <p>评分只用于 AI 之间的相互比较。我们的模型 Lily Baseline 固定为 1000 分，且永不改变，其他通用 AI 的评分都相对于它计算。</p>
+
+  <h2 id="specialists">专精 AI</h2>
+  <p>我们先评定通用 AI 并冻结其评分，之后才评定专精 AI。专精 AI 的评分取决于通用排行榜，但永远不会改变通用 AI 的评分。</p>
+  <p>专精 AI 只与通用 AI 对战，彼此之间不对战。两个专精 AI 之间的对局主要考验一套卡组是否克制另一套，而与从整个卡组池抽取的卡组对战，才能考验专精 AI 面对各种对手的综合实力。</p>
+
+  <h2 id="rules">完整规则</h2>
+  <h3>引擎</h3>
+  <ul class="spec-list">
+    <li><b>模拟器：</b><a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code>v16.635.13-range-16.635.10-16.635.13</code>，commit <code>1f4243c</code></li>
+    <li><b>游戏数据：</b>16.635.8</li>
+    <li><b>环境：</b><code>crforge-env 0.1.0</code></li>
+    <li><b>观测：</b>schema 4，每方 7,024 个 int32</li>
+    <li><b>动作空间：</b>2,307 个动作</li>
+    <li><b>确定性：</b>相同的种子和动作会得到逐字节一致的对局</li>
+  </ul>
+
+  <h3>对局</h3>
+  <ul class="spec-list">
+    <li><b>模式：</b>1v1 天梯对战</li>
+    <li><b>上榜最低局数：</b>200 局</li>
+    <li><b>卡组：</b>每组对局中，双方各从 <a href="decks.html">200 套卡组</a>中随机抽取一套（含皇家塔部队），抽取概率与顶尖玩家的使用频率成正比</li>
+    <li><b>交换卡组：</b>每组对局包含同一种子下的两局，第二局双方交换卡组和座位</li>
+    <li><b>卡牌等级：</b>11</li>
+    <li><b>防御塔等级：</b>11</li>
+    <li><b>Tick：</b>50 ms</li>
+    <li><b>决策间隔：</b>5 tick（250 ms）</li>
+    <li><b>指令延迟：</b>20 tick（1 秒）</li>
+    <li><b>时长：</b>常规时间 180 秒，加时最多 120 秒</li>
+    <li><b>时间限制：</b>实时运行，在我们的评测机器上每次决策最多耗时 250 ms（墙钟时间）</li>
+    <li><b>超时：</b>该次决策不出牌；搜索时间不会超过时限</li>
+    <li><b>太慢：</b>超时决策超过 5% 的 AI 不予上榜</li>
+    <li><b>评测硬件：</b>所有 AI 配置相同：独占一个 CPU 核心和一块 NVIDIA GPU（V100 或更新型号）</li>
+    <li><b>计时精度：</b>墙钟时间与硬件有关，接近时限的 AI 可能在一台机器上达标，换一台机器就会超时。我们计划之后改进时限的执行方式，使其更加精确。</li>
+  </ul>
+
+  <h3>评分</h3>
+  <ul class="spec-list">
+    <li><b>模型：</b>Bradley-Terry，基于全部对局做最大似然拟合</li>
+    <li><b>尺度：</b>400，以 10 为底</li>
+    <li><b>平局：</b>记为 0.5 胜</li>
+    <li><b>基准：</b>Lily Baseline 固定为 1000 分，其余通用 AI 的评分均以此为参照；专精 AI 以冻结的通用评分为对手评定</li>
+    <li><b>重新拟合：</b>每轮评测结束后</li>
+  </ul>
+
+  <h3>适配器</h3>
+  <p>为其他模拟器开发的 AI 通过适配器参赛。适配器只转换 AI 看到的信息和它做出的动作，不会自行添加任何信息或动作。</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
+</footer>
+<script src="../assets/app.js?v=d0a64a85" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>快速开始 · TowerBench</title>
+<title>训练 · TowerBench</title>
 <meta name="description" content="下载模拟器和模型，在本地运行模型、和模型对战、训练模型并提交。">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
-<meta property="og:title" content="快速开始 · TowerBench">
+<meta property="og:title" content="训练 · TowerBench">
 <meta property="og:description" content="下载模拟器和模型，在本地运行模型、和模型对战、训练模型并提交。">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/zh/getstarted.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c2f802d9">
+<link rel="stylesheet" href="../assets/style.css?v=9fe864a4">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="主导航"><a href="about.html">关于</a><a href="./">排行榜</a><a href="getstarted.html" aria-current="page">快速开始</a><a href="spec.html">规则</a><a href="decks.html">卡组</a></nav>
+    <nav class="nav" aria-label="主导航"><a href="./">专精</a><a href="generalists.html">通用</a><a href="about.html">关于</a><a href="evaluation.html">评测</a><a href="decks.html">卡组</a><a href="getstarted.html" aria-current="page">训练</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../getstarted.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="getstarted.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="切换主题">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -50,7 +50,8 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc">
-  <h1 class="page-title">快速开始</h1>
+  <h1 class="page-title">训练</h1>
+  <p>想训练自己的 AI，却不知道从何下手？本页提供入门所需的全部信息。</p>
 
   <h2 id="simulator">如何下载模拟器？</h2>
   <p>模拟器是开源项目 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>，采用 Apache-2.0 许可证。榜上的 AI 使用 crforge 的 tag <code>v16.635.13-range-16.635.10-16.635.13</code>，游戏数据版本为 16.635.8。</p>
@@ -62,20 +63,10 @@
   <p>标有“!”的模型是在其他模拟器中训练的，运行方法见各自仓库。</p>
 
   <h2 id="run">如何在本地运行模型？</h2>
-  <p>各模型的仓库中都有加载说明。对于用 <a href="https://github.com/ofthevalley/clash-ai/tree/lily" rel="noopener">clash-ai</a> 训练的模型，按以下步骤安装代码及其自带的 crforge：</p>
-  <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
-cd clash-ai
-python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
-python -m pip install -e third_party/crforge/python
-python -m pip install -e ".[dev]"</code></pre>
-  <p>生成 crforge 数据表的方法见仓库里的 <code>docs/SETUP.md</code>。在 Python 里加载 checkpoint：</p>
-  <pre><code>from clashai.model.policy import load_net
-net, meta = load_net("&lt;model&gt;.pt")</code></pre>
-  <p>让它与 crforge 自带的脚本 AI 对战：</p>
-  <pre><code>python -m clashai.eval.scorecard --policy &lt;model&gt;.pt --opponent scripted --seeds 20</code></pre>
+  <p>各模型的仓库中都有安装、加载权重以及在 crforge 中运行的说明。我们自己的模型的安装步骤见<a href="train.html">训练指南</a>。</p>
 
   <h2 id="play">如何在本地和模型对战？</h2>
-  <p>先把模型导出为 ONNX：</p>
+  <p>对于我们自己的模型，先把模型导出为 ONNX：</p>
   <pre><code>python -m pip install -e ".[export]"
 python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.onnx</code></pre>
   <p>然后在 crforge 目录（<code>third_party/crforge</code>）下启动桌面应用：</p>
@@ -83,7 +74,7 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
   <p>不指定 <code>--level</code> 时，桌面应用默认使用 16 级，而 TowerBench 使用 11 级。</p>
 
   <h2 id="versus">如何让两个模型对战？</h2>
-  <p>如果两个模型都是用 clash-ai 训练的，将一个设为 policy，另一个设为 opponent：</p>
+  <p>如果两个模型都是我们自己的模型，将一个设为 policy，另一个设为 opponent：</p>
   <pre><code>python -m clashai.eval.scorecard --policy &lt;model A&gt;.pt --opponent &lt;model B&gt;.pt --seeds 20</code></pre>
   <p>输出为模型 A 的得分，高于 0.5 说明 A 胜率更高。如需像 TowerBench 一样进行完整的循环赛，请使用<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">评测代码</a>。</p>
 
@@ -92,7 +83,7 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
 
   <h2 id="train">如何训练模型？</h2>
   <p>模仿学习让网络模仿人类玩家的出牌。随后的强化学习让它进行大量对局，并朝着更容易获胜的打法调整。</p>
-  <p>你也可以不从零开始，直接在我们的 checkpoint 上微调。可用的回放数据集之一是 Hugging Face 上的 <a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a>。你需要一台带 NVIDIA 显卡的电脑。</p>
+  <p>你也可以不从零开始，直接在我们的 checkpoint 上微调。你需要一台带 NVIDIA 显卡的电脑。</p>
   <p>完整步骤见<a href="train.html">分步训练指南</a>。</p>
 
   <h2 id="port">如何把其他模拟器里的模型移植过来？</h2>
@@ -106,14 +97,14 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
   <p>每个模拟器对游戏物理的还原都有细微差别，比如单位速度、射程、索敌和时序。仅通过适配器运行的模型会保留原模拟器的习惯，在排行榜上标有“!”。</p>
   <p>在 crforge 中对模型做一次小规模微调，通常就能解决大部分问题：可以用转换成 crforge 格式的回放做模仿学习，也可以跑一小段强化学习，并约束模型不要偏离原模型太远。两种方法<a href="train.html">训练指南</a>里都有介绍。微调后的模型算作新模型，提交时把原模型填为它的上游。</p>
 
-  <h2 id="submit">我训练出了比你们都强的 AI。</h2>
-  <p>太好了！如果你想上榜，请先在 GitHub 或 Hugging Face 公开权重。模型必须是通用 AI，能使用任意卡组。然后在我们 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>的 #submissions 频道发布，或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）联系我们。</p>
+  <h2 id="submit">如何提交模型？</h2>
+  <p>请先在 GitHub 或 Hugging Face 公开权重，再在我们 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>的 #submissions 频道发布，或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）联系我们。</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
 </footer>
-<script src="../assets/app.js?v=a2f94e99" defer></script>
+<script src="../assets/app.js?v=d0a64a85" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

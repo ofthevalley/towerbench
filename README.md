@@ -24,9 +24,9 @@ Many people train AI agents in Clash Royale simulators, but each project measure
 | Schedule | full round robin, 50 matchups per pair; each matchup is two games on one seed, with seats and decks swapped |
 | Time limit | 250 ms of wall time per decision; a bot late on more than 5% of its decisions isn't listed |
 | Card and tower level | 11 |
-| Rating | Bradley-Terry maximum likelihood, Elo scale (400, base 10), anchored to Lily's IL at 1000, bootstrap confidence intervals |
+| Rating | Bradley-Terry maximum likelihood, Elo scale (400, base 10), anchored to Lily Baseline at 1000, bootstrap confidence intervals |
 
-Full rules: https://ofthevalley.cc/towerbench/spec.html
+Full rules: https://ofthevalley.cc/towerbench/evaluation.html#rules
 
 ## Get a bot on the board
 

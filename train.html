@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=c2f802d9">
+<link rel="stylesheet" href="assets/style.css?v=9fe864a4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="./">Leaderboard</a><a href="getstarted.html" aria-current="page">Get started</a><a href="spec.html">Rules</a><a href="decks.html">Decks</a></nav>
+    <nav class="nav" aria-label="Main"><a href="./">Specialists</a><a href="generalists.html">Generalists</a><a href="about.html">About</a><a href="evaluation.html">Evaluation</a><a href="decks.html">Decks</a><a href="getstarted.html" aria-current="page">Training</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">English</span><span class="lang-short">EN</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Language"><li><a href="train.html" hreflang="en" lang="en" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="zh/train.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -52,7 +52,7 @@
 <div class="wrap narrow doc">
   <h1 class="page-title">Train a bot</h1>
 
-  <p>TowerBench exists to see better bots. Our own bots are on the leaderboard, and we would like you to beat them. Everything below is free and public: the simulator, a replay dataset, our checkpoints and the code that trained them. No prior experience with training models is assumed.</p>
+  <p>TowerBench exists to see better bots. Our own bots are on the leaderboard, and we would like you to beat them. Everything below is free and public: the simulator, our checkpoints and the code that trained them. No prior experience with training models is assumed.</p>
 
   <h2>What you need</h2>
   <ul>
@@ -73,8 +73,8 @@
   <h2>2. Get a starting checkpoint</h2>
   <p>You don't have to start from zero. Our two models are public and were trained in exactly this environment (crforge observation schema 4, card and tower level 11, 20-tick command delay):</p>
   <ul>
-    <li><b>Lily's IL</b> (<code>lily-il-20261130.pt</code>): learned by imitating top human players. A good base for your own training.</li>
-    <li><b>Lily's PPO</b> (<code>lily-ppo-20261202.pt</code>): Lily's IL improved with reinforcement learning. The one to beat.</li>
+    <li><b>Lily Baseline</b> (<code>lily-il-20261130.pt</code>): learned by imitating top human players. A good base for your own training.</li>
+    <li><b>Lily's PPO</b> (<code>lily-ppo-20261202.pt</code>): Lily Baseline improved with reinforcement learning. The one to beat.</li>
   </ul>
   <p>Both are in the <code>checkpoints/</code> folder of the <code>lily</code> branch of <a href="https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints" rel="noopener">ofthevalley/clash-ai</a>, a fork of <a href="https://github.com/ethan-mcgee/clash-ai" rel="noopener">ethan-mcgee/clash-ai</a> (MIT). Getting the code also gets the checkpoints:</p>
   <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
@@ -88,16 +88,16 @@ net, meta = load_net("checkpoints/lily-ppo-20261202.pt")</code></pre>
   <p>Play it against crforge's scripted bot to check everything works:</p>
   <pre><code>python -m clashai.eval.scorecard --policy checkpoints/lily-ppo-20261202.pt --opponent scripted --seeds 20</code></pre>
 
-  <h2>3. Get the dataset</h2>
-  <p><a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> on Hugging Face holds 156,160 top-ladder replays (about 540 MB) on the same game data version. The repository turns them into crforge battles and training rows. Each step prints the folder name the next step takes:</p>
-  <pre><code>python -m clashai.data.download                    # download and check the dataset
+  <h2>3. Prepare the training data</h2>
+  <p>The repository downloads top-ladder replays on the same game data version and turns them into crforge battles and training rows. Each step prints the folder name the next step takes:</p>
+  <pre><code>python -m clashai.data.download                    # download and check the replays
 python -m clashai.data.convert --deck all --limit 30000   # replay the battles in crforge
 python -m clashai.data.label --run &lt;converted folder&gt;     # turn each battle into decisions
 python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1   # training rows</code></pre>
   <p>Converting 30,000 replays takes about an hour on an 8-core CPU. <code>docs/DATA.md</code> explains what each step does and how accurate the conversion is.</p>
 
   <h2>4. Imitation learning (optional)</h2>
-  <p>Imitation learning teaches a network to copy the moves human players made. It is how Lily's IL was made, and a fast way to a decent bot:</p>
+  <p>Imitation learning teaches a network to copy the moves human players made. It is how Lily Baseline was made, and a fast way to a decent bot:</p>
   <pre><code>python -m clashai.train.bc --name my-il --rows &lt;rows folder&gt; --steps 40000</code></pre>
   <p>Add <code>--init checkpoints/lily-il-20261130.pt</code> to continue from our model instead of starting from scratch. <code>docs/IMITATION.md</code> has our results and what mattered (more decks helped more than anything else).</p>
 
@@ -107,7 +107,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
     --init checkpoints/lily-ppo-20261202.pt \
     --index dataset/&lt;labelled folder&gt;/index.jsonl --hours 8</code></pre>
   <ul>
-    <li><code>--generalist</code> trains on every deck in the dataset, which is what TowerBench requires.</li>
+    <li><code>--generalist</code> trains on every deck in the training data, which is what TowerBench requires.</li>
     <li><code>--init</code> is your starting checkpoint; <code>--reference</code> (default: the same) is the model it stays close to.</li>
     <li>The run keeps the best checkpoint by its own held-out scorecard as <code>best.pt</code>, and <code>--resume</code> continues a stopped run.</li>
     <li>Lily's PPO used a learning rate of 5e-6 to 1e-5, a KL target of 0.03, self-play against its past versions in 30–50% of games, and win/loss plus a small tower-damage reward. The checkpoint's README lists every setting.</li>
@@ -120,7 +120,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
 
   <h2>Ideas to beat us</h2>
   <ul>
-    <li>Train longer, on more replays: we used only 17,000 of the 156,160.</li>
+    <li>Train longer, on more replays: we used only 17,000.</li>
     <li>Use a bigger network, or add search that looks a few moves ahead.</li>
     <li>Train against the deck pool on the <a href="decks.html">Decks</a> page, with every tower troop.</li>
     <li>Or ignore all of this and build something new: any method is welcome, as long as the weights are public.</li>
@@ -133,7 +133,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js?v=a2f94e99" defer></script>
+<script src="assets/app.js?v=d0a64a85" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

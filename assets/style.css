@@ -738,7 +738,6 @@ table.board { min-width: 720px; font-family: var(--font-body); font-size: .92rem
 .spec-list b { font-weight: 600; }
 .board.decks { min-width: 0; }
 .board.decks td { white-space: normal; height: auto; padding: 6px 10px; }
-.board.decks th:first-child, .board.decks td:first-child { width: 40px; }
 .board.decks th { padding: 6px 10px; }
 
 /* Footer stays at the bottom on short pages */
@@ -858,9 +857,8 @@ html { scroll-behavior: smooth; }
 }
 
 /* decks: one column per card, then the tower troop. Fixed column widths (long names wrap), the table only as wide as its columns. */
-.board-card:has(.board.decks) { width: fit-content; max-width: 100%; }
+.board-card:has(> .table-scroll > .board.decks) { width: fit-content; max-width: 100%; }
 .board.decks { font-size: .9rem; table-layout: fixed; width: auto; min-width: 0; }
-.board.decks col.c-id { width: 44px; }
 .board.decks col.c-card { width: 7.6em; }
 :lang(zh) .board.decks col.c-card { width: 7em; }
 .board.decks td.card, .board.decks td.tower, .board.decks td:last-child { white-space: normal; padding: 5px 8px; line-height: 1.3; overflow-wrap: anywhere; }
@@ -879,9 +877,6 @@ html { scroll-behavior: smooth; }
 }
 :root[data-theme="dark"] .board.decks tbody td.f-evo, :root[data-theme="dark"] .form.f-evo { background: #2f2450; color: #dccbff; }
 :root[data-theme="dark"] .board.decks tbody td.f-hero, :root[data-theme="dark"] .form.f-hero { background: #3a3018; color: #f6d47c; }
-.board.decks th:first-child, .board.decks td:first-child { position: sticky; left: 0; z-index: 2; background: var(--surface); }
-.board.decks thead th:first-child { background: var(--thead-bg); z-index: 3; }
-.board.decks tbody tr:nth-child(even) td:first-child { background: var(--row-alt); }
 
 /* Leaderboard columns (3 Dec): original alignment, roomier header row and cells */
 .board:not(.decks) th button.sort { padding: 10px 14px; gap: 4px; }
@@ -905,3 +900,113 @@ html { scroll-behavior: smooth; }
   .theme-btn, .disc-btn { width: 32px; height: 32px; }
   .lang-btn { height: 32px; }
 }
+/* decks grouped by archetype: one heading row per group */
+.board.decks tbody tr.arch-head th { position: sticky; left: 0; text-align: left; padding: 14px 10px 6px; font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; letter-spacing: .01em; color: var(--text); background: var(--surface); border-bottom: 2px solid var(--line-strong); }
+.board.decks tbody tr.arch-head:hover th { background: var(--surface); }
+.board.decks tbody tr.arch-head .arch-n { font-family: var(--font-body); font-size: .8rem; color: var(--muted); margin-left: 6px; }
+/* specialist board: archetype with its subarchetype under it, credit under the model, the deck as a wrapped card list */
+.board.spec .c-prov { display: block; font-size: .72rem; font-weight: 400; }
+/* Show deck: looks like a text link (it is a button, since it toggles the row rather than going anywhere) */
+.deck-toggle { font: inherit; color: var(--brand); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.deck-toggle:hover { text-decoration-thickness: 2px; }
+.deck-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+.board.spec tbody tr.deck-row td { height: auto; padding: 4px 10px 10px; white-space: normal; }
+.board.spec tbody tr.deck-row:hover td { background: inherit; }
+.deck-mini-wrap { overflow-x: auto; }
+/* author names: a cap on the column width, so one long name can't widen it for everyone.
+   Names past the cap fade out on the right (app.js adds .over); hovering shows the full name. */
+.board td.c-author a.trunc { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; padding-bottom: 5px; margin-bottom: -5px; }
+/* model names are never cut or wrapped: build.py caps them at 24 characters instead */
+.board td.c-model, .board td.c-model .name-wrap, .board td.c-model a.mname { white-space: nowrap; }
+.board td.c-author a.trunc { max-width: 8.5em; }
+.board td a.trunc.over { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2em), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2em), transparent); }
+/* specialist board stripes: every row is followed by its (usually hidden) deck row, so count in pairs */
+.board.spec > tbody > tr:nth-child(even) > td { background: transparent; }
+.board.spec > tbody > tr.spec-row:nth-child(4n+3) > td, .board.spec > tbody > tr.deck-row:nth-child(4n+4) > td { background: var(--row-alt); }
+.board.spec > tbody > tr.spec-row:hover > td { background: var(--row-hover); }
+@media (max-width: 640px) {
+  .board.spec tbody tr:nth-child(even) td.c-rank, .board.spec tbody tr:nth-child(even) td.c-model { background: var(--surface); }
+  .board.spec tbody tr.spec-row:nth-child(4n+3) td.c-rank, .board.spec tbody tr.spec-row:nth-child(4n+3) td.c-model { background: var(--row-alt); }
+  .board.spec tbody tr.spec-row:hover td.c-rank, .board.spec tbody tr.spec-row:hover td.c-model { background: var(--row-hover); }
+}
+/* the open deck's name gets a small caret so it's clear which row is open */
+.deck-toggle::after { content: ""; display: inline-block; width: .38em; height: .38em; margin-left: .45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.2em) rotate(45deg); }
+.deck-toggle[aria-expanded="true"]::after { transform: translateY(.05em) rotate(-135deg); }
+/* Author column hidden for now (kept in the markup and data) */
+.board th.c-author, .board td.c-author { display: none; }
+/* a deck as a row of same-size portrait card tiles: plain for normal cards, a purple glow and gem for Evo,
+   gold for Hero and Champion (as in the game's deck screen), then the tower troop. Names only, no art. */
+.cr-deck { list-style: none; margin: 0; padding: 18px 22px 10px; display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 12px; }
+.cr-card { position: relative; box-sizing: border-box; width: 74px; height: 88px; flex: none; display: flex; align-items: center; justify-content: center;
+  padding: 5px 2px; border-radius: 8px; border: 3px solid #8d96ab; background: #f3f5f9;
+  text-align: center; font-size: .84rem; font-weight: 700; line-height: 1.15; color: var(--text); overflow-wrap: break-word; word-break: normal; -webkit-hyphens: manual; hyphens: manual; white-space: normal; }
+.cr-card .cr-name { display: block; min-width: 0; width: 100%; }
+.cr-card.f-evo { border-color: #b24cf2; background: #e6d0fc; color: #3e1c73; box-shadow: 0 0 0 1px #e9c8ff, 0 0 10px 1px rgba(178, 76, 242, .55); }
+.cr-card.f-hero { border-color: #f0a818; background: #fce6a6; color: #5a3e00; box-shadow: 0 0 0 1px #ffe39a, 0 0 10px 1px rgba(240, 168, 24, .55); }
+.cr-card .gem { position: absolute; top: -12px; left: 50%; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); border-radius: 2px; border: 2px solid #fff; }
+.cr-card.f-evo .gem { background: #9b3fe6; }
+.cr-card.f-hero .gem { background: #eaa10e; }
+:root[data-theme="dark"] .cr-card:not(.tower) { background: #242c44; border-color: #5d6884; color: var(--text); }
+:root[data-theme="dark"] .cr-card.f-evo { background: #312456; border-color: #b24cf2; color: #eadbff; box-shadow: 0 0 10px 1px rgba(178, 76, 242, .5); }
+:root[data-theme="dark"] .cr-card.f-hero { background: #3e3111; border-color: #f0a818; color: #ffe7a6; box-shadow: 0 0 10px 1px rgba(240, 168, 24, .45); }
+:root[data-theme="dark"] .cr-card .gem { border-color: #1d2439; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cr-card:not(.tower) { background: #242c44; border-color: #5d6884; color: var(--text); }
+  :root:not([data-theme="light"]) .cr-card.f-evo { background: #312456; border-color: #b24cf2; color: #eadbff; box-shadow: 0 0 10px 1px rgba(178, 76, 242, .5); }
+  :root:not([data-theme="light"]) .cr-card.f-hero { background: #3e3111; border-color: #f0a818; color: #ffe7a6; box-shadow: 0 0 10px 1px rgba(240, 168, 24, .45); }
+  :root:not([data-theme="light"]) .cr-card .gem { border-color: #1d2439; }
+}
+/* leaderboard pages: a narrower, centred column with wide side margins; the short numeric columns get
+   tight fixed widths so spare width goes to the model name instead of spreading the numbers out */
+main .wrap.board-page { max-width: 1000px; }
+.board th.c-rank { width: 64px; }
+.board th.c-rating { width: 84px; }
+.board th.c-wl { width: 96px; }
+.board th.c-games { width: 76px; }
+.board th.c-win { width: 72px; }
+.board th.c-released { width: 124px; }
+.board.spec th.c-arch { width: 150px; }
+/* Decks page: one section per archetype group, each deck a row of card tiles */
+.deck-groups { margin-top: 8px; }
+.deck-group { margin: 0 0 8px; }
+.doc .deck-group h2.arch-head { font-size: 1.3rem; margin: 28px 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--line-strong); }
+.deck-group .arch-n { font-family: var(--font-body); font-size: .85rem; color: var(--muted); margin-left: 6px; font-weight: 400; }
+.deck-list { list-style: none; margin: 0; padding: 0; }
+.deck-list > .deck-item { display: flex; align-items: center; padding: 6px 0 10px; border-bottom: 1px solid var(--line); }
+.deck-item .deck-share { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.deck-list > .deck-item:last-child { border-bottom: 0; }
+/* tower troop: a tile the same size as a card, shaped like a tower, with three battlements on top (drawn with clip-path:
+   the outer shape is the border colour, ::before is the face, inset by the border width) */
+.cr-card.tower { width: 74px; height: 88px; margin-left: 22px; padding: 14px 2px 4px; border: 0; border-radius: 0; box-shadow: none; background: #8d96ab;
+  clip-path: path("M 0 5 Q 0 0 5 0 L 13 0 Q 18 0 18 5 L 18 11 L 28 11 L 28 5 Q 28 0 33 0 L 41 0 Q 46 0 46 5 L 46 11 L 56 11 L 56 5 Q 56 0 61 0 L 69 0 Q 74 0 74 5 L 74 80 Q 74 88 66 88 L 8 88 Q 0 88 0 80 Z"); color: var(--text); font-weight: 700; }
+.cr-card.tower::before { content: ""; position: absolute; inset: 3px; background: #f3f5f9; clip-path: path("M 0 3 Q 0 0 3 0 L 9 0 Q 12 0 12 3 L 12 11 L 28 11 L 28 3 Q 28 0 31 0 L 37 0 Q 40 0 40 3 L 40 11 L 56 11 L 56 3 Q 56 0 59 0 L 65 0 Q 68 0 68 3 L 68 77 Q 68 82 63 82 L 5 82 Q 0 82 0 77 Z"); }
+.cr-card.tower .cr-name { position: relative; }
+:root[data-theme="dark"] .cr-card.tower { background: #5d6884; }
+:root[data-theme="dark"] .cr-card.tower::before { background: #242c44; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cr-card.tower { background: #5d6884; }
+  :root:not([data-theme="light"]) .cr-card.tower::before { background: #242c44; }
+}
+/* normal cards: a faint tint for rarity (Evo and Hero keep their stronger colour, border and glow) */
+.cr-card.r-common { background: #e8f0fc; }
+.cr-card.r-rare { background: #fdeee0; }
+.cr-card.r-epic { background: #f4ecfc; }
+.cr-card.r-legendary { background: #e2f5f1; }
+:root[data-theme="dark"] .cr-card.r-common { background: #1f2b45; }
+:root[data-theme="dark"] .cr-card.r-rare { background: #342a20; }
+:root[data-theme="dark"] .cr-card.r-epic { background: #2a2440; }
+:root[data-theme="dark"] .cr-card.r-legendary { background: #1b3437; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cr-card.r-common { background: #1f2b45; }
+  :root:not([data-theme="light"]) .cr-card.r-rare { background: #342a20; }
+  :root:not([data-theme="light"]) .cr-card.r-epic { background: #2a2440; }
+  :root:not([data-theme="light"]) .cr-card.r-legendary { background: #1b3437; }
+}
+/* Decks page bar: a plain download link on the left, the "Draw chance" column heading on the right above the percentages */
+.deck-bar { display: flex; align-items: flex-end; justify-content: space-between; margin: 16px 0 -6px; }
+.deck-dl { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.deck-dl:hover { text-decoration-thickness: 2px; }
+.deck-dl svg { width: 15px; height: 15px; flex: none; }
+.deck-col { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.doc .deck-group h2.arch-head { display: flex; align-items: baseline; }
+.deck-group .arch-share { margin-left: auto; font-family: var(--font-body); font-size: .95rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }

@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c2f802d9">
+<link rel="stylesheet" href="../assets/style.css?v=9fe864a4">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="主导航"><a href="about.html">关于</a><a href="./">排行榜</a><a href="getstarted.html" aria-current="page">快速开始</a><a href="spec.html">规则</a><a href="decks.html">卡组</a></nav>
+    <nav class="nav" aria-label="主导航"><a href="./">专精</a><a href="generalists.html">通用</a><a href="about.html">关于</a><a href="evaluation.html">评测</a><a href="decks.html">卡组</a><a href="getstarted.html" aria-current="page">训练</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../train.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="train.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="切换主题">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -52,7 +52,7 @@
 <div class="wrap narrow doc">
   <h1 class="page-title">训练 AI</h1>
 
-  <p>我们做 TowerBench，是希望看到更强的 AI。我们自己的 AI 也在榜上，欢迎你来超越它们。下面用到的一切都免费公开：模拟器、回放数据集、我们的 checkpoint 以及训练代码。即使没有训练模型的经验，也可以照着步骤完成。</p>
+  <p>我们做 TowerBench，是希望看到更强的 AI。我们自己的 AI 也在榜上，欢迎你来超越它们。下面用到的一切都免费公开：模拟器、我们的 checkpoint 以及训练代码。即使没有训练模型的经验，也可以照着步骤完成。</p>
 
   <h2>准备工作</h2>
   <ul>
@@ -73,8 +73,8 @@
   <h2>2. 下载初始 checkpoint</h2>
   <p>你不必从零开始。我们的两个模型均已公开，且都是在该环境中训练的（crforge 观测 schema 4，卡牌和防御塔 11 级，指令延迟 20 tick）：</p>
   <ul>
-    <li><b>Lily's IL</b>（<code>lily-il-20261130.pt</code>）：模仿顶尖人类玩家训练而成，适合作为你训练的起点。</li>
-    <li><b>Lily's PPO</b>（<code>lily-ppo-20261202.pt</code>）：在 Lily's IL 的基础上经强化学习进一步提升，是你需要超越的目标。</li>
+    <li><b>Lily Baseline</b>（<code>lily-il-20261130.pt</code>）：模仿顶尖人类玩家训练而成，适合作为你训练的起点。</li>
+    <li><b>Lily's PPO</b>（<code>lily-ppo-20261202.pt</code>）：在 Lily Baseline 的基础上经强化学习进一步提升，是你需要超越的目标。</li>
   </ul>
   <p>两个模型都位于 <a href="https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints" rel="noopener">ofthevalley/clash-ai</a> 仓库 <code>lily</code> 分支的 <code>checkpoints/</code> 目录中。该仓库 fork 自 <a href="https://github.com/ethan-mcgee/clash-ai" rel="noopener">ethan-mcgee/clash-ai</a>（MIT 许可证），克隆后即可获得 checkpoint：</p>
   <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
@@ -88,16 +88,16 @@ net, meta = load_net("checkpoints/lily-ppo-20261202.pt")</code></pre>
   <p>让它与 crforge 自带的脚本 AI 对战几局，确认一切正常：</p>
   <pre><code>python -m clashai.eval.scorecard --policy checkpoints/lily-ppo-20261202.pt --opponent scripted --seeds 20</code></pre>
 
-  <h2>3. 下载数据集</h2>
-  <p>Hugging Face 上的 <a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> 收录了 156,160 局天梯高杯段回放（约 540 MB），游戏数据版本与本榜相同。仓库中的脚本会将其转换为 crforge 对局和训练样本，每一步都会输出下一步所需的目录名：</p>
-  <pre><code>python -m clashai.data.download                    # download and check the dataset
+  <h2>3. 准备训练数据</h2>
+  <p>仓库中的脚本会下载游戏数据版本与本榜相同的天梯高杯段回放，并将其转换为 crforge 对局和训练样本，每一步都会输出下一步所需的目录名：</p>
+  <pre><code>python -m clashai.data.download                    # download and check the replays
 python -m clashai.data.convert --deck all --limit 30000   # replay the battles in crforge
 python -m clashai.data.label --run &lt;converted folder&gt;     # turn each battle into decisions
 python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1   # training rows</code></pre>
   <p>在 8 核 CPU 上转换 30,000 局回放约需一小时。各步骤的具体作用及转换精度，见 <code>docs/DATA.md</code>。</p>
 
   <h2>4. 模仿学习（可选）</h2>
-  <p>模仿学习让网络模仿人类玩家的出牌。Lily's IL 就是这样训练出来的，这也是快速得到一个不错 AI 的方法：</p>
+  <p>模仿学习让网络模仿人类玩家的出牌。Lily Baseline 就是这样训练出来的，这也是快速得到一个不错 AI 的方法：</p>
   <pre><code>python -m clashai.train.bc --name my-il --rows &lt;rows folder&gt; --steps 40000</code></pre>
   <p>加上 <code>--init checkpoints/lily-il-20261130.pt</code> 就能在我们的模型上微调，而不必从头训练。我们的实验结果和影响效果的关键因素见 <code>docs/IMITATION.md</code>（其中最重要的一点：训练用的卡组越多，效果越好）。</p>
 
@@ -107,7 +107,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
     --init checkpoints/lily-ppo-20261202.pt \
     --index dataset/&lt;labelled folder&gt;/index.jsonl --hours 8</code></pre>
   <ul>
-    <li><code>--generalist</code> 表示使用数据集中的所有卡组训练，这是 TowerBench 的要求。</li>
+    <li><code>--generalist</code> 表示使用训练数据中的所有卡组训练，这是 TowerBench 的要求。</li>
     <li><code>--init</code> 指定初始 checkpoint；<code>--reference</code> 指定需要保持接近的参考模型，默认与初始 checkpoint 相同。</li>
     <li>训练过程中会根据内置的留出集 scorecard 将最佳 checkpoint 保存为 <code>best.pt</code>；中断后可用 <code>--resume</code> 继续训练。</li>
     <li>Lily's PPO 的训练设置：学习率 5e-6 至 1e-5，KL 目标 0.03，30–50% 的对局与自身历史版本自我对弈，奖励为胜负结果加少量防御塔伤害。完整设置见 checkpoint 的 README。</li>
@@ -120,7 +120,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
 
   <h2>超越我们的思路</h2>
   <ul>
-    <li>训练更久，使用更多回放：156,160 局中我们只用了 17,000 局。</li>
+    <li>训练更久，使用更多回放：我们只用了 17,000 局。</li>
     <li>使用更大的网络，或加入能向前多看几步的搜索。</li>
     <li>使用<a href="decks.html">卡组</a>页面中的卡组池训练，覆盖全部皇家塔部队。</li>
     <li>也可以另辟蹊径：任何方法都欢迎，只要公开权重。</li>
@@ -133,7 +133,7 @@ python -m clashai.train.rows --dataset &lt;labelled folder&gt; --wait-keep 0.1  
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
 </footer>
-<script src="../assets/app.js?v=a2f94e99" defer></script>
+<script src="../assets/app.js?v=d0a64a85" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

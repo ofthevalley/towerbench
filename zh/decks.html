@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=c2f802d9">
+<link rel="stylesheet" href="../assets/style.css?v=9fe864a4">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="主导航"><a href="about.html">关于</a><a href="./">排行榜</a><a href="getstarted.html">快速开始</a><a href="spec.html">规则</a><a href="decks.html" aria-current="page">卡组</a></nav>
+    <nav class="nav" aria-label="主导航"><a href="./">专精</a><a href="generalists.html">通用</a><a href="about.html">关于</a><a href="evaluation.html">评测</a><a href="decks.html" aria-current="page">卡组</a><a href="getstarted.html">训练</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../decks.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="decks.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="切换主题">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -49,26 +49,17 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap doc">
+<div class="wrap doc board-page">
   <h1 class="page-title">卡组</h1>
-  <p>每组对局中，每个 AI 都会从这 200 套卡组中随机分配到一套，因此每套都要会打。</p>
-  <p><a class="dl-link" href="../data/decks.json" download="towerbench-decks.json">下载 JSON</a></p>
-  <p class="form-legend"><span class="form f-evo">觉醒</span><span class="form f-hero">精英 / 英雄</span></p>
-  <div class="board-card">
-    <div class="table-scroll" tabindex="0" role="region" aria-label="卡组">
-      <table class="board decks">
-        <colgroup><col class="c-id"><col class="c-card" span="8"><col class="c-card"></colgroup>
-        <thead><tr><th class="r" scope="col">#</th><th scope="colgroup" colspan="8">卡牌</th><th scope="col">皇家塔部队</th></tr></thead>
-        <tbody id="decks-body"></tbody>
-      </table>
-    </div>
-  </div>
+  <p>卡组在对局中如何抽取，见<a href="evaluation.html">评测</a>页面。</p>
+  <div class="deck-bar"><a class="deck-dl" href="../data/decks.json" download="towerbench-decks.json"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>下载 JSON</a><span class="deck-col">抽取概率</span></div>
+  <div class="deck-groups" id="decks-body" role="region" aria-label="卡组"></div>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
 </footer>
-<script src="../assets/app.js?v=a2f94e99" defer></script>
+<script src="../assets/app.js?v=d0a64a85" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get started · TowerBench</title>
+<title>Training · TowerBench</title>
 <meta name="description" content="How to download the simulator and the models, run a model, play against one, train one and submit it.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
-<meta property="og:title" content="Get started · TowerBench">
+<meta property="og:title" content="Training · TowerBench">
 <meta property="og:description" content="How to download the simulator and the models, run a model, play against one, train one and submit it.">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/getstarted.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=c2f802d9">
+<link rel="stylesheet" href="assets/style.css?v=9fe864a4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="./">Leaderboard</a><a href="getstarted.html" aria-current="page">Get started</a><a href="spec.html">Rules</a><a href="decks.html">Decks</a></nav>
+    <nav class="nav" aria-label="Main"><a href="./">Specialists</a><a href="generalists.html">Generalists</a><a href="about.html">About</a><a href="evaluation.html">Evaluation</a><a href="decks.html">Decks</a><a href="getstarted.html" aria-current="page">Training</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="Language: English" title="Language"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">English</span><span class="lang-short">EN</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Language"><li><a href="getstarted.html" hreflang="en" lang="en" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="zh/getstarted.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -50,7 +50,8 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc">
-  <h1 class="page-title">Get started</h1>
+  <h1 class="page-title">Training</h1>
+  <p>Want to train your own bots, but don't know how to do it? This page will give you the necessary information to get you started.</p>
 
   <h2 id="simulator">How do I download the simulator?</h2>
   <p>The simulator is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an open-source project under the Apache-2.0 license. Bots play crforge tag <code>v16.635.13-range-16.635.10-16.635.13</code> with game data version 16.635.8.</p>
@@ -62,20 +63,10 @@
   <p>Models marked "!" were trained in other simulators. Their own repositories explain how to run them.</p>
 
   <h2 id="run">How do I run a model locally?</h2>
-  <p>Each model's repository says how to load it. For a model trained with <a href="https://github.com/ofthevalley/clash-ai/tree/lily" rel="noopener">clash-ai</a>, install the code with its copy of crforge:</p>
-  <pre><code>git clone -b lily https://github.com/ofthevalley/clash-ai
-cd clash-ai
-python -m pip install torch --index-url https://download.pytorch.org/whl/cu124
-python -m pip install -e third_party/crforge/python
-python -m pip install -e ".[dev]"</code></pre>
-  <p><code>docs/SETUP.md</code> in the repository shows how to build crforge's tables. To load a checkpoint in Python:</p>
-  <pre><code>from clashai.model.policy import load_net
-net, meta = load_net("&lt;model&gt;.pt")</code></pre>
-  <p>Play it against crforge's scripted bot:</p>
-  <pre><code>python -m clashai.eval.scorecard --policy &lt;model&gt;.pt --opponent scripted --seeds 20</code></pre>
+  <p>Each model's repository explains how to install it, load its weights and play it in crforge. For our own models, the <a href="train.html">training guide</a> covers the setup.</p>
 
   <h2 id="play">How do I play against a model locally?</h2>
-  <p>Export the model to ONNX:</p>
+  <p>For our own models, export the model to ONNX:</p>
   <pre><code>python -m pip install -e ".[export]"
 python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.onnx</code></pre>
   <p>Then run crforge's desktop app from the crforge folder (<code>third_party/crforge</code>):</p>
@@ -83,7 +74,7 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
   <p>The desktop app plays at level 16 unless you pass <code>--level</code>. TowerBench uses level 11.</p>
 
   <h2 id="versus">How do I pit two models against each other?</h2>
-  <p>For two models trained with clash-ai, give one as the policy and the other as the opponent:</p>
+  <p>For two of our own models, give one as the policy and the other as the opponent:</p>
   <pre><code>python -m clashai.eval.scorecard --policy &lt;model A&gt;.pt --opponent &lt;model B&gt;.pt --seeds 20</code></pre>
   <p>It prints model A's score; above 0.5 means A won more. To run a full round robin the way TowerBench does, use the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>.</p>
 
@@ -92,7 +83,7 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
 
   <h2 id="train">How do I train a model?</h2>
   <p>Imitation learning trains a network to copy the moves human players made. Reinforcement learning then has it play many games and shifts it toward the moves that won.</p>
-  <p>You can start from our checkpoints instead of from zero. One of the replay datasets is <a href="https://huggingface.co/datasets/A1A2CV3/IL_Replay_1115" rel="noopener">IL_Replay_1115</a> on Hugging Face. You need a computer with an NVIDIA GPU.</p>
+  <p>You can start from our checkpoints instead of from zero. You need a computer with an NVIDIA GPU.</p>
   <p>The <a href="train.html">step-by-step training guide</a> covers every step.</p>
 
   <h2 id="port">How do I port a model from another simulator?</h2>
@@ -106,14 +97,14 @@ python -m clashai.export.onnx --checkpoint &lt;model&gt;.pt --out &lt;model&gt;.
   <p>Every simulator gets the game's physics slightly differently: unit speeds, ranges, targeting and timing. A model that only runs through an adapter keeps the habits of its old simulator and is marked "!" on the leaderboard.</p>
   <p>A short fine-tuning run in crforge usually fixes most of this. Continue training from your model for a while, with imitation learning on replays converted to crforge or a short reinforcement learning run that stays close to the original model. The <a href="train.html">training guide</a> shows both. The fine-tuned model is a new model: list your original as its upstream when you submit it.</p>
 
-  <h2 id="submit">I have trained a stronger bot than all of you.</h2>
-  <p>Great! If you want to get on the leaderboard, first release its weights publicly on GitHub or Hugging Face. It must be a generalist that can play any deck. Then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
+  <h2 id="submit">How do I submit a model?</h2>
+  <p>First release its weights publicly on GitHub or Hugging Face. Then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js?v=a2f94e99" defer></script>
+<script src="assets/app.js?v=d0a64a85" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

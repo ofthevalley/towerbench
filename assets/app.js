@@ -134,7 +134,7 @@
   function sortValue(m, key) {
     switch (key) {
       case "rank": return m._rank;
-      case "name": return m.name.toLowerCase();
+      case "name": return (m.model || m.name).toLowerCase();
       case "author": return m.author.name.toLowerCase();
       case "base": return m._base ? m._base.name.toLowerCase() : "~";
       case "released": return m.released || "";
@@ -159,17 +159,16 @@
     });
     body.innerHTML = models.map(function (m) {
       var rank = m._rank;
-      var pct = m.games ? (100 * m.wins / m.games).toFixed(1) : "–";
+      var pct = m.games ? (100 * m.wins / m.games).toFixed(1) + "%" : "–";
       return "<tr>" +
         '<td class="c-rank"><span class="rank r' + rank + '">' + rank + "</span></td>" +
-        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" rel="noopener" title="' + esc(m.name) + '">' + esc(m.name) + "</a>" + (m.adapted ? "\u00a0" + adaptedMark() : "") + "</span></td>" +
+        '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" class="mname" rel="noopener" title="' + esc(m.name) + '">' + esc(m.model || m.name) + "</a>" + (m.adapted ? "\u00a0" + adaptedMark() : "") + "</span></td>" +
         '<td class="r num c-rating">' + m.rating + "</td>" +
-        '<td class="r num">' + pct + "</td>" +
         '<td class="r num c-dim">' + m.wins + " / " + m.losses + "</td>" +
         '<td class="r num c-dim">' + m.games + "</td>" +
-        '<td class="c-author"><a href="' + esc(m.author.url) + '" rel="noopener">' + esc(m.author.name) + "</a></td>" +
+        '<td class="r num c-dim">' + pct + "</td>" +
+        '<td class="c-author"><a href="' + esc(m.author.url) + '" class="trunc" rel="noopener" title="' + esc(m.author.name) + '">' + esc(m.author.name) + "</a></td>" +
         '<td class="c-released">' + (m.released ? medDate(m.released) : "") + "</td>" +
-        '<td class="c-base">' + (m._base ? (m._base.url ? '<a href="' + esc(m._base.url) + '" rel="noopener">' + esc(m._base.name) + "</a>" : esc(m._base.name)) : "") + "</td>" +
         "</tr>";
     }).join("");
     document.querySelectorAll("table.board th").forEach(function (th) {
@@ -178,6 +177,7 @@
       var on = b.getAttribute("data-key") === SORT.key;
       th.setAttribute("aria-sort", on ? (SORT.dir > 0 ? "ascending" : "descending") : "none");
     });
+    markOverflow();
     var up = $("#updated");
     if (up) up.textContent = T("Updated ", "更新于 ") + longDate(board.season.updated);
   }
@@ -188,6 +188,53 @@
     if (SORT.key === key) SORT.dir = -SORT.dir;
     else SORT = { key: key, dir: TEXT_KEYS[key] ? 1 : -1 };
     renderBoard(BOARD);
+  });
+
+  /* long model and author names are cut at a fixed width and fade out; the full name is in the title tooltip */
+  function markOverflow() {
+    document.querySelectorAll("table.board a.trunc").forEach(function (a) { a.classList.toggle("over", a.scrollWidth > a.clientWidth + 1); });
+  }
+  markOverflow();
+  window.addEventListener("resize", markOverflow);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markOverflow);
+
+  /* specialist board sorting: rows are built into the page; each moves together with its deck row */
+  var SPEC_SORT = { key: "rank", dir: 1 };
+  var SPEC_NUM = { rank: 1, rating: 1, wl: 1, games: 1, winpct: 1 };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("table.board.spec button.sort");
+    if (!b) return;
+    var key = b.getAttribute("data-key"), table = b.closest("table"), body = table.querySelector("tbody");
+    if (SPEC_SORT.key === key) SPEC_SORT.dir = -SPEC_SORT.dir;
+    else SPEC_SORT = { key: key, dir: (key === "rank" || !SPEC_NUM[key] && key !== "released") ? 1 : -1 };
+    var rows = Array.prototype.slice.call(body.querySelectorAll("tr.spec-row"));
+    function val(r) { var v = r.getAttribute("data-" + key) || ""; return SPEC_NUM[key] ? +v : v; }
+    rows.sort(function (a, c) {
+      var x = val(a), y = val(c);
+      if (x < y) return -SPEC_SORT.dir;
+      if (x > y) return SPEC_SORT.dir;
+      return +a.getAttribute("data-rank") - +c.getAttribute("data-rank");
+    });
+    rows.forEach(function (r) { var d = r.nextElementSibling; body.appendChild(r); if (d && d.classList.contains("deck-row")) body.appendChild(d); });
+    table.querySelectorAll("th").forEach(function (th) {
+      var s = th.querySelector("button.sort");
+      if (!s) return;
+      var on = s.getAttribute("data-key") === SPEC_SORT.key;
+      th.setAttribute("aria-sort", on ? (SPEC_SORT.dir > 0 ? "ascending" : "descending") : "none");
+    });
+  });
+
+  /* specialist board: clicking a row's deck name opens the deck under it; rows open and close independently */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("button.deck-toggle");
+    if (!b) return;
+    var row = document.getElementById(b.getAttribute("aria-controls"));
+    if (!row) return;
+    var open = b.getAttribute("aria-expanded") !== "true";
+    row.hidden = !open;
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.closest("tr").classList.toggle("open", open);
+    b.title = open ? T("Hide deck", "隐藏卡组") : T("Show deck", "显示卡组");
   });
 
   /* scale labels above the bars: as many as fit with at least 44 px between them, else just the two ends */
@@ -245,7 +292,7 @@
     var id = new URLSearchParams(location.search).get("id");
     var idx = byId(board), m = idx[id];
     if (!m) {
-      host.innerHTML = '<div class="page-hero"><h1>Model not found</h1><p class="lede">No model with that id is on the board. <a href="./">Back to the leaderboard</a>.</p></div>';
+      host.innerHTML = '<div class="page-hero"><h1>Model not found</h1><p class="lede">No model with that id is on the board. <a href="generalists.html">Back to the leaderboard</a>.</p></div>';
       return;
     }
     ranked(board);
@@ -327,34 +374,62 @@
     Promise.all([
       fetch(BASE + "data/decks.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      names
+      names,
+      fetch(BASE + "data/card_rarity.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ])
       .then(function (res) {
-        var d = res[0], zh = res[1];
+        var d = res[0], zh = res[1], RAR = (res[2] && res[2].rarity) || {};
         function card(n) { return esc(zh[n] || n); }
         /* Evo cells purple; Hero and Champion cells gold (they share the deck's hero slot, as in the game).
            Cards show in the game's slot order: slot 1 Evo, slot 2 Hero or Champion, slot 3 the second Evo, Hero or Champion, then the rest. The form stays in the text for screen readers. */
         var CHAMPS = ["Archer Queen", "Boss Bandit", "Goblinstein", "Golden Knight", "Little Prince", "Mighty Miner", "Monk", "Skeleton King"];
         var FORM = { Evo: ["f-evo", T("Evo", "觉醒")], Hero: ["f-hero", T("Hero", "精英")], Champion: ["f-hero", T("Champion", "英雄")] };
-        function parse(c) {
-          var m = /^(.*) \((Evo|Hero)\)$/.exec(c);
-          if (m) return { name: zh[m[1]] || (zh[c] ? zh[c].replace(/^(觉醒|精英)/, "") : m[1]), form: m[2] };
-          return { name: zh[c] || c, form: CHAMPS.indexOf(c) >= 0 ? "Champion" : "" };
+        /* card names are plain; deck.forms says which slot is an Evo or Hero (champions are plain cards in the data) */
+        function parse(c, f) {
+          var form = f === "evo" ? "Evo" : f === "hero" ? "Hero" : CHAMPS.indexOf(c) >= 0 ? "Champion" : "";
+          return { name: zh[c] || c, form: form, rar: (RAR[c] || "").toLowerCase() };
         }
-        function cell(x) {
-          if (!x.form) return '<td class="card">' + esc(x.name) + "</td>";
+        /* each deck is a row of same-size card tiles (the markup build.py writes for the specialist board) */
+        /* soft hyphens for words too wide for a tile, so they break as "Tomb-stone" (same list as build.py) */
+        var HYPH = {"Berserker": "Berser­ker", "Skeletons": "Skele­tons", "Barbarian": "Barbar­ian", "Executioner": "Execu\u00adtioner", "Lumberjack": "Lumber\u00adjack", "Musketeers": "Muske\u00adteers", "Musketeer": "Muske\u00adteer", "Earthquake": "Earth\u00adquake", "Firecracker": "Fire\u00adcracker", "Demolisher": "Demol\u00adisher", "Goblinstein": "Goblin\u00adstein", "Tombstone": "Tomb\u00adstone", "Cannoneer": "Cannon\u00adeer", "Barbarians": "Barbar\u00adians", "Suspicious": "Suspi\u00adcious", "Fisherman": "Fisher\u00adman", "Graveyard": "Grave\u00adyard"};
+        function hy(n) { return n.split(" ").map(function (w) { return HYPH[w] || w; }).join(" "); }
+        function tile(x) {
+          if (!x.form) return '<li class="cr-card r-' + x.rar + '"><span class="cr-name">' + esc(hy(x.name)) + "</span></li>";
           var f = FORM[x.form];
-          return '<td class="card ' + f[0] + '" title="' + f[1] + '">' + esc(x.name) + '<span class="sr-only"> (' + f[1] + ")</span></td>";
+          return '<li class="cr-card ' + f[0] + '" title="' + f[1] + '"><span class="gem" aria-hidden="true"></span><span class="cr-name">' + esc(hy(x.name)) +
+            '</span><span class="sr-only"> (' + f[1] + ")</span></li>";
         }
-        body.innerHTML = d.decks.map(function (deck, i) {
+        var TOWER = T("Tower troop", "皇家塔部队");
+        /* "Princess", not "Tower Princess" */
+        function towerName(t) { return zh[t] ? zh[t].replace(/^皇家塔/, "") : t.replace(/^Tower /, ""); }
+        function row(deck) {
           var E = [], H = [], R = [];
-          deck.cards.forEach(function (c) { var x = parse(c); (x.form === "Evo" ? E : x.form ? H : R).push(x); });
+          deck.cards.forEach(function (c, i) { var x = parse(c, (deck.forms || [])[i]); (x.form === "Evo" ? E : x.form ? H : R).push(x); });
           var cs = [E.shift() || R.shift(), H.shift() || R.shift(), E.shift() || H.shift() || R.shift()]
             .concat(E, H, R).filter(Boolean);
-          return '<tr><td class="r num">' + (deck.id || i + 1) + "</td>" + cs.map(cell).join("") + '<td class="tower">' + card(deck.tower) + "</td></tr>";
+          var fine = deck.fine;
+          var sub = fine && fine !== deck.group ? ' title="' + esc(fine) + '"' : "";
+          return '<li class="deck-item"><ul class="cr-deck"' + sub + ">" + cs.map(tile).join("") +
+            '<li class="cr-card tower" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li></ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
+        }
+        /* each deck's draw chance: under 1% with two decimals */
+        function pct(x) { var v = 100 * x; return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }
+        /* Decks grouped by archetype (win condition): most-drawn groups first, then most-drawn decks within a group. */
+        var groups = {}, share = {}, order = [];
+        d.decks.slice().sort(function (a, b) { return (b.share || 0) - (a.share || 0) || a.id - b.id; }).forEach(function (deck) {
+          var a = deck.group || T("Other", "其他");
+          if (!groups[a]) { groups[a] = []; share[a] = 0; order.push(a); }
+          groups[a].push(row(deck));
+          share[a] += deck.share || 0;
+        });
+        order.sort(function (a, b) { return share[b] - share[a] || groups[b].length - groups[a].length || (a < b ? -1 : 1); });
+        body.innerHTML = order.map(function (a) {
+          var n = groups[a].length;
+          return '<section class="deck-group"><h2 class="arch-head">' + esc(a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
+            "</span>" + (share[a] ? '<span class="arch-share">' + pct(share[a]) + "</span>" : "") + '</h2><ul class="deck-list">' + groups[a].join("") + "</ul></section>";
         }).join("");
       })
-      .catch(function () { body.innerHTML = '<tr><td colspan="10">' + T("Could not load <code>data/decks.json</code>.", "无法加载 <code>data/decks.json</code>。") + "</td></tr>"; });
+      .catch(function () { body.innerHTML = "<p>" + T("Could not load <code>data/decks.json</code>.", "无法加载 <code>data/decks.json</code>。") + "</p>"; });
   }
   renderDecks();
 
