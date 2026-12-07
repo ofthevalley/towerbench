@@ -1140,3 +1140,68 @@ main .wrap.board-page { max-width: 1000px; }
   .cr-elixir .drop { grid-area: drop; justify-self: end; align-self: center; }
   .cr-elixir .ev { grid-area: ev; justify-self: start; font-size: 1.05rem; }
 }
+/* ---- Phones with large text or a narrow screen: nothing is cut off and nothing runs past the edge.
+   An entry is a plain block: rank pinned left, rating pinned right (both centred), and the second line
+   (deck, W / L, winrate) is made of inline pieces that wrap to a third line when they don't fit. ---- */
+@media (max-width: 900px) {
+  .board:not(.decks) > tbody > tr:not(.deck-row) { display: block; position: relative; padding: 9px calc(3em + 22px) 9px 44px; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { position: absolute !important; left: 0; top: 50%; transform: translateY(-50%); width: 44px; text-align: center; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rating { position: absolute !important; right: 0; top: 50%; transform: translateY(-50%); padding-right: 12px; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model { display: block; white-space: normal; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model a.mname { white-space: normal; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-arch,
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-wl,
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-win { display: inline-block; vertical-align: baseline; margin: 4px .9em 0 0; white-space: nowrap; }
+  .board.spec > tbody > tr:not(.deck-row) > td.c-win { display: none; }
+}
+/* the deck on a phone: always 4 columns; tiles shrink when the screen is narrow, and their text
+   scales with the tile (container units), so a long name never breaks mid-word */
+@media (max-width: 640px) {
+  .cr-deck { display: grid; grid-template-columns: repeat(4, minmax(0, 66px)); justify-content: center; gap: 12px min(12px, 3%); max-width: none; width: 100%; box-sizing: border-box; }
+  .cr-card, .cr-card.tower { width: auto; height: auto; aspect-ratio: 66 / 80; container-type: inline-size; }
+  .cr-card .cr-name { font-size: min(.78rem, 20cqi); }
+  .cr-card.tower .cr-name { font-size: min(.78rem, 18cqi); }
+  .cr-card.cond .cr-name { font-size: min(.62rem, 16cqi); }
+  .cr-card .gem { width: min(16px, 25%); height: auto; aspect-ratio: 1; margin-left: 0; transform: translateX(-50%) rotate(45deg); top: max(-11px, -17%); }
+  /* tower outline as a scalable mask instead of a fixed 66 x 80 px path */
+  .cr-card.tower { clip-path: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 80' preserveAspectRatio='none'%3E%3Cpath d='M 0 4.5 Q 0 0 4.5 0 L 11.6 0 Q 16.1 0 16.1 4.5 L 16.1 10 L 25 10 L 25 4.5 Q 25 0 29.4 0 L 36.6 0 Q 41 0 41 4.5 L 41 10 L 49.9 10 L 49.9 4.5 Q 49.9 0 54.4 0 L 61.5 0 Q 66 0 66 4.5 L 66 72.7 Q 66 80 58.9 80 L 7.1 80 Q 0 80 0 72.7 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 80' preserveAspectRatio='none'%3E%3Cpath d='M 0 4.5 Q 0 0 4.5 0 L 11.6 0 Q 16.1 0 16.1 4.5 L 16.1 10 L 25 10 L 25 4.5 Q 25 0 29.4 0 L 36.6 0 Q 41 0 41 4.5 L 41 10 L 49.9 10 L 49.9 4.5 Q 49.9 0 54.4 0 L 61.5 0 Q 66 0 66 4.5 L 66 72.7 Q 66 80 58.9 80 L 7.1 80 Q 0 80 0 72.7 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .cr-card.tower::before { clip-path: none;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 74' preserveAspectRatio='none'%3E%3Cpath d='M 0 2.7 Q 0 0 2.6 0 L 7.9 0 Q 10.6 0 10.6 2.7 L 10.6 9.9 L 24.7 9.9 L 24.7 2.7 Q 24.7 0 27.4 0 L 32.6 0 Q 35.3 0 35.3 2.7 L 35.3 9.9 L 49.4 9.9 L 49.4 2.7 Q 49.4 0 52.1 0 L 57.4 0 Q 60 0 60 2.7 L 60 69.5 Q 60 74 55.6 74 L 4.4 74 Q 0 74 0 69.5 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 74' preserveAspectRatio='none'%3E%3Cpath d='M 0 2.7 Q 0 0 2.6 0 L 7.9 0 Q 10.6 0 10.6 2.7 L 10.6 9.9 L 24.7 9.9 L 24.7 2.7 Q 24.7 0 27.4 0 L 32.6 0 Q 35.3 0 35.3 2.7 L 35.3 9.9 L 49.4 9.9 L 49.4 2.7 Q 49.4 0 52.1 0 L 57.4 0 Q 60 0 60 2.7 L 60 69.5 Q 60 74 55.6 74 L 4.4 74 Q 0 74 0 69.5 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  /* the average elixir takes the three columns next to the tower */
+  .cr-elixir { grid-column: span 3; height: auto; align-self: center; margin-left: 0; white-space: normal; flex-wrap: wrap; }
+}
+/* Decks page group heading: with large text the share wraps under the name instead of running past the edge */
+.doc .deck-group h2.arch-head { flex-wrap: wrap; column-gap: 8px; }
+/* phones: always some room between the deck and the edges (the glow and gems included); on the smallest
+   screens the tiles get a little narrower instead */
+@media (max-width: 640px) {
+  .cr-deck { padding-left: 10px; padding-right: 10px; }
+  .cr-card:not(.tower), .cr-card.tower { aspect-ratio: auto; height: 80px; }
+}
+@media (max-width: 640px) {
+  /* the name keeps its normal phone size on every screen; gaps shrink before tiles do, and a word too long
+     for a narrow tile breaks with a proper hyphen rather than mid-word */
+  .cr-deck { column-gap: min(12px, 2.4%); }
+  .cr-card .cr-name, .cr-card.tower .cr-name { font-size: 11.2px; -webkit-hyphens: auto; hyphens: auto; }
+  .cr-card.cond .cr-name { font-size: 9px; }
+}
+@media (max-width: 640px) {
+  /* replaces the auto-hyphenation above: the name stays 11.2 px unless the tile is too narrow for the longest
+     word (Lightning 51.6 px; Cannoneer 60.5 px on a tower), then it shrinks, keeping ~5% to spare. 100cqi = text width. */
+  .cr-deck { padding-left: 6px; padding-right: 6px; }
+  .cr-card, .cr-card.tower { padding-left: 2px; padding-right: 2px; }
+  .cr-card .cr-name { font-size: min(11.2px, 21cqi); -webkit-hyphens: manual; hyphens: manual; }
+  .cr-card.tower { padding-left: 4px; padding-right: 4px; }   /* its 3 px outline sits inside the padding */
+  .cr-card.tower .cr-name { font-size: min(11.2px, 19.5cqi); -webkit-hyphens: manual; hyphens: manual; }
+  .cr-card.tower.long .cr-name { font-size: min(10px, 16.5cqi); }
+  .cr-card.cond .cr-name { font-size: min(9px, 17cqi); }
+  /* Decks page: the elixir stacks (label over drop and number), so it never runs into the draw chance */
+  .deck-list .cr-elixir { grid-column: span 2; display: grid; grid-template-columns: auto auto; grid-template-areas: "el el" "drop ev";
+    justify-content: start; align-content: center; column-gap: 5px; row-gap: 3px; margin-left: 4px; }
+  .deck-list .cr-elixir .el { grid-area: el; font-size: .78rem; }
+  .deck-list .cr-elixir .drop { grid-area: drop; justify-self: end; align-self: center; }
+  .deck-list .cr-elixir .ev { grid-area: ev; justify-self: start; }
+}

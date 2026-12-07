@@ -419,7 +419,7 @@
           var fine = deck.fine;
           var sub = fine && fine !== deck.group ? ' title="' + esc(fine) + '"' : "";
           return '<li class="deck-item"><ul class="cr-deck"' + sub + ">" + cs.map(tile).join("") +
-            '<li class="cr-card tower" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
+            '<li class="cr-card tower' + (Math.max.apply(null, towerName(deck.tower).split(/\s+/).map(function (w) { return w.length; })) >= 9 ? " long" : "") + '" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
         }
         /* each deck's draw chance: under 1% with two decimals */
         function pct(x) { var v = 100 * x; return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }
