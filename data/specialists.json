@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "frozen_board": "generalist ratings of 2026-12-06, held fixed",
+ "updated": "2026-12-07",
+ "frozen_board": "generalist ratings of 2026-12-07, held fixed",
  "entries": [
   {
    "id": "spec-crrl-graveyard",
@@ -27,16 +27,16 @@
     "Barbarian Barrel"
    ],
    "tower": "Tower Princess",
-   "rating": 1417,
+   "rating": 1432,
    "ci": [
-    1357,
-    1487
+    1385,
+    1481
    ],
-   "games": 200,
-   "wins": 170,
+   "games": 396,
+   "wins": 335,
    "draws": 0,
-   "losses": 30,
-   "late_share": 0.0,
+   "losses": 61,
+   "late_share": 0.00015,
    "provisional": false,
    "model": "cr-rl PPO",
    "archetype_short": "Splashyard",
@@ -67,20 +67,60 @@
     "Skeletons"
    ],
    "tower": "Tower Princess",
-   "rating": 1270,
+   "rating": 1293,
    "ci": [
-    1212,
-    1326
+    1248,
+    1346
    ],
-   "games": 200,
-   "wins": 146,
-   "draws": 0,
-   "losses": 54,
-   "late_share": 1e-05,
+   "games": 320,
+   "wins": 229,
+   "draws": 2,
+   "losses": 89,
+   "late_share": 5e-05,
    "provisional": false,
    "model": "RoyaleFish v3634",
    "archetype_short": "Minion Giant",
    "group": "Minion Giant"
+  },
+  {
+   "id": "spec-buttercup-gskel",
+   "name": "Buttercup",
+   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+   "credit": "Buttercup by B)",
+   "adapted": true,
+   "released": "2026-12-05",
+   "author": {
+    "name": "B)",
+    "url": "https://huggingface.co/beeahk"
+   },
+   "deck_name": "giant-skeleton-ram-witch",
+   "archetype": "Giant Skeleton",
+   "subarchetype": "Ram Giant Skeleton",
+   "deck": [
+    "Battle Ram (Evo)",
+    "Elite Barbarians (Evo)",
+    "Wizard (Hero)",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Mother Witch",
+    "Vines",
+    "Zappies"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1241,
+   "ci": [
+    1188,
+    1301
+   ],
+   "games": 232,
+   "wins": 163,
+   "draws": 0,
+   "losses": 69,
+   "late_share": 0.00017,
+   "provisional": false,
+   "model": "Buttercup",
+   "archetype_short": "Bridge Spam",
+   "group": "Bridge Spam"
   },
   {
    "id": "spec-rf-hog26-v1881",
@@ -107,18 +147,58 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 987,
+   "rating": 949,
    "ci": [
-    937,
-    1043
+    897,
+    1002
    ],
-   "games": 200,
-   "wins": 92,
+   "games": 242,
+   "wins": 82,
    "draws": 0,
-   "losses": 108,
-   "late_share": 0.00059,
+   "losses": 160,
+   "late_share": 0.00057,
    "provisional": false,
    "model": "RoyaleFish v1881",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog"
+  },
+  {
+   "id": "spec-buttercup-hog26",
+   "name": "Buttercup",
+   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+   "credit": "Buttercup by B)",
+   "adapted": true,
+   "released": "2026-12-05",
+   "author": {
+    "name": "B)",
+    "url": "https://huggingface.co/beeahk"
+   },
+   "deck_name": "hog-2.6",
+   "archetype": "Hog",
+   "subarchetype": "Hog 2.6",
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 946,
+   "ci": [
+    888,
+    994
+   ],
+   "games": 200,
+   "wins": 69,
+   "draws": 0,
+   "losses": 131,
+   "late_share": 0.00019,
+   "provisional": false,
+   "model": "Buttercup",
    "archetype_short": "Hog 2.6",
    "group": "Hog"
   },
@@ -147,98 +227,18 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 909,
+   "rating": 906,
    "ci": [
-    854,
-    963
+    843,
+    968
    ],
-   "games": 200,
-   "wins": 85,
+   "games": 228,
+   "wins": 72,
    "draws": 0,
-   "losses": 115,
-   "late_share": 0.00094,
+   "losses": 156,
+   "late_share": 0.00226,
    "provisional": false,
    "model": "FirstLight Specialist 2",
-   "archetype_short": "Hog 2.6",
-   "group": "Hog"
-  },
-  {
-   "id": "spec-buttercup-gskel",
-   "name": "Buttercup",
-   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
-   "credit": "Buttercup by B)",
-   "adapted": true,
-   "released": "2026-12-05",
-   "author": {
-    "name": "B)",
-    "url": "https://huggingface.co/beeahk"
-   },
-   "deck_name": "giant-skeleton-ram-witch",
-   "archetype": "Giant Skeleton",
-   "subarchetype": "Ram Giant Skeleton",
-   "deck": [
-    "Battle Ram (Evo)",
-    "Elite Barbarians (Evo)",
-    "Wizard (Hero)",
-    "Barbarian Barrel",
-    "Giant Skeleton",
-    "Mother Witch",
-    "Vines",
-    "Zappies"
-   ],
-   "tower": "Tower Princess",
-   "rating": 904,
-   "ci": [
-    851,
-    956
-   ],
-   "games": 200,
-   "wins": 84,
-   "draws": 0,
-   "losses": 116,
-   "late_share": 0.0,
-   "provisional": false,
-   "model": "Buttercup",
-   "archetype_short": "Bridge Spam",
-   "group": "Bridge Spam"
-  },
-  {
-   "id": "spec-buttercup-hog26",
-   "name": "Buttercup",
-   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
-   "credit": "Buttercup by B)",
-   "adapted": true,
-   "released": "2026-12-05",
-   "author": {
-    "name": "B)",
-    "url": "https://huggingface.co/beeahk"
-   },
-   "deck_name": "hog-2.6",
-   "archetype": "Hog",
-   "subarchetype": "Hog 2.6",
-   "deck": [
-    "Cannon (Evo)",
-    "Skeletons (Evo)",
-    "Musketeer (Hero)",
-    "Fireball",
-    "Hog Rider",
-    "Ice Golem",
-    "Ice Spirit",
-    "The Log"
-   ],
-   "tower": "Tower Princess",
-   "rating": 454,
-   "ci": [
-    366,
-    536
-   ],
-   "games": 200,
-   "wins": 36,
-   "draws": 0,
-   "losses": 164,
-   "late_share": 1e-05,
-   "provisional": false,
-   "model": "Buttercup",
    "archetype_short": "Hog 2.6",
    "group": "Hog"
   }

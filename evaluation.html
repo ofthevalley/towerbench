@@ -53,12 +53,12 @@
   <h1 class="page-title">Evaluation</h1>
 
   <h2 id="generalists">Generalists</h2>
-  <p>Every generalist plays every other generalist in matchups of two games. In the first game each bot is dealt a deck from the pool of 200 meta decks; in the second, the two bots swap decks, so neither side wins just by drawing the better deck. Decks are drawn in proportion to how often top players use them.</p>
+  <p>Generalists are bots that can play any deck. Every generalist plays every other generalist in matchups of two games. In the first game each bot is dealt a deck from the pool of 200 meta decks; in the second, the two bots swap decks, so neither side wins just by drawing the better deck. Decks are drawn in proportion to how often top players use them.</p>
   <p>Ratings are fitted to all of these games at once with an Elo-style model, so a win over a strong bot counts for more than a win over a weak one. These ratings are our own and have nothing to do with the ranked medals of Clash Royale.</p>
   <p>Ratings only compare bots with each other. Our model Lily Baseline is anchored at a rating of 1000, which never changes, and every other generalist's rating is measured relative to it.</p>
 
   <h2 id="specialists">Specialists</h2>
-  <p>We evaluate specialists only after evaluating the generalists and freezing their ratings. A specialist's rating depends on the generalist leaderboard, but it never moves the generalists' ratings.</p>
+  <p>Specialists are bots trained to play one deck of their maker's choice. We evaluate specialists only after evaluating the generalists and freezing their ratings. A specialist's rating depends on the generalist leaderboard, but it never moves the generalists' ratings.</p>
   <p>Specialists play only against generalists, never against each other. A game between two specialists would mostly test whether one deck counters the other, while playing against decks drawn from the whole pool tests a specialist's all-round skill against a wide variety of opponents.</p>
 
   <h2 id="rules">Full rules</h2>

@@ -4,7 +4,7 @@
   "season": {
     "name": "Leaderboard",
     "status": "First board",
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "engine": "crforge",
     "engine_tag": "v16.635.13-range-16.635.10-16.635.13",
     "engine_commit": "1f4243c4aec474199ba83edc329b651686c350c6",
@@ -15,8 +15,8 @@
     "command_delay_ticks": 20,
     "decision_ticks": 5,
     "deck_pool_size": 200,
-    "games_total": 3000,
-    "pairings_total": 1500,
+    "games_total": 2322,
+    "pairings_total": 1161,
     "adapted_tooltip": "This model wasn't trained in this environment. It runs through an adapter and may perform worse than it would natively.",
     "type_tooltips": {
       "RL": "Reinforcement learning: trained by playing games against itself and other bots.",
@@ -50,16 +50,16 @@
       "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR/tree/yes-delay",
       "base_model": null,
       "run_id": "firstlight-everlight",
-      "rating": 1212,
-      "games": 716,
-      "wins": 524,
+      "rating": 1216,
+      "games": 616,
+      "wins": 424,
       "draws": 15,
       "losses": 177,
-      "pairs": 355,
-      "opponents": 8,
+      "pairs": 308,
+      "opponents": 7,
       "ci": [
-        1179,
-        1247
+        1182,
+        1252
       ],
       "model": "FirstLight Everlight"
     },
@@ -86,16 +86,16 @@
       "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
       "base_model": null,
       "run_id": "royalefish-b-general-v275",
-      "rating": 1207,
-      "games": 716,
-      "wins": 527,
+      "rating": 1213,
+      "games": 616,
+      "wins": 429,
       "draws": 0,
-      "losses": 189,
-      "pairs": 355,
-      "opponents": 8,
+      "losses": 187,
+      "pairs": 308,
+      "opponents": 7,
       "ci": [
-        1172,
-        1245
+        1176,
+        1254
       ],
       "model": "RoyaleFish v275"
     },
@@ -119,21 +119,57 @@
       ],
       "checkpoint": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
       "native": "crforge",
-      "rating": 1145,
-      "games": 720,
-      "pairs": 357,
-      "opponents": 8,
+      "rating": 1149,
+      "games": 652,
+      "pairs": 326,
+      "opponents": 7,
       "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
-      "wins": 477,
+      "wins": 394,
       "draws": 0,
-      "losses": 243,
+      "losses": 258,
       "run_id": "lily-ppo-20261202",
       "base_model": "lily-il",
       "ci": [
-        1106,
-        1181
+        1111,
+        1187
       ],
       "model": "Lily's PPO"
+    },
+    {
+      "id": "buttercup",
+      "name": "Buttercup",
+      "adapted": true,
+      "type": "IL",
+      "type_detail": "Imitation learning (behaviour cloning) on about 227k human replays re-simulated in crforge",
+      "author": {
+        "name": "B)",
+        "url": "https://huggingface.co/beeahk"
+      },
+      "released": "2026-12-05",
+      "credit": [
+        {
+          "name": "Buttercup by B)",
+          "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+          "note": "Original model and its crforge adapter (buttercup_crforge.py, default settings). It runs as published, without the author's unpublished search."
+        }
+      ],
+      "checkpoint": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+      "native": "crforge, game data 16.635.3, with the author's own converter",
+      "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+      "run_id": "buttercup-e8-v2",
+      "base_model": null,
+      "rating": 1135,
+      "ci": [
+        1082,
+        1187
+      ],
+      "wins": 127,
+      "draws": 0,
+      "losses": 95,
+      "games": 222,
+      "pairs": 111,
+      "opponents": 7,
+      "model": "Buttercup"
     },
     {
       "id": "firstlight-general",
@@ -155,19 +191,19 @@
       ],
       "checkpoint": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
       "native": "its own engine",
-      "rating": 1076,
-      "games": 726,
-      "pairs": 360,
-      "opponents": 8,
+      "rating": 1095,
+      "games": 632,
+      "pairs": 316,
+      "opponents": 7,
       "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
-      "wins": 415,
+      "wins": 332,
       "draws": 8,
-      "losses": 303,
+      "losses": 292,
       "run_id": "firstlight-general",
       "base_model": null,
       "ci": [
-        1040,
-        1109
+        1059,
+        1130
       ],
       "model": "FirstLight General"
     },
@@ -191,19 +227,19 @@
       ],
       "checkpoint": "https://github.com/fabiospalla9-tech/RoyaleFish",
       "native": "RoyaleSim",
-      "rating": 1077,
-      "games": 726,
-      "pairs": 360,
-      "opponents": 8,
+      "rating": 1083,
+      "games": 650,
+      "pairs": 325,
+      "opponents": 7,
       "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
-      "wins": 418,
+      "wins": 331,
       "draws": 4,
-      "losses": 304,
+      "losses": 315,
       "run_id": "royalefish-b-general-12m-424k",
       "base_model": null,
       "ci": [
-        1042,
-        1111
+        1048,
+        1116
       ],
       "model": "RoyaleFish 12M"
     },
@@ -228,13 +264,13 @@
       "checkpoint": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
       "native": "crforge",
       "rating": 1000,
-      "games": 732,
-      "pairs": 363,
-      "opponents": 8,
+      "games": 640,
+      "pairs": 320,
+      "opponents": 7,
       "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
-      "wins": 354,
+      "wins": 257,
       "draws": 2,
-      "losses": 376,
+      "losses": 381,
       "run_id": "lily-il-20261130",
       "base_model": null,
       "anchor": true,
@@ -243,42 +279,6 @@
         1000
       ],
       "model": "Lily Baseline"
-    },
-    {
-      "id": "crownzero",
-      "name": "CrownZero",
-      "adapted": true,
-      "type": "Search",
-      "type_detail": "Look-ahead search in the simulator; plays from the visible board only",
-      "author": {
-        "name": "anishhchitnis",
-        "url": "https://github.com/anishhchitnis"
-      },
-      "released": "2026-10-31",
-      "credit": [
-        {
-          "name": "CrownZero by anishhchitnis",
-          "url": "https://github.com/anishhchitnis/crownzero",
-          "note": "Original search bot. TowerBench ported it to crforge."
-        }
-      ],
-      "checkpoint": "https://github.com/anishhchitnis/crownzero",
-      "native": "RoyaleSim",
-      "url": "https://github.com/anishhchitnis/crownzero",
-      "base_model": null,
-      "run_id": "crownzero-live",
-      "rating": 770,
-      "games": 742,
-      "wins": 182,
-      "draws": 0,
-      "losses": 560,
-      "pairs": 368,
-      "opponents": 8,
-      "ci": [
-        724,
-        812
-      ],
-      "model": "CrownZero"
     },
     {
       "id": "crforge-scripted",
@@ -301,78 +301,32 @@
       ],
       "checkpoint": "https://github.com/voonhous/crforge",
       "native": "crforge",
-      "rating": 470,
-      "games": 722,
-      "pairs": 358,
-      "opponents": 8,
+      "rating": 459,
+      "games": 616,
+      "pairs": 308,
+      "opponents": 7,
       "url": "https://github.com/voonhous/crforge",
-      "wins": 33,
+      "wins": 13,
       "draws": 1,
-      "losses": 688,
+      "losses": 602,
       "run_id": "crforge-scripted",
       "base_model": null,
       "ci": [
-        396,
-        531
+        346,
+        544
       ],
       "model": "crforge"
-    },
-    {
-      "id": "buttercup",
-      "name": "Buttercup",
-      "adapted": true,
-      "type": "IL",
-      "type_detail": "Imitation learning (behaviour cloning) on about 227k human replays re-simulated in crforge",
-      "author": {
-        "name": "B)",
-        "url": "https://huggingface.co/beeahk"
-      },
-      "released": "2026-12-05",
-      "credit": [
-        {
-          "name": "Buttercup by B)",
-          "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
-          "note": "Original model. TowerBench wrote the adapter that lets it play here; the model runs as published, without the author's unpublished search and rules."
-        }
-      ],
-      "checkpoint": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
-      "native": "crforge, game data 16.635.3, with the author's own converter",
-      "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
-      "run_id": "buttercup-e8",
-      "base_model": null,
-      "rating": 750,
-      "ci": [
-        680,
-        816
-      ],
-      "wins": 55,
-      "draws": 0,
-      "losses": 145,
-      "games": 200,
-      "pairs": 76,
-      "opponents": 8,
-      "model": "Buttercup"
     }
   ],
   "h2h": [
     {
       "a": "buttercup",
       "b": "crforge-scripted",
-      "games": 22,
+      "games": 16,
       "a_wdl": [
         16,
         0,
-        6
-      ]
-    },
-    {
-      "a": "buttercup",
-      "b": "crownzero",
-      "games": 42,
-      "a_wdl": [
-        22,
-        0,
-        20
+        0
       ]
     },
     {
@@ -380,49 +334,49 @@
       "b": "firstlight-everlight",
       "games": 16,
       "a_wdl": [
+        2,
         0,
-        0,
-        16
+        14
       ]
     },
     {
       "a": "buttercup",
       "b": "firstlight-general",
-      "games": 26,
+      "games": 32,
       "a_wdl": [
-        9,
+        21,
         0,
-        17
+        11
       ]
     },
     {
       "a": "buttercup",
       "b": "lily-il",
-      "games": 32,
+      "games": 40,
       "a_wdl": [
-        6,
+        30,
         0,
-        26
+        10
       ]
     },
     {
       "a": "buttercup",
       "b": "lily-ppo",
-      "games": 20,
+      "games": 52,
       "a_wdl": [
+        22,
         0,
-        0,
-        20
+        30
       ]
     },
     {
       "a": "buttercup",
       "b": "royalefish-general",
-      "games": 26,
+      "games": 50,
       "a_wdl": [
-        2,
+        29,
         0,
-        24
+        21
       ]
     },
     {
@@ -430,19 +384,9 @@
       "b": "royalefish-v275",
       "games": 16,
       "a_wdl": [
+        7,
         0,
-        0,
-        16
-      ]
-    },
-    {
-      "a": "crforge-scripted",
-      "b": "crownzero",
-      "games": 100,
-      "a_wdl": [
-        14,
-        0,
-        86
+        9
       ]
     },
     {
@@ -503,66 +447,6 @@
         0,
         0,
         100
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "firstlight-everlight",
-      "games": 100,
-      "a_wdl": [
-        2,
-        0,
-        98
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "firstlight-general",
-      "games": 100,
-      "a_wdl": [
-        23,
-        0,
-        77
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "lily-il",
-      "games": 100,
-      "a_wdl": [
-        19,
-        0,
-        81
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "lily-ppo",
-      "games": 100,
-      "a_wdl": [
-        7,
-        0,
-        93
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "royalefish-general",
-      "games": 100,
-      "a_wdl": [
-        16,
-        0,
-        84
-      ]
-    },
-    {
-      "a": "crownzero",
-      "b": "royalefish-v275",
-      "games": 100,
-      "a_wdl": [
-        9,
-        0,
-        91
       ]
     },
     {
