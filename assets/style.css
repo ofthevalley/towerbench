@@ -639,7 +639,7 @@ table.plain tr:last-child td { border-bottom: 0; }
 /* ---------- v2: plain rating-list layout ---------- */
 .page-title { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem); margin: 36px 0 4px; }
 .board-head { margin-bottom: 20px; }
-.updated { margin: 0; color: var(--text-2); font-weight: 600; }
+.updated { margin: 0; color: color-mix(in srgb, var(--muted) 72%, var(--bg)); font-weight: 400; font-size: .97rem; }   /* a quiet detail under the title */
 .board-head .btn { box-shadow: 0 3px 0 #b9800a; }
 table.board { min-width: 720px; }
 .board td, .board th { padding: 12px 14px; }
@@ -963,6 +963,7 @@ main .wrap.board-page { max-width: 1000px; }
 .board th.c-rating { width: 84px; }
 .board th.c-wl { width: 96px; }
 .board th.c-games { width: 76px; }
+.board .c-games { display: none; }   /* games column hidden (8 Dec 2026); the counts stay in the page and data */
 .board th.c-win { width: 72px; }
 .board th.c-released { width: 124px; }
 .board.spec th.c-arch { width: 150px; }
@@ -1175,6 +1176,16 @@ main .wrap.board-page { max-width: 1000px; }
 }
 /* Decks page group heading: with large text the share wraps under the name instead of running past the edge */
 .doc .deck-group h2.arch-head { flex-wrap: wrap; column-gap: 8px; }
+/* Decks page: each archetype folds open (8 Dec 2026); closed it shows only its name, deck count and draw chance */
+details.deck-group > summary { list-style: none; cursor: pointer; }
+details.deck-group > summary::-webkit-details-marker { display: none; }
+details.deck-group > summary:hover h2.arch-head { color: var(--brand); }
+details.deck-group > summary:focus-visible { outline: 2px solid var(--focus, currentColor); outline-offset: 2px; border-radius: 4px; }
+.doc details.deck-group h2.arch-head { margin: 0; padding: 14px 0 10px; border-bottom: 1px solid var(--line); }
+.doc details.deck-group[open] h2.arch-head { border-bottom: 2px solid var(--line-strong); margin-bottom: 4px; }
+.arch-chev { align-self: center; width: 9px; height: 9px; margin: 0 12px 0 2px; flex: none;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -2px); }
 /* phones: always some room between the deck and the edges (the glow and gems included); on the smallest
    screens the tiles get a little narrower instead */
 @media (max-width: 640px) {
@@ -1205,3 +1216,138 @@ main .wrap.board-page { max-width: 1000px; }
   .deck-list .cr-elixir .drop { grid-area: drop; justify-self: end; align-self: center; }
   .deck-list .cr-elixir .ev { grid-area: ev; justify-self: start; }
 }
+
+/* ---- Mirror page (8 Dec): a row of square deck buttons (joined, like the table edge), then the chosen
+   deck's tiles on the page background and its board ---- */
+.mirror-tabs, .lb-tabs { display: flex; flex-wrap: wrap; margin: 4px 0 18px; }
+.mirror-tab, .lb-tab {
+  display: inline-flex; align-items: center; padding: 6px 18px; margin: 0 -1px -1px 0; border-radius: 0;
+  font-size: .95rem; line-height: 1.5;
+  border: 1px solid var(--table-edge); background: var(--surface); color: var(--text-2);
+  font-weight: 600; text-decoration: none;
+}
+.mirror-tab:hover, .lb-tab:hover { background: var(--row-hover); color: var(--text); text-decoration: none; }
+.mirror-tab[aria-current="true"], .lb-tab[aria-current="page"] { position: relative; background: var(--thead-bg); border-color: var(--thead-bg); color: var(--thead-strong); }
+.mirror-board[hidden], [data-board][hidden] { display: none; }
+.mirror-board { margin-bottom: 28px; }   /* every board alike, so switching decks never moves the page */
+
+/* ---- "What is a ...?" note at the top right of each leaderboard page (8 Dec); hover or focus shows the tooltip ---- */
+.board-head { position: relative; }
+.page-help {
+  position: absolute; bottom: 0; right: 0; display: inline-flex; align-items: center; gap: 6px;   /* level with the Updated line */
+  color: var(--muted); font-size: .9rem; font-weight: 500; cursor: help;
+}
+.page-help svg { width: 16px; height: 16px; flex: none; }
+.page-help:hover, .page-help:focus-visible { color: var(--text-2); }
+@media (max-width: 720px) { .page-help { position: static; margin-bottom: 8px; } }
+/* on pages with board buttons the note sits at the right end of their row */
+.lb-tabs .page-help, .mirror-tabs .page-help { position: static; margin: 0 0 0 auto; align-self: center; padding-left: 12px; }
+/* the subtitle's two parts never break inside; on phones they stack, without the dot */
+.updated .upd-part { white-space: nowrap; }
+@media (max-width: 720px) {
+  .updated .upd-part { display: block; }
+  .updated .upd-sep { display: none; }
+  /* only the ? icon next to the board buttons, so they share one row; the tooltip still opens on tap */
+  .lb-tabs .page-help, .mirror-tabs .page-help { font-size: 0; gap: 0; padding: 6px 2px 6px 12px; margin-bottom: 0; }
+  .lb-tabs .page-help svg, .mirror-tabs .page-help svg { width: 22px; height: 22px; }
+}
+
+/* phones: the menu scrolls sideways; a fade at the right edge shows there is more (app.js sets .more-right) */
+.nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+
+/* ---- crowns on ranks 1-3 of the Specialists and Generalists tables (8 Dec 2026, evening); the Mirror boards keep
+   plain numbers. Numbers 1-3 use the same font and size as ranks 4+ and sit in the same centred column.
+   Crowns: research/podium_experiment_2026-12-08/crown_render_v2.py ---- */
+.board-card[data-board] .board td.c-rank { text-align: center; }
+.board-card[data-board] .board .rank:is(.r1, .r2, .r3) {
+  display: inline-flex; align-items: flex-end; justify-content: center; box-sizing: border-box;
+  width: 40px; height: 31px; margin: 0 -3px; padding-bottom: 2px; vertical-align: middle; line-height: 1;
+  background: center / contain no-repeat; font-weight: 700; text-shadow: 0 0 2px rgba(255, 255, 255, .8);
+}
+.board-card[data-board] .board .rank.r1 { background-image: url("podium/crown-1.png"); color: #2a1a00; }
+.board-card[data-board] .board .rank.r2 { background-image: url("podium/crown-2.png"); color: #1d2433; }
+.board-card[data-board] .board .rank.r3 { background-image: url("podium/crown-3.png"); color: #2e1404; }
+/* the top three rows are a little taller, to hold the crowns (table layout only; phone rows size themselves) */
+
+/* phones: a slightly wider rank gutter on the main boards, so crowns never touch the names */
+@media (max-width: 900px) {
+  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 66px; }
+  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 62px; min-width: 62px; max-width: 62px; padding: 0; box-sizing: border-box; }
+  .board-card[data-board] .board:not(.decks) > thead th.c-rank { width: 62px; }
+}
+/* W / L: the slashes line up in one centred column (wins right-aligned, losses left-aligned); table layout only */
+@media (min-width: 901px) {
+  .board th.c-wl, .board td.c-wl { text-align: center; }
+  .board th.c-wl button.sort { justify-content: center; }
+  .board td.c-wl .w, .board td.c-wl .l { display: inline-block; min-width: 3ch; font-variant-numeric: tabular-nums; }
+  .board td.c-wl .w { text-align: right; }
+  .board td.c-wl .l { text-align: left; }
+}
+/* ---- top-3 rows of the main boards (8 Dec, night): a metal tint across the row, strongest at the left and fading
+   to white, with a metal edge on the left. The page and the zebra rows are flat blue-grey,
+   so silver is told apart by its shape rather than its hue: a dark steel start and a fade, which no flat
+   row has. Mirror boards stay plain. ---- */
+:root {
+  --pod1-a: #fbe49a; --pod1-b: #fff1c4; --pod1-edge: #e0a012;
+  --pod2-a: #c5cdd9; --pod2-b: #e3e7ed; --pod2-edge: #6f7a8c;
+  --pod3-a: #f5caa9; --pod3-b: #fbe3d1; --pod3-edge: #c2703a;
+  --pod-end: #ffffff; --pod-sheen: rgba(255, 255, 255, .75);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --pod1-a: #6b5519; --pod1-b: #3a3119; --pod1-edge: #e0a012;
+  --pod2-a: #5d6573; --pod2-b: #2f3440; --pod2-edge: #b4bcc9;
+  --pod3-a: #6b3f22; --pod3-b: #3a2a1f; --pod3-edge: #d4874a;
+  --pod-end: #151a26; --pod-sheen: rgba(255, 255, 255, .10); } }
+:root[data-theme="dark"] {
+  --pod1-a: #6b5519; --pod1-b: #3a3119; --pod1-edge: #e0a012;
+  --pod2-a: #5d6573; --pod2-b: #2f3440; --pod2-edge: #b4bcc9;
+  --pod3-a: #6b3f22; --pod3-b: #3a2a1f; --pod3-edge: #d4874a;
+  --pod-end: #151a26; --pod-sheen: rgba(255, 255, 255, .10); }
+.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) > td,
+.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover > td { background: transparent !important; }
+.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) {
+  --pa: var(--pod1-a); --pb: var(--pod1-b); --pe: var(--pod1-edge);
+  background: linear-gradient(90deg, var(--pa), var(--pb) 40%, var(--pend, var(--pod-end)) 92%);
+  box-shadow: inset 4px 0 0 var(--pe);
+}
+.board-card[data-board] .board > tbody > tr:has(.rank.r2) { --pa: var(--pod2-a); --pb: var(--pod2-b); --pe: var(--pod2-edge); }
+.board-card[data-board] .board > tbody > tr:has(.rank.r3) { --pa: var(--pod3-a); --pb: var(--pod3-b); --pe: var(--pod3-edge); }
+.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover { filter: brightness(.97); }
+/* the model name on the darker left end of the top-3 tints gets a thin, sharp 1px outline in the page colour, so it stays crisp */
+:root { --pod-halo: rgba(255, 255, 255, .55); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pod-halo: rgba(13, 16, 24, .55); } }
+:root[data-theme="dark"] { --pod-halo: rgba(13, 16, 24, .55); }
+/* (outline on the model names removed 8 Dec at the user's request; --pod-halo kept for a later try) */
+/* the tints fade into the row's own zebra colour, so a striped row ends in the stripe colour */
+:root { --pod-end-alt: var(--row-alt); }
+.board-card[data-board] .board:not(.spec) > tbody > tr:nth-child(even):has(.rank:is(.r1, .r2, .r3)),
+.board-card[data-board] .board.spec > tbody > tr.spec-row:nth-child(4n+3):has(.rank:is(.r1, .r2, .r3)) { --pend: var(--row-alt); }
+/* crown numbers: white with a dark outline in each crown's own metal, the way game badges do it, so they read
+   against the crown instead of blending into it */
+.board-card[data-board] .board .rank:is(.r1, .r2, .r3) { color: #fff; font-weight: 800; --ol: #6b4300;
+  text-shadow: 1px 0 0 var(--ol), -1px 0 0 var(--ol), 0 1px 0 var(--ol), 0 -1px 0 var(--ol),
+               1px 1px 0 var(--ol), -1px 1px 0 var(--ol), 1px -1px 0 var(--ol), -1px -1px 0 var(--ol), 0 2px 0 var(--ol); }
+.board-card[data-board] .board .rank.r2 { color: #fff; --ol: #3c4556; }
+.board-card[data-board] .board .rank.r3 { color: #fff; --ol: #5c2a0a; }
+/* phones: second-line pieces that would wrap to a third line are hidden (app.js fitSecondLine) */
+.board td.fit-hide { display: none !important; }
+/* Decks page: the draw chance stays on the first line at the right; on a narrow phone the deck count
+   wraps under the archetype name instead of pushing the percentage down */
+.doc details.deck-group h2.arch-head { flex-wrap: nowrap; }
+.deck-group .arch-title { flex: 1 1 auto; min-width: 0; }
+.deck-group .arch-n { white-space: nowrap; }
+.deck-group .arch-share { flex: none; padding-left: 10px; }
+/* phones: a long model name ends in "…" (full name in its tooltip) instead of wrapping to a third line */
+@media (max-width: 900px) {
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model { white-space: nowrap; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model .name-wrap { display: flex; align-items: baseline; min-width: 0; max-width: 100%; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model a.mname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model .name-wrap > :not(a.mname) { flex: none; }
+}
+/* phones: the header's Rank and Model labels sit over the wider rank gutter (66px to the names) */
+@media (max-width: 900px) {
+  .board-card[data-board] .board:not(.decks) > thead > tr { grid-template-columns: 62px max-content max-content minmax(0, 1fr) auto; column-gap: 4px; }
+}
+/* the date of a board's last update: the first sentence of the footer on board pages */
+.site-footer .board-updated { color: inherit; }
+.board-updated[hidden] { display: none; }

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-07",
- "frozen_board": "generalist ratings of 2026-12-07, held fixed",
+ "updated": "2026-12-08",
+ "frozen_board": "generalist ratings of 2026-12-08, held fixed",
  "entries": [
   {
    "id": "spec-crrl-graveyard",
@@ -27,16 +27,16 @@
     "Barbarian Barrel"
    ],
    "tower": "Tower Princess",
-   "rating": 1432,
+   "rating": 1430,
    "ci": [
     1385,
-    1481
+    1478
    ],
-   "games": 396,
-   "wins": 335,
+   "games": 436,
+   "wins": 369,
    "draws": 0,
-   "losses": 61,
-   "late_share": 0.00015,
+   "losses": 67,
+   "late_share": 0.00014,
    "provisional": false,
    "model": "cr-rl PPO",
    "archetype_short": "Splashyard",
@@ -67,16 +67,16 @@
     "Skeletons"
    ],
    "tower": "Tower Princess",
-   "rating": 1293,
+   "rating": 1318,
    "ci": [
-    1248,
-    1346
+    1277,
+    1364
    ],
-   "games": 320,
-   "wins": 229,
+   "games": 452,
+   "wins": 337,
    "draws": 2,
-   "losses": 89,
-   "late_share": 5e-05,
+   "losses": 113,
+   "late_share": 4e-05,
    "provisional": false,
    "model": "RoyaleFish v3634",
    "archetype_short": "Minion Giant",
@@ -107,20 +107,60 @@
     "Zappies"
    ],
    "tower": "Tower Princess",
-   "rating": 1241,
+   "rating": 1239,
    "ci": [
-    1188,
-    1301
+    1196,
+    1286
    ],
-   "games": 232,
-   "wins": 163,
+   "games": 368,
+   "wins": 251,
    "draws": 0,
-   "losses": 69,
-   "late_share": 0.00017,
+   "losses": 117,
+   "late_share": 0.00011,
    "provisional": false,
    "model": "Buttercup",
    "archetype_short": "Bridge Spam",
    "group": "Bridge Spam"
+  },
+  {
+   "id": "spec-lightprobe-v7",
+   "name": "Light Probe v7",
+   "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-07",
+   "author": {
+    "name": "axiomgitt",
+    "url": "https://github.com/axiomgitt"
+   },
+   "deck_name": "graveyard-furnace-hut",
+   "archetype": "Graveyard",
+   "subarchetype": "GY Poison",
+   "deck": [
+    "Furnace (Evo)",
+    "Knight (Evo)",
+    "Ice Wizard (Hero)",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1124,
+   "ci": [
+    1083,
+    1172
+   ],
+   "games": 200,
+   "wins": 84,
+   "draws": 30,
+   "losses": 86,
+   "late_share": 0.00044,
+   "provisional": false,
+   "model": "Light Probe v7",
+   "archetype_short": "GY Poison",
+   "group": "Graveyard"
   },
   {
    "id": "spec-rf-hog26-v1881",
@@ -147,10 +187,10 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 949,
+   "rating": 946,
    "ci": [
-    897,
-    1002
+    890,
+    996
    ],
    "games": 242,
    "wins": 82,
@@ -187,10 +227,10 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 946,
+   "rating": 944,
    "ci": [
-    888,
-    994
+    887,
+    993
    ],
    "games": 200,
    "wins": 69,
@@ -227,10 +267,10 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 906,
+   "rating": 902,
    "ci": [
-    843,
-    968
+    838,
+    962
    ],
    "games": 228,
    "wins": 72,

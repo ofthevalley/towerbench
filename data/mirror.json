@@ -1,0 +1,223 @@
+{
+ "updated": "2026-12-08",
+ "decks": [
+  {
+   "id": "hog-2.6",
+   "name": "Hog 2.6",
+   "archetype": "Hog",
+   "anchor": "lily-il",
+   "entries": [
+    {
+     "name": "Lily's PPO",
+     "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+     "adapted": false,
+     "released": "2026-12-02",
+     "author": {
+      "name": "ofthevalley",
+      "url": "https://github.com/ofthevalley"
+     },
+     "model": "Lily's PPO",
+     "id": "lily-ppo",
+     "rating": 1416,
+     "ci": [
+      1363,
+      1487
+     ],
+     "games": 408,
+     "wins": 256,
+     "draws": 0,
+     "losses": 152,
+     "late_share": 7e-05,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    },
+    {
+     "name": "RoyaleFish 12M",
+     "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+     "adapted": true,
+     "released": "2026-11-24",
+     "author": {
+      "name": "Sen_normal",
+      "url": "https://github.com/fabiospalla9-tech"
+     },
+     "model": "RoyaleFish 12M",
+     "id": "royalefish-general",
+     "rating": 1402,
+     "ci": [
+      1344,
+      1467
+     ],
+     "games": 408,
+     "wins": 246,
+     "draws": 1,
+     "losses": 161,
+     "late_share": 3e-05,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    },
+    {
+     "name": "Buttercup",
+     "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+     "adapted": true,
+     "released": "2026-12-05",
+     "author": {
+      "name": "B)",
+      "url": "https://huggingface.co/beeahk"
+     },
+     "model": "Buttercup",
+     "id": "spec-buttercup-hog26",
+     "rating": 1394,
+     "ci": [
+      1337,
+      1460
+     ],
+     "games": 408,
+     "wins": 241,
+     "draws": 0,
+     "losses": 167,
+     "late_share": 0.00015,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    },
+    {
+     "name": "RoyaleFish Hog 2.6 v1881",
+     "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+     "adapted": true,
+     "released": "2026-11-16",
+     "author": {
+      "name": "Sen_normal",
+      "url": "https://github.com/fabiospalla9-tech"
+     },
+     "model": "RoyaleFish v1881",
+     "id": "spec-rf-hog26-v1881",
+     "rating": 1390,
+     "ci": [
+      1327,
+      1462
+     ],
+     "games": 284,
+     "wins": 163,
+     "draws": 0,
+     "losses": 121,
+     "late_share": 0.00042,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    },
+    {
+     "name": "FirstLight Hog 2.6 specialist 2",
+     "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
+     "adapted": true,
+     "released": null,
+     "author": {
+      "name": "Jaasssoooonnnnn",
+      "url": "https://github.com/Jaasssoooonnnnn"
+     },
+     "model": "FirstLight Specialist 2",
+     "id": "spec-fl-hog26-s2",
+     "rating": 1225,
+     "ci": [
+      1168,
+      1289
+     ],
+     "games": 200,
+     "wins": 74,
+     "draws": 0,
+     "losses": 126,
+     "late_share": 0.00123,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    },
+    {
+     "name": "Lily Baseline",
+     "url": "https://github.com/ofthevalley/clash-ai/tree/lily/checkpoints",
+     "adapted": false,
+     "released": "2026-12-02",
+     "author": {
+      "name": "ofthevalley",
+      "url": "https://github.com/ofthevalley"
+     },
+     "model": "Lily Baseline",
+     "id": "lily-il",
+     "rating": 1000,
+     "ci": [
+      1000,
+      1000
+     ],
+     "games": 320,
+     "wins": 33,
+     "draws": 1,
+     "losses": 286,
+     "late_share": 8e-05,
+     "provisional": false,
+     "deck": [
+      "Cannon (Evo)",
+      "Skeletons (Evo)",
+      "Musketeer (Hero)",
+      "Fireball",
+      "Hog Rider",
+      "Ice Golem",
+      "Ice Spirit",
+      "The Log"
+     ],
+     "tower": "Tower Princess",
+     "archetype": "Hog 2.6"
+    }
+   ]
+  }
+ ]
+}

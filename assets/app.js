@@ -159,7 +159,7 @@
     });
     body.innerHTML = models.map(function (m) {
       var rank = m._rank;
-      var pct = m.games ? (100 * m.wins / m.games).toFixed(1) + "%" : "–";
+      var pct = m.games ? Math.round(100 * m.wins / m.games) + "%" : "–";
       return "<tr>" +
         '<td class="c-rank"><span class="rank r' + rank + '">' + rank + "</span></td>" +
         '<td class="c-model"><span class="name-wrap"><a href="' + esc(m.url) + '" class="mname" rel="noopener" title="' + esc(m.name) + '">' + esc(m.model || m.name) + "</a>" + (m.adapted ? "\u00a0" + adaptedMark() : "") + "</span></td>" +
@@ -171,7 +171,7 @@
         '<td class="c-released">' + (m.released ? medDate(m.released) : "") + "</td>" +
         "</tr>";
     }).join("");
-    document.querySelectorAll("table.board th").forEach(function (th) {
+    document.querySelectorAll("table.board:not(.spec) th").forEach(function (th) {
       var b = th.querySelector("button.sort");
       if (!b) return;
       var on = b.getAttribute("data-key") === SORT.key;
@@ -179,10 +179,10 @@
     });
     markOverflow();
     var up = $("#updated");
-    if (up) up.textContent = T("Updated ", "更新于 ") + longDate(board.season.updated);
+    if (up) up.textContent = T("The leaderboard was last updated on ", "排行榜最后更新于 ") + longDate(board.season.updated) + T(". ", "。");
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("table.board button.sort");
+    var b = e.target.closest && e.target.closest("table.board:not(.spec) button.sort");
     if (!b || !BOARD) return;
     var key = b.getAttribute("data-key");
     if (SORT.key === key) SORT.dir = -SORT.dir;
@@ -193,6 +193,22 @@
   /* long model and author names are cut at a fixed width and fade out; the full name is in the title tooltip */
   function markOverflow() {
     document.querySelectorAll("table.board a.trunc").forEach(function (a) { a.classList.toggle("over", a.scrollWidth > a.clientWidth + 1); });
+    fitSecondLine();
+  }
+  /* phones: an entry's second line (deck, W / L, winrate) never wraps to a third line; pieces that
+     would wrap are hidden, last first */
+  function fitSecondLine() {
+    document.querySelectorAll("table.board:not(.decks) > tbody > tr:not(.deck-row)").forEach(function (tr) {
+      var parts = Array.prototype.slice.call(tr.querySelectorAll(":scope > td.c-arch, :scope > td.c-wl, :scope > td.c-win"));
+      parts.forEach(function (td) { td.classList.remove("fit-hide"); });
+      if (window.innerWidth > 900 || !tr.offsetParent) return;
+      var shown = parts.filter(function (td) { return td.offsetParent; });
+      if (shown.length < 2) return;
+      var top = shown[0].offsetTop;
+      for (var i = 1; i < shown.length; i++) {
+        if (shown[i].offsetTop > top + 2) { for (var k = i; k < shown.length; k++) shown[k].classList.add("fit-hide"); break; }
+      }
+    });
   }
   markOverflow();
   window.addEventListener("resize", markOverflow);
@@ -223,6 +239,70 @@
       th.setAttribute("aria-sort", on ? (SPEC_SORT.dir > 0 ? "ascending" : "descending") : "none");
     });
   });
+
+  /* phones: the header menu scrolls sideways; show the current page and fade the edge while more is to the right */
+  (function () {
+    var nav = document.querySelector("header .nav");
+    if (!nav) return;
+    function edge() { nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2); }
+    var cur = nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth && cur.offsetLeft + cur.offsetWidth > nav.clientWidth)
+      nav.scrollLeft = cur.offsetLeft - 8;
+    edge();
+    nav.addEventListener("scroll", edge, { passive: true });
+    window.addEventListener("resize", edge);
+  })();
+
+  /* leaderboard page: specialists (index.html) and generalists (generalists.html) are one page; the buttons
+     switch boards and the address without a reload, so every board keeps a link of its own */
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll(".lb-tab"));
+    if (!tabs.length) return;
+    function show(id) {
+      document.querySelectorAll("[data-board]").forEach(function (el) { el.hidden = el.getAttribute("data-board") !== id; });
+      tabs.forEach(function (t) {
+        if (t.getAttribute("data-tab") === id) { t.setAttribute("aria-current", "page"); document.title = t.getAttribute("data-title"); }
+        else t.removeAttribute("aria-current");
+      });
+      markOverflow();
+    }
+    function fromPath() { return /generalists(\.html)?$/.test(location.pathname) ? "generalists" : "specialists"; }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;   /* new tab or window: a real link */
+        e.preventDefault();
+        var id = t.getAttribute("data-tab");
+        if (id !== fromPath()) history.pushState({ board: id }, "", t.getAttribute("href"));
+        show(id);
+      });
+    });
+    window.addEventListener("popstate", function () { show(fromPath()); });
+  })();
+
+  /* mirror page: one board per deck; the deck buttons switch boards and the URL's #deck keeps the choice */
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll(".mirror-tab"));
+    if (!tabs.length) return;
+    var boards = [].slice.call(document.querySelectorAll(".mirror-board"));
+    function show(id, focus) {
+      if (!boards.some(function (b) { return b.getAttribute("data-deck") === id; })) id = tabs[0].getAttribute("data-deck");
+      boards.forEach(function (b) { b.hidden = b.getAttribute("data-deck") !== id; });
+      tabs.forEach(function (t) {
+        if (t.getAttribute("data-deck") === id) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+      });
+      markOverflow();
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.preventDefault();
+        var id = t.getAttribute("data-deck");
+        history.replaceState(null, "", "#" + id);
+        show(id);
+      });
+    });
+    window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1))); });
+    show(decodeURIComponent(location.hash.slice(1)));
+  })();
 
   /* specialist board: clicking a row's deck name opens the deck under it; rows open and close independently */
   document.addEventListener("click", function (e) {
@@ -434,8 +514,9 @@
         order.sort(function (a, b) { return share[b] - share[a] || groups[b].length - groups[a].length || (a < b ? -1 : 1); });
         body.innerHTML = order.map(function (a) {
           var n = groups[a].length;
-          return '<section class="deck-group"><h2 class="arch-head">' + esc(a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
-            "</span>" + (share[a] ? '<span class="arch-share">' + pct(share[a]) + "</span>" : "") + '</h2><ul class="deck-list">' + groups[a].join("") + "</ul></section>";
+          /* closed by default: only the archetypes and their draw chances show; a click opens the decks */
+          return '<details class="deck-group"><summary><h2 class="arch-head"><span class="arch-chev" aria-hidden="true"></span><span class="arch-title">' + esc(a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
+            "</span></span>" + (share[a] ? '<span class="arch-share">' + pct(share[a]) + "</span>" : "") + '</h2></summary><ul class="deck-list">' + groups[a].join("") + "</ul></details>";
         }).join("");
       })
       .catch(function () { body.innerHTML = "<p>" + T("Could not load <code>data/decks.json</code>.", "无法加载 <code>data/decks.json</code>。") + "</p>"; });
