@@ -57,10 +57,23 @@
     return m;
   }
 
+  /* rating first; a tie goes to the winner of the pair's own games, then to the bot with more games */
+  function boardCmp(board, x, y) {
+    if (x.rating !== y.rating) return y.rating - x.rating;
+    var h = (board.h2h || []).filter(function (r) { return (r.a === x.id && r.b === y.id) || (r.a === y.id && r.b === x.id); })[0];
+    if (h && h.games) {
+      var w = h.a_wdl[0], d = h.a_wdl[1], l = h.a_wdl[2];
+      if (h.a !== x.id) { var t = w; w = l; l = t; }
+      var sc = (w + d / 2) / h.games;
+      if (sc !== 0.5) return sc > 0.5 ? -1 : 1;
+    }
+    return y.games - x.games;
+  }
+
   /* rank and rank range: rank range = 1 + bots whose lower bound is above this bot's upper bound,
      up to N - bots whose upper bound is below this bot's lower bound */
   function ranked(board) {
-    var models = board.models.slice().sort(function (a, b) { return b.rating - a.rating; });
+    var models = board.models.slice().sort(function (a, b) { return boardCmp(board, a, b); });
     models.forEach(function (m, i) {
       var above = 0, below = 0;
       models.forEach(function (o) {
@@ -149,8 +162,8 @@
     var byId = {};
     board.models.forEach(function (m) { byId[m.id] = m; });
     board.models.forEach(function (m) { m._base = m.base_model ? byId[m.base_model] || { name: m.base_model, url: "" } : null; });
-    var ranked = board.models.slice().sort(function (a, b) { return b.rating - a.rating; });
-    ranked.forEach(function (m, i) { m._rank = (i > 0 && m.rating === ranked[i - 1].rating) ? ranked[i - 1]._rank : i + 1; });
+    var ranked = board.models.slice().sort(function (a, b) { return boardCmp(board, a, b); });
+    ranked.forEach(function (m, i) { m._rank = (i > 0 && boardCmp(board, m, ranked[i - 1]) === 0) ? ranked[i - 1]._rank : i + 1; });
     var models = ranked.slice().sort(function (a, b) {
       var x = sortValue(a, SORT.key), y = sortValue(b, SORT.key);
       if (x < y) return -SORT.dir;

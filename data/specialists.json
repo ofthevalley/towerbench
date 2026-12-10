@@ -1,7 +1,47 @@
 {
- "updated": "2026-12-08",
- "frozen_board": "generalist ratings of 2026-12-08, held fixed",
+ "updated": "2026-12-10",
+ "frozen_board": "generalist ratings of 2026-12-10, held fixed",
  "entries": [
+  {
+   "id": "spec-golemsmash",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": false,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "golem-golemsmash",
+   "archetype": "Golem",
+   "subarchetype": null,
+   "deck": [
+    "Elite Barbarians (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Bomber",
+    "Fireball",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1523,
+   "ci": [
+    1440,
+    1627
+   ],
+   "games": 202,
+   "wins": 176,
+   "draws": 0,
+   "losses": 26,
+   "late_share": 1e-05,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Golem",
+   "group": "Golem"
+  },
   {
    "id": "spec-crrl-graveyard",
    "name": "cr-rl PPO 724M",
@@ -27,16 +67,16 @@
     "Barbarian Barrel"
    ],
    "tower": "Tower Princess",
-   "rating": 1430,
+   "rating": 1457,
    "ci": [
-    1385,
-    1478
+    1406,
+    1528
    ],
-   "games": 436,
-   "wins": 369,
+   "games": 324,
+   "wins": 285,
    "draws": 0,
-   "losses": 67,
-   "late_share": 0.00014,
+   "losses": 39,
+   "late_share": 0.00018,
    "provisional": false,
    "model": "cr-rl PPO",
    "archetype_short": "Splashyard",
@@ -67,16 +107,16 @@
     "Skeletons"
    ],
    "tower": "Tower Princess",
-   "rating": 1318,
+   "rating": 1272,
    "ci": [
-    1277,
-    1364
+    1218,
+    1332
    ],
-   "games": 452,
-   "wins": 337,
-   "draws": 2,
-   "losses": 113,
-   "late_share": 4e-05,
+   "games": 200,
+   "wins": 138,
+   "draws": 0,
+   "losses": 62,
+   "late_share": 0.0,
    "provisional": false,
    "model": "RoyaleFish v3634",
    "archetype_short": "Minion Giant",
@@ -109,14 +149,14 @@
    "tower": "Tower Princess",
    "rating": 1239,
    "ci": [
-    1196,
-    1286
+    1183,
+    1283
    ],
-   "games": 368,
-   "wins": 251,
+   "games": 276,
+   "wins": 196,
    "draws": 0,
-   "losses": 117,
-   "late_share": 0.00011,
+   "losses": 80,
+   "late_share": 0.00014,
    "provisional": false,
    "model": "Buttercup",
    "archetype_short": "Bridge Spam",
@@ -147,60 +187,20 @@
     "Skeletons"
    ],
    "tower": "Tower Princess",
-   "rating": 1124,
+   "rating": 1081,
    "ci": [
-    1083,
-    1172
+    1032,
+    1126
    ],
-   "games": 200,
-   "wins": 84,
-   "draws": 30,
-   "losses": 86,
-   "late_share": 0.00044,
+   "games": 233,
+   "wins": 110,
+   "draws": 0,
+   "losses": 123,
+   "late_share": 6e-05,
    "provisional": false,
    "model": "Light Probe v7",
    "archetype_short": "GY Poison",
    "group": "Graveyard"
-  },
-  {
-   "id": "spec-rf-hog26-v1881",
-   "name": "RoyaleFish Hog 2.6 v1881",
-   "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
-   "credit": null,
-   "adapted": true,
-   "released": "2026-11-16",
-   "author": {
-    "name": "Sen_normal",
-    "url": "https://github.com/fabiospalla9-tech"
-   },
-   "deck_name": "hog-2.6",
-   "archetype": "Hog",
-   "subarchetype": "Hog 2.6",
-   "deck": [
-    "Cannon (Evo)",
-    "Skeletons (Evo)",
-    "Musketeer (Hero)",
-    "Fireball",
-    "Hog Rider",
-    "Ice Golem",
-    "Ice Spirit",
-    "The Log"
-   ],
-   "tower": "Tower Princess",
-   "rating": 946,
-   "ci": [
-    890,
-    996
-   ],
-   "games": 242,
-   "wins": 82,
-   "draws": 0,
-   "losses": 160,
-   "late_share": 0.00057,
-   "provisional": false,
-   "model": "RoyaleFish v1881",
-   "archetype_short": "Hog 2.6",
-   "group": "Hog"
   },
   {
    "id": "spec-buttercup-hog26",
@@ -227,18 +227,58 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 944,
+   "rating": 977,
    "ci": [
-    887,
-    993
+    918,
+    1023
    ],
    "games": 200,
-   "wins": 69,
+   "wins": 80,
    "draws": 0,
-   "losses": 131,
-   "late_share": 0.00019,
+   "losses": 120,
+   "late_share": 0.00014,
    "provisional": false,
    "model": "Buttercup",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog"
+  },
+  {
+   "id": "spec-rf-hog26-v1881",
+   "name": "RoyaleFish Hog 2.6 v1881",
+   "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-16",
+   "author": {
+    "name": "Sen_normal",
+    "url": "https://github.com/fabiospalla9-tech"
+   },
+   "deck_name": "hog-2.6",
+   "archetype": "Hog",
+   "subarchetype": "Hog 2.6",
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 940,
+   "ci": [
+    887,
+    990
+   ],
+   "games": 200,
+   "wins": 76,
+   "draws": 0,
+   "losses": 124,
+   "late_share": 0.00052,
+   "provisional": false,
+   "model": "RoyaleFish v1881",
    "archetype_short": "Hog 2.6",
    "group": "Hog"
   },
@@ -267,16 +307,16 @@
     "The Log"
    ],
    "tower": "Tower Princess",
-   "rating": 902,
+   "rating": 912,
    "ci": [
-    838,
-    962
+    855,
+    964
    ],
-   "games": 228,
-   "wins": 72,
+   "games": 200,
+   "wins": 74,
    "draws": 0,
-   "losses": 156,
-   "late_share": 0.00226,
+   "losses": 126,
+   "late_share": 0.002,
    "provisional": false,
    "model": "FirstLight Specialist 2",
    "archetype_short": "Hog 2.6",
