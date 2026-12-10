@@ -70,21 +70,9 @@
     return y.games - x.games;
   }
 
-  /* rank and rank range: rank range = 1 + bots whose lower bound is above this bot's upper bound,
-     up to N - bots whose upper bound is below this bot's lower bound */
   function ranked(board) {
     var models = board.models.slice().sort(function (a, b) { return boardCmp(board, a, b); });
-    models.forEach(function (m, i) {
-      var above = 0, below = 0;
-      models.forEach(function (o) {
-        if (o === m) return;
-        if (o.ci[0] > m.ci[1]) above++;
-        if (o.ci[1] < m.ci[0]) below++;
-      });
-      m._rank = i + 1;
-      m._lo = 1 + above;
-      m._hi = models.length - below;
-    });
+    models.forEach(function (m, i) { m._rank = i + 1; });
     return models;
   }
 
@@ -103,7 +91,7 @@
 
   function scale(board) {
     var lo = Infinity, hi = -Infinity;
-    board.models.forEach(function (m) { lo = Math.min(lo, m.ci[0]); hi = Math.max(hi, m.ci[1]); });
+    board.models.forEach(function (m) { lo = Math.min(lo, m.rating); hi = Math.max(hi, m.rating); });
     lo = Math.floor((lo - 25) / 50) * 50;
     hi = Math.ceil((hi + 25) / 50) * 50;
     return { lo: lo, hi: hi, pct: function (v) { return ((v - lo) / (hi - lo)) * 100; } };
@@ -356,24 +344,22 @@
     if (!h.length) return "<p class='muted'>No runs yet.</p>";
     var W = 960, H = 260, pl = 60, pr = 60, pt = 16, pb = 34;
     var lo = Infinity, hi = -Infinity;
-    h.forEach(function (p) { lo = Math.min(lo, p.ci[0]); hi = Math.max(hi, p.ci[1]); });
+    h.forEach(function (p) { lo = Math.min(lo, p.rating); hi = Math.max(hi, p.rating); });
     lo = Math.floor((lo - 30) / 50) * 50; hi = Math.ceil((hi + 30) / 50) * 50;
     var x = function (i) { return h.length === 1 ? (pl + (W - pl - pr) / 2) : pl + i * (W - pl - pr) / (h.length - 1); };
     var y = function (v) { return pt + (hi - v) * (H - pt - pb) / (hi - lo); };
     var css = getComputedStyle(document.documentElement);
     var c = function (n) { return css.getPropertyValue(n).trim(); };
     var stroke = m.anchor ? c("--gold") : (m.provisional ? c("--red") : c("--brand"));
-    var out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Rating after each run, with 95% interval band">';
+    var out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Rating after each run">';
     var step = (hi - lo) > 300 ? 100 : 50;
     for (var v = lo; v <= hi; v += step) {
       out += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="' + c("--line") + '" />';
       out += '<text x="' + (pl - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="13" fill="' + c("--muted") + '">' + v + "</text>";
     }
-    var band = h.map(function (p, i) { return x(i) + "," + y(p.ci[1]); }).concat(h.slice().reverse().map(function (p, i) { return x(h.length - 1 - i) + "," + y(p.ci[0]); }));
-    out += '<polygon points="' + band.join(" ") + '" fill="' + stroke + '" fill-opacity=".16" />';
     out += '<polyline points="' + h.map(function (p, i) { return x(i) + "," + y(p.rating); }).join(" ") + '" fill="none" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round" />';
     h.forEach(function (p, i) {
-      out += '<circle cx="' + x(i) + '" cy="' + y(p.rating) + '" r="5.5" fill="' + c("--surface") + '" stroke="' + stroke + '" stroke-width="3"><title>' + esc(p.run) + ": " + p.rating + " [" + p.ci[0] + "–" + p.ci[1] + "]</title></circle>";
+      out += '<circle cx="' + x(i) + '" cy="' + y(p.rating) + '" r="5.5" fill="' + c("--surface") + '" stroke="' + stroke + '" stroke-width="3"><title>' + esc(p.run) + ": " + p.rating + "</title></circle>";
       out += '<text x="' + x(i) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" fill="' + c("--muted") + '">' + esc(p.run) + " · " + esc(p.date.slice(5)) + "</text>";
     });
     return out + "</svg>";
@@ -427,7 +413,7 @@
           "<span class='muted'>by <a href='" + esc(m.author.url) + "' rel='noopener'>" + esc(m.author.name) + "</a></span></div>" +
       "</div>" +
       "<div class='score-card'><div class='lbl'>" + esc(s.rating_label) + "</div><div class='big num'>" + m.rating + "</div>" +
-        "<div class='meta'>" + (m.anchor ? "fixed anchor" : "95% CI " + m.ci[0] + "–" + m.ci[1]) + " · rank " + m._rank + (m._lo !== m._hi ? " (" + m._lo + "–" + m._hi + ")" : "") + "</div>" +
+        "<div class='meta'>" + (m.anchor ? "fixed anchor · " : "") + "rank " + m._rank + "</div>" +
         "<div class='meta'>" + t.g + " games · " + t.w + "–" + t.d + "–" + t.l + "</div></div>" +
       "</div>" +
 

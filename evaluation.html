@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=b8f21f3f">
+<link rel="stylesheet" href="assets/style.css?v=3aed4399">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,53 +66,48 @@
   <p>Every bot on a mirror leaderboard plays every other bot on it, in matchups of two games. In the second game the bots swap seats, but each one keeps its own deck.</p>
   <p>Each mirror leaderboard is rated on its own, from its games only, with Lily Baseline playing that deck fixed at 1000. Its ratings can't be compared with the generalist or specialist ratings, or with another deck's mirror leaderboard. They only show how well a bot plays that one mirror.</p>
 
-  <h2 id="rules">Full rules</h2>
-  <h3>Engine</h3>
+  <h2 id="rules">Rules</h2>
+  <h3>Matches</h3>
+  <p>Each matchup is two games. In the first, each bot is dealt a deck, with its tower troop, from the <a href="decks.html">deck pool</a>, drawn in proportion to how often top players use it. In the second, the bots swap decks and seats.</p>
+  <h3>Hardware</h3>
+  <p>Every bot gets the same hardware and the same time limit per decision. A bot that misses a deadline takes no action for that decision.</p>
+  <h3>Listing</h3>
+  <p>A bot is listed once it has played the minimum number of games. A bot that misses more than the late limit of its deadlines is reviewed by hand before it is listed.</p>
+  <h3>Rating</h3>
+  <p>Ratings are a Bradley-Terry model fitted by maximum likelihood to all games, with a draw counted as half a win. Lily Baseline is fixed at the anchor rating, and every other generalist is rated relative to it. Specialists are rated against the frozen generalist ratings and never move them. Each mirror leaderboard is rated on its own games, with its own anchor.</p>
+
+  <h3 id="adapters">Adapters</h3>
+  <p>Bots built for other simulators play through an adapter that only translates what the bot sees and does; it never adds information or moves of its own.</p>
+
+  <h2 id="spec">Spec</h2>
   <ul class="spec-list">
-    <li><b>Simulator:</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code>v16.635.13-range-16.635.10-16.635.13</code>, commit <code>1f4243c</code></li>
+    <li><b>Simulator:</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code>v16.635.13</code>, commit <code>1f4243c</code></li>
     <li><b>Game data:</b> 16.635.8</li>
     <li><b>Environment:</b> <code>crforge-env 0.1.0</code></li>
     <li><b>Observation:</b> schema 4, 7,024 int32 per seat</li>
     <li><b>Actions:</b> 2,307</li>
-    <li><b>Determinism:</b> a game played again with the same moves comes out identical</li>
-  </ul>
-
-  <h3>Matches</h3>
-  <ul class="spec-list">
     <li><b>Mode:</b> 1v1 ladder battle</li>
-    <li><b>Minimum to be listed:</b> 200 games</li>
-    <li><b>Decks:</b> each matchup, each bot draws a deck, with its tower troop, in proportion to how often top players use it, from the <a href="decks.html">200-deck pool</a></li>
-    <li><b>Deck swap:</b> each matchup is two games; the bots swap decks and seats in the second</li>
+    <li><b>Deck pool:</b> 200 decks</li>
     <li><b>Card level:</b> 11</li>
     <li><b>Tower level:</b> 11</li>
     <li><b>Tick:</b> 50 ms</li>
-    <li><b>Decision interval:</b> 5 ticks (250 ms)</li>
-    <li><b>Command delay:</b> 20 ticks (1 s)</li>
-    <li><b>Length:</b> 180 s, then up to 120 s overtime</li>
-    <li><b>Time limit:</b> 250 ms of wall time per decision on our evaluation machine, real time</li>
-    <li><b>Missed deadline:</b> no action that decision; search can never run longer than the limit</li>
-    <li><b>Too slow:</b> a bot that misses more than 5% of its deadlines is not listed</li>
-    <li><b>Evaluation hardware:</b> every bot gets the same: one dedicated CPU core and one NVIDIA GPU (V100 or newer)</li>
-    <li><b>Timing precision:</b> wall time depends on the hardware, so a bot close to the limit may pass on one machine and fail on another. More exact enforcement is planned.</li>
+    <li><b>Decision interval:</b> 5 ticks</li>
+    <li><b>Command delay:</b> 20 ticks</li>
+    <li><b>Regulation time:</b> 180 s</li>
+    <li><b>Overtime:</b> up to 120 s</li>
+    <li><b>Hardware:</b> one CPU core per bot, no GPU</li>
+    <li><b>Time limit:</b> 2.2 s per decision on an 11th-gen Intel Core i7 core, scaled for other CPUs</li>
+    <li><b>Late limit:</b> 5% of decisions</li>
+    <li><b>Minimum games:</b> 200</li>
+    <li><b>Rating scale:</b> 400, base 10</li>
+    <li><b>Anchor rating:</b> 1000</li>
   </ul>
-
-  <h3>Rating</h3>
-  <ul class="spec-list">
-    <li><b>Model:</b> Bradley-Terry, maximum-likelihood fit over all games</li>
-    <li><b>Scale:</b> 400, base 10</li>
-    <li><b>Draw:</b> ½ win</li>
-    <li><b>Baseline:</b> Lily Baseline, fixed at 1000; every other generalist rating is measured from it; specialists are rated against the frozen generalist ratings; each mirror leaderboard has its own Lily Baseline on its deck, fixed at 1000</li>
-    <li><b>Refit:</b> after every run</li>
-  </ul>
-
-  <h3>Adapters</h3>
-  <p>Bots built for other simulators play through an adapter that only translates what the bot sees and does; it never adds information or moves of its own.</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js?v=d935a7d7" defer></script>
+<script src="assets/app.js?v=434f221a" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

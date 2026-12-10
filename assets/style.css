@@ -1344,10 +1344,20 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
   .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model a.mname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-model .name-wrap > :not(a.mname) { flex: none; }
 }
-/* phones: the header's Rank and Model labels sit over the wider rank gutter (66px to the names) */
-@media (max-width: 900px) {
-  .board-card[data-board] .board:not(.decks) > thead > tr { grid-template-columns: 62px max-content max-content minmax(0, 1fr) auto; column-gap: 4px; }
-}
 /* the date of a board's last update: the first sentence of the footer on board pages */
 .site-footer .board-updated { color: inherit; }
 .board-updated[hidden] { display: none; }
+
+/* phones (9 Dec): one 72px rank gutter on every board, so "Rank" in the header has room from the left edge;
+   the Model header and the names start at the same place */
+@media (max-width: 900px) {
+  .board:not(.decks) > thead > tr,
+  .board-card[data-board] .board:not(.decks) > thead > tr { grid-template-columns: 72px max-content max-content minmax(0, 1fr) auto; column-gap: 0; }
+  .board:not(.decks) > thead th.c-rank,
+  .board-card[data-board] .board:not(.decks) > thead th.c-rank { width: 72px; min-width: 72px; max-width: 72px; box-sizing: border-box; }
+  .board:not(.decks) > thead th.c-rank button.sort { display: flex; width: 100%; justify-content: center; padding-left: 0; padding-right: 0; }
+  .board:not(.decks) > tbody > tr:not(.deck-row),
+  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 72px; }
+  .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank,
+  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 72px; min-width: 72px; max-width: 72px; padding: 0; box-sizing: border-box; }
+}

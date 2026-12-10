@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mirror Matchup Leaderboard · TowerBench</title>
+<title>Mirror Matchups · TowerBench</title>
 <meta name="description" content="Ratings for bots in mirror matches, where both players use the same deck. One leaderboard per deck.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
-<meta property="og:title" content="Mirror Matchup Leaderboard · TowerBench">
+<meta property="og:title" content="Mirror Matchups · TowerBench">
 <meta property="og:description" content="Ratings for bots in mirror matches, where both players use the same deck. One leaderboard per deck.">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/mirror.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=b8f21f3f">
+<link rel="stylesheet" href="assets/style.css?v=3aed4399">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,14 +51,14 @@
 <main id="main">
 <div class="wrap board-page">
   <div class="board-head">
-    <h1 class="page-title">Mirror Matchup Leaderboard</h1>
+    <h1 class="page-title">Mirror Matchups</h1>
     <p class="updated" id="game-version">Game version 16.635</p>
   </div>
 
   <!-- temporary (8 Dec 2026): remove once the mirror boards have enough entries -->
   <div class="callout gold mirror-call"><p>These leaderboards don't have enough entries to be competitive yet. If you have a bot trained to play mirror matchups, please <a href="#submit">submit it</a>!</p></div>
 
-  <div id="mirror-boards"><nav class="mirror-tabs" aria-label="Mirror leaderboards by deck"><a class="mirror-tab" href="#hog-2.6" data-deck="hog-2.6" aria-current="true">Hog 2.6</a><span class="page-help" tabindex="0" data-tip="These leaderboards are only for bots playing mirror matchups. See the Evaluation page for details."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.75"/><path d="M6.2 6.2a1.85 1.85 0 1 1 2.6 1.7c-.5.25-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".25" fill="currentColor"/></svg>What are these leaderboards?</span></nav><section class="mirror-board" data-deck="hog-2.6" aria-label="Hog 2.6"><div class="board-card"><div class="table-scroll" tabindex="0" role="region" aria-label="Hog 2.6 leaderboard"><table class="board spec"><thead>
+  <div id="mirror-boards"><nav class="mirror-tabs" aria-label="Mirror leaderboards by deck"><a class="mirror-tab" href="#hog-2.6" data-deck="hog-2.6" aria-current="true">Hog 2.6</a><span class="page-help" tabindex="0" data-tip="These leaderboards are only for bots playing the same archetype against one another."><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.75"/><path d="M6.2 6.2a1.85 1.85 0 1 1 2.6 1.7c-.5.25-.8.6-.8 1.1v.4"/><circle cx="8" cy="11.6" r=".25" fill="currentColor"/></svg>What are these leaderboards?</span></nav><section class="mirror-board" data-deck="hog-2.6" aria-label="Hog 2.6"><div class="board-card"><div class="table-scroll" tabindex="0" role="region" aria-label="Hog 2.6 leaderboard"><table class="board spec"><thead>
           <tr>
             <th class="c-rank" scope="col" aria-sort="ascending"><button type="button" class="sort" data-key="rank">Rank<span class="sort-ind" aria-hidden="true"></span></button></th>
             <th class="c-model" scope="col" aria-sort="none"><button type="button" class="sort" data-key="name">Model<span class="sort-ind" aria-hidden="true"></span></button></th>
@@ -106,6 +106,11 @@
   <section class="how doc" id="submit">
     <h2 class="page-title">How do I submit a bot to the leaderboard?</h2>
     <p>First release its weights publicly on GitHub or Hugging Face. Then post it in #submissions on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or contact us by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</p>
+  </section>
+
+  <section class="how doc" id="unfair">
+    <h2 class="page-title">What if a bot is rated unfairly?</h2>
+    <p>If you think a bot is rated too high or too low, file a bug report on <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a>.</p>
     <p class="last">Have more questions? See the <a href="about.html#faq">FAQ</a>.</p>
   </section>
 </div>
@@ -113,7 +118,7 @@
 <footer class="site-footer">
   <div class="wrap"><p><span class="board-updated" id="mirror-updated">The leaderboard was last updated on December 8, 2026. </span>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js?v=d935a7d7" defer></script>
+<script src="assets/app.js?v=434f221a" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

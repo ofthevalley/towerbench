@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=b8f21f3f">
+<link rel="stylesheet" href="../assets/style.css?v=3aed4399">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -68,15 +68,8 @@
     <dt>评分和游戏里的天梯奖牌数怎么换算？</dt>
     <dd>无法换算。评分在正式游戏中没有意义，只用于比较榜上的 AI。</dd>
 
-    <dt>这些 AI 比人类玩家强吗？</dt>
-    <dd>据我们所知还没有。目前所有 AI 都能被人类玩家稳定击败。</dd>
-
     <dt>这些 AI 比最强的闭源 AI 强吗？</dt>
-    <dd>据我们所知还没有，最强的闭源 AI 更胜一筹。</dd>
-
-
-    <dt>代码开源吗？</dt>
-    <dd>开源。<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">评测代码</a>、<a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 引擎和榜上的所有模型都是开源的。</dd>
+    <dd>我们不知道：闭源 AI 没有公开发布，我们无法评测它们。</dd>
 
     <dt>游戏环境是什么？</dt>
     <dd>是 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>，一个独立、开源、由玩家制作的模拟器。我们用的是它在一个游戏数据版本（16.635.8）上的固定快照。</dd>
@@ -84,24 +77,27 @@
     <dt>这样做不违反皇室战争的服务条款吗？</dt>
     <dd>不违反：这些 AI 只在模拟器中对战，从不进入正式游戏，我们也不分发任何游戏素材或文件。</dd>
 
+    <dt>代码开源吗？</dt>
+    <dd>开源。<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">评测代码</a>、模拟器和榜上的所有模型都是开源的。</dd>
+
+    <dt>觉得某个 AI 的评分不公平怎么办？</dt>
+    <dd>如果你认为某个 AI 的评分偏高或偏低，请在 <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a> 上提交 bug 报告。</dd>
+
     <dt>专精 AI 和通用 AI 有什么区别？</dt>
-    <dd>专精 AI 始终使用同一套卡组，而通用 AI 要能打卡组池中的任意一套，因此两者各有<a href="evaluation.html">自己的排行榜</a>。</dd>
+    <dd>专精 AI 始终使用同一套卡组，而通用 AI 要能打卡组池中的任意一套，因此两者各有自己的排行榜。</dd>
 
     <dt>评分为什么会重置？</dt>
     <dd>一旦更换引擎版本或卡组池，就会开设新榜，因为不同设置下的评分无法直接比较。</dd>
 
     <dt>你们会追踪访客吗？</dt>
     <dd>我们用 Cloudflare Web Analytics 统计访问量，它不使用 Cookie，也不存储任何个人数据。</dd>
-
-    <dt>觉得某个 AI 的评分不公平怎么办？</dt>
-    <dd>评测难免出错，比如某组对局或某项配置可能存在 bug。如果你觉得某个模型的评分偏高或偏低，请在我们的 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）告诉我们，我们会修正。</dd>
   </dl>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
 </footer>
-<script src="../assets/app.js?v=d935a7d7" defer></script>
+<script src="../assets/app.js?v=434f221a" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

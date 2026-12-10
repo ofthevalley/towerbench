@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=b8f21f3f">
+<link rel="stylesheet" href="assets/style.css?v=3aed4399">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,15 +68,8 @@
     <dt>How does the rating compare to the game's ranked medals?</dt>
     <dd>It doesn't: the rating has no meaning in the real game and only compares the bots on this leaderboard with each other.</dd>
 
-    <dt>Are these bots stronger than human players?</dt>
-    <dd>To our knowledge, no: human players can reliably beat every current bot.</dd>
-
     <dt>Are these bots stronger than the best closed-source bots?</dt>
-    <dd>To our knowledge, no: the best closed-source bots are stronger.</dd>
-
-
-    <dt>Is the code open?</dt>
-    <dd>Yes: the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>, the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> engine and every model on the leaderboard are open.</dd>
+    <dd>We don't know: closed-source bots aren't released, so we can't evaluate them.</dd>
 
     <dt>What is the game environment?</dt>
     <dd>It is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an independent, open-source, fan-made simulator, used as a frozen snapshot of one game data version (16.635.8).</dd>
@@ -84,24 +77,27 @@
     <dt>Doesn't this violate Clash Royale's terms of service?</dt>
     <dd>No: the bots only ever play in the simulator, never in the real game, and no game assets or files are distributed.</dd>
 
+    <dt>Is the code open?</dt>
+    <dd>Yes: the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>, the simulator and every model on the leaderboard are open source.</dd>
+
+    <dt>What if a bot is rated unfairly?</dt>
+    <dd>If you think a bot is rated too high or too low, file a bug report on <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a>.</dd>
+
     <dt>What is the difference between specialists and generalists?</dt>
-    <dd>A specialist always plays the same deck, while a generalist must play any deck from the pool, so each has <a href="evaluation.html">its own leaderboard</a>.</dd>
+    <dd>A specialist always plays the same deck, while a generalist must play any deck from the pool, so each has its own leaderboard.</dd>
 
     <dt>Why can ratings reset?</dt>
     <dd>A new engine version or deck pool starts a new leaderboard, since ratings under different setups measure different things.</dd>
 
     <dt>Do you track visitors?</dt>
     <dd>We count visits with Cloudflare Web Analytics, which uses no cookies and stores no personal data.</dd>
-
-    <dt>What if a bot is rated unfairly?</dt>
-    <dd>Mistakes happen: a matchup or configuration may have a bug. If you think a model is rated too high or too low, tell us on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>) and we'll fix it.</dd>
   </dl>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. It is not affiliated with or endorsed by Supercell.</p></div>
 </footer>
-<script src="assets/app.js?v=d935a7d7" defer></script>
+<script src="assets/app.js?v=434f221a" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
