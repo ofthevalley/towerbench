@@ -1361,3 +1361,17 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
   .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank,
   .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 72px; min-width: 72px; max-width: 72px; padding: 0; box-sizing: border-box; }
 }
+
+/* specialist board: archetype filter */
+.spec-filter { display: flex; align-items: center; gap: .5em; margin: 0 0 0 36px; align-self: center; font-size: .95rem; }
+.spec-filter label { color: var(--text-2); font-weight: 600; }
+.spec-filter select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid color-mix(in srgb, var(--muted) 45%, var(--bg)); border-radius: 8px; padding: .3em 2em .3em .6em; width: 9.5em; flex: 0 0 9.5em; text-overflow: ellipsis; }
+.spec-filter[hidden] { display: none; }
+.spec-filter + .spec-filter { margin-left: 32px; }
+@media (max-width: 720px) {  /* phones: its own full-width row under the board buttons */
+  .spec-filter { order: 3; flex-basis: 100%; margin: 12px 0 0; }
+  .spec-filter + .spec-filter { margin: 8px 0 0; }
+  .spec-filter select { flex: 1 1 0; width: auto; min-width: 0; }
+  .spec-filter label { flex: 0 0 6.5em; }
+}
+table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none; }  /* rows set display; keep [hidden] working */

@@ -103,7 +103,7 @@
     if (m.reference) t += '<span class="tag tag-ref">reference bot</span>';
     return t;
   }
-  var ADAPTED_TIP = "This model wasn't trained in this environment. It runs through an adapter and may perform worse than it would natively.";
+  var ADAPTED_TIP = "This model was trained in another environment or on an older version of the game, so it may perform worse here than it would natively.";
   var ADAPTED_TIP_ZH = "该模型并非在当前环境中训练，需通过适配器运行，表现可能不及其原环境。";
   function adaptedMark() {
     var s = (BOARD && BOARD.season) || {};
@@ -240,6 +240,44 @@
       th.setAttribute("aria-sort", on ? (SPEC_SORT.dir > 0 ? "ascending" : "descending") : "none");
     });
   });
+
+  /* specialist board: archetype and model dropdowns show only matching rows (all by default); ?arch= / ?model= keep them */
+  (function () {
+    var sels = [["spec-arch", "data-family", "arch"], ["spec-model", "data-model", "model"]]
+      .map(function (x) { return {el: document.getElementById(x[0]), attr: x[1], param: x[2]}; })
+      .filter(function (x) { return x.el; });
+    if (!sels.length) return;
+    function apply() {
+      document.querySelectorAll("table.board.spec tr.spec-row").forEach(function (r) {
+        var hide = sels.some(function (x) { return !!x.el.value && r.getAttribute(x.attr) !== x.el.value; }), d = r.nextElementSibling;
+        r.hidden = hide;
+        if (d && d.classList.contains("deck-row")) d.hidden = hide || r.querySelector("button.deck-toggle").getAttribute("aria-expanded") !== "true";
+      });
+      /* rank within what is shown (1, 2, 3 ...; ties share a rank), from the board's own order */
+      var rows = [].slice.call(document.querySelectorAll("table.board.spec tr.spec-row"));
+      rows.forEach(function (r) { if (!r.hasAttribute("data-grank")) r.setAttribute("data-grank", r.getAttribute("data-rank")); });
+      var shown = rows.filter(function (r) { return !r.hidden; })
+        .sort(function (a, b) { return +a.getAttribute("data-grank") - +b.getAttribute("data-grank"); });
+      var prevG = null, prevL = 0;
+      shown.forEach(function (r, i) {
+        var g = r.getAttribute("data-grank"), l = g === prevG ? prevL : i + 1;
+        prevG = g; prevL = l;
+        r.setAttribute("data-rank", l);
+        var sp = r.querySelector(".rank");
+        sp.textContent = l; sp.className = "rank r" + l;
+      });
+      var u = new URL(location.href);
+      sels.forEach(function (x) { if (x.el.value) u.searchParams.set(x.param, x.el.value); else u.searchParams.delete(x.param); });
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+    var qs = new URLSearchParams(location.search);
+    sels.forEach(function (x) {
+      var q = qs.get(x.param);
+      if (q && [].some.call(x.el.options, function (o) { return o.value === q; })) x.el.value = q;
+      x.el.addEventListener("change", apply);
+    });
+    if (sels.some(function (x) { return x.el.value; })) apply();
+  })();
 
   /* phones: the header menu scrolls sideways; show the current page and fade the edge while more is to the right */
   (function () {

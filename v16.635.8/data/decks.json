@@ -1,0 +1,8009 @@
+{
+ "name": "TowerBench deck pool",
+ "engine": "crforge v16.635.13-range-16.635.10-16.635.13",
+ "game_data": "16.635.8",
+ "count": 200,
+ "decks": [
+  {
+   "id": 1,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "Giant Skeleton",
+    "Heal Spirit"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "GiantSkeleton",
+     "Heal"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.049837
+  },
+  {
+   "id": 2,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Bomber",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "MiniPekka",
+     "Arrows",
+     "Bomber",
+     "Golem",
+     "DarkWitch",
+     "Phoenix"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.037359
+  },
+  {
+   "id": 3,
+   "cards": [
+    "Cannon",
+    "Skeletons",
+    "Musketeer",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Skeletons",
+     "Musketeer",
+     "Fireball",
+     "HogRider",
+     "IceGolemite",
+     "IceSpirits",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog 2.6",
+   "share": 0.031562
+  },
+  {
+   "id": 4,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Valkyrie",
+    "Cannon",
+    "Dart Goblin",
+    "Ice Spirit",
+    "Princess",
+    "Wall Breakers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Valkyrie",
+     "Cannon",
+     "BlowdartGoblin",
+     "IceSpirits",
+     "Princess",
+     "Wallbreakers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.030684
+  },
+  {
+   "id": 5,
+   "cards": [
+    "Giant Snowball",
+    "Witch",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Guards",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Witch",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "SkeletonWarriors",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.02454
+  },
+  {
+   "id": 6,
+   "cards": [
+    "Baby Dragon",
+    "Zap",
+    "Mega Minion",
+    "Balloon",
+    "Barbarians",
+    "Fireball",
+    "Lava Hound",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Zap",
+     "MegaMinion",
+     "Balloon",
+     "Barbarians",
+     "Fireball",
+     "LavaHound",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.023144
+  },
+  {
+   "id": 7,
+   "cards": [
+    "Bats",
+    "Cannon",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Fireball",
+    "Knight",
+    "Minion Giant",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Cannon",
+     "IceWizard",
+     "BarbLog",
+     "Fireball",
+     "Knight",
+     "MinionGiant",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Minion Giant",
+   "fine": "Minion Giant",
+   "share": 0.02298
+  },
+  {
+   "id": 8,
+   "cards": [
+    "Cannon",
+    "Royal Hogs",
+    "Archer Queen",
+    "Earthquake",
+    "Ice Spirit",
+    "Royal Delivery",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "RoyalHogs",
+     "ArcherQueen",
+     "Earthquake",
+     "IceSpirits",
+     "RoyalDelivery",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs EQ",
+   "share": 0.021439
+  },
+  {
+   "id": 9,
+   "cards": [
+    "Bats",
+    "Cannon",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Knight",
+    "Lightning",
+    "Minion Giant",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Cannon",
+     "IceWizard",
+     "BarbLog",
+     "Knight",
+     "Lightning",
+     "MinionGiant",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Minion Giant",
+   "fine": "Minion Giant",
+   "share": 0.021351
+  },
+  {
+   "id": 10,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Goblin Gang",
+    "Rascals"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "IceWizard",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "GoblinGang",
+     "Rascals"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.021048
+  },
+  {
+   "id": 11,
+   "cards": [
+    "Furnace",
+    "Knight",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "FirespiritHut",
+     "Knight",
+     "IceWizard",
+     "BarbLog",
+     "GoblinHut",
+     "Graveyard",
+     "Poison",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Graveyard Poison",
+   "share": 0.020126
+  },
+  {
+   "id": 12,
+   "cards": [
+    "Archers",
+    "Tesla",
+    "Knight",
+    "Electro Spirit",
+    "Fireball",
+    "Skeletons",
+    "The Log",
+    "X-Bow"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Archer",
+     "Tesla",
+     "Knight",
+     "ElectroSpirit",
+     "Fireball",
+     "Skeletons",
+     "Log",
+     "Xbow"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "X-Bow",
+   "share": 0.017461
+  },
+  {
+   "id": 13,
+   "cards": [
+    "Archers",
+    "Royal Hogs",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Goblin Hut",
+    "Knight",
+    "Lightning"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Archer",
+     "RoyalHogs",
+     "IceWizard",
+     "BarbLog",
+     "ElectroSpirit",
+     "GoblinHut",
+     "Knight",
+     "Lightning"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.016463
+  },
+  {
+   "id": 14,
+   "cards": [
+    "Cannon",
+    "Firecracker",
+    "Barbarian Barrel",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Firecracker",
+     "BarbLog",
+     "Earthquake",
+     "ElectroSpirit",
+     "HogRider",
+     "MightyMiner",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog EQ",
+   "share": 0.016015
+  },
+  {
+   "id": 15,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Drill",
+    "Knight",
+    "Fire Spirit",
+    "Goblin Demolisher",
+    "Poison",
+    "Skeletons",
+    "Tesla"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinDrill",
+     "Knight",
+     "FireSpirits",
+     "GoblinDemolisher",
+     "Poison",
+     "Skeletons",
+     "Tesla"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.015775
+  },
+  {
+   "id": 16,
+   "cards": [
+    "Royal Ghost",
+    "Royal Giant",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Fisherman",
+    "Hunter",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Ghost",
+     "RoyalGiant",
+     "BarbLog",
+     "ElectroSpirit",
+     "Fireball",
+     "Fisherman",
+     "Hunter",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Giant",
+   "fine": "RG Fisherman",
+   "share": 0.015661
+  },
+  {
+   "id": 17,
+   "cards": [
+    "Firecracker",
+    "Tesla",
+    "Barbarian Barrel",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Firecracker",
+     "Tesla",
+     "BarbLog",
+     "Earthquake",
+     "ElectroSpirit",
+     "HogRider",
+     "MightyMiner",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog EQ",
+   "share": 0.015655
+  },
+  {
+   "id": 18,
+   "cards": [
+    "Electro Dragon",
+    "Elite Barbarians",
+    "Berserker",
+    "Barbarian Barrel",
+    "Elixir Collector",
+    "Golem",
+    "Skeleton Dragons",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroDragon",
+     "AngryBarbarians",
+     "Berserker",
+     "BarbLog",
+     "Elixir Collector",
+     "Golem",
+     "SkeletonDragons",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.014884
+  },
+  {
+   "id": 19,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Knight",
+    "Dart Goblin",
+    "Ice Spirit",
+    "Inferno Tower",
+    "Princess",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Knight",
+     "BlowdartGoblin",
+     "IceSpirits",
+     "InfernoTower",
+     "Princess",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.014733
+  },
+  {
+   "id": 20,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Electro Wizard",
+    "Goblin Hut",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "ElectroWizard",
+     "GoblinHut",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.013324
+  },
+  {
+   "id": 21,
+   "cards": [
+    "Giant",
+    "Wizard",
+    "Mini P.E.K.K.A",
+    "Heal Spirit",
+    "Sparky",
+    "Tornado",
+    "Vines",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Giant",
+     "Wizard",
+     "MiniPekka",
+     "Heal",
+     "ZapMachine",
+     "Tornado",
+     "Vines",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.013192
+  },
+  {
+   "id": 22,
+   "cards": [
+    "Elite Barbarians",
+    "Witch",
+    "Mini P.E.K.K.A",
+    "Barbarian Barrel",
+    "Elixir Collector",
+    "Golem",
+    "Skeleton Dragons",
+    "Vines"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Witch",
+     "MiniPekka",
+     "BarbLog",
+     "Elixir Collector",
+     "Golem",
+     "SkeletonDragons",
+     "Vines"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.010792
+  },
+  {
+   "id": 23,
+   "cards": [
+    "Dart Goblin",
+    "Skeleton Barrel",
+    "Goblins",
+    "Rascals",
+    "Rocket",
+    "Royal Ghost",
+    "Suspicious Bush",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BlowdartGoblin",
+     "SkeletonBalloon",
+     "Goblins",
+     "Rascals",
+     "Rocket",
+     "Ghost",
+     "SuspiciousBush",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Hyperbait",
+   "share": 0.010773
+  },
+  {
+   "id": 24,
+   "cards": [
+    "Bats",
+    "Cannon",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Graveyard",
+    "Knight",
+    "Poison",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Cannon",
+     "IceWizard",
+     "BarbLog",
+     "Graveyard",
+     "Knight",
+     "Poison",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Graveyard Poison",
+   "share": 0.009895
+  },
+  {
+   "id": 25,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Wizard",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Mother Witch",
+    "Vines",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "Wizard",
+     "BarbLog",
+     "GiantSkeleton",
+     "WitchMother",
+     "Vines",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.008468
+  },
+  {
+   "id": 26,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Electro Wizard",
+    "Bandit",
+    "Fireball",
+    "Magic Archer",
+    "P.E.K.K.A",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "ElectroWizard",
+     "Assassin",
+     "Fireball",
+     "EliteArcher",
+     "Pekka",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.008235
+  },
+  {
+   "id": 27,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Electro Wizard",
+    "Bandit",
+    "Fireball",
+    "Furnace",
+    "P.E.K.K.A",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "ElectroWizard",
+     "Assassin",
+     "Fireball",
+     "FirespiritHut",
+     "Pekka",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.007881
+  },
+  {
+   "id": 28,
+   "cards": [
+    "Executioner",
+    "Valkyrie",
+    "Goblins",
+    "Hog Rider",
+    "Ice Spirit",
+    "Rocket",
+    "The Log",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AxeMan",
+     "Valkyrie",
+     "Goblins",
+     "HogRider",
+     "IceSpirits",
+     "Rocket",
+     "Log",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Exenado",
+   "share": 0.007597
+  },
+  {
+   "id": 29,
+   "cards": [
+    "Baby Dragon",
+    "Ice Wizard",
+    "Tombstone",
+    "Barbarian Barrel",
+    "Graveyard",
+    "Knight",
+    "Poison",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "IceWizard",
+     "Tombstone",
+     "BarbLog",
+     "Graveyard",
+     "Knight",
+     "Poison",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Splashyard",
+   "share": 0.007382
+  },
+  {
+   "id": 30,
+   "cards": [
+    "Minion Horde",
+    "Mortar",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Goblin Gang",
+    "Goblinstein",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Mortar",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "GoblinGang",
+     "Goblinstein",
+     "WitchMother"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Goblinstein Mortar",
+   "share": 0.007199
+  },
+  {
+   "id": 31,
+   "cards": [
+    "Elite Barbarians",
+    "Witch",
+    "Giant",
+    "Arrows",
+    "Elixir Collector",
+    "Heal Spirit",
+    "Mini P.E.K.K.A",
+    "Rage"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Witch",
+     "Giant",
+     "Arrows",
+     "Elixir Collector",
+     "Heal",
+     "MiniPekka",
+     "Rage"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Giant Beatdown",
+   "share": 0.007148
+  },
+  {
+   "id": 32,
+   "cards": [
+    "Musketeer",
+    "Skeletons",
+    "Balloon",
+    "Barbarian Barrel",
+    "Bomb Tower",
+    "Giant Snowball",
+    "Ice Golem",
+    "Miner"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Musketeer",
+     "Skeletons",
+     "Balloon",
+     "BarbLog",
+     "BombTower",
+     "Snowball",
+     "IceGolemite",
+     "Miner"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "MinerLoon",
+   "share": 0.007142
+  },
+  {
+   "id": 33,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Giant",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Mini P.E.K.K.A",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "Giant",
+     "ElectroWizard",
+     "Heal",
+     "MiniPekka",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.006927
+  },
+  {
+   "id": 34,
+   "cards": [
+    "Inferno Dragon",
+    "Skeleton Army",
+    "Goblin Curse",
+    "Golem",
+    "Miner",
+    "Night Witch",
+    "Skeleton King",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "SkeletonArmy",
+     "GoblinCurse",
+     "Golem",
+     "Miner",
+     "DarkWitch",
+     "SkeletonKing",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.006915
+  },
+  {
+   "id": 35,
+   "cards": [
+    "Elite Barbarians",
+    "Royal Ghost",
+    "Ice Golem",
+    "Bandit",
+    "Elixir Collector",
+    "Heal Spirit",
+    "Three Musketeers",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Ghost",
+     "IceGolemite",
+     "Assassin",
+     "Elixir Collector",
+     "Heal",
+     "ThreeMusketeers",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Three Musketeers",
+   "fine": "3M Pump",
+   "share": 0.006883
+  },
+  {
+   "id": 36,
+   "cards": [
+    "Goblin Cage",
+    "Royal Recruits",
+    "Barbarian Barrel",
+    "Arrows",
+    "Electro Spirit",
+    "Flying Machine",
+    "Royal Hogs",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinCage",
+     "RoyalRecruits",
+     "BarbLog",
+     "Arrows",
+     "ElectroSpirit",
+     "DartBarrell",
+     "RoyalHogs",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "RR Hogs",
+   "share": 0.006845
+  },
+  {
+   "id": 37,
+   "cards": [
+    "Goblin Barrel",
+    "Princess",
+    "Knight",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Inferno Tower",
+    "Rocket",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "Princess",
+     "Knight",
+     "GoblinGang",
+     "IceSpirits",
+     "InfernoTower",
+     "Rocket",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.006776
+  },
+  {
+   "id": 38,
+   "cards": [
+    "Royal Ghost",
+    "Royal Hogs",
+    "Berserker",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Furnace",
+    "Goblin Hut"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Ghost",
+     "RoyalHogs",
+     "Berserker",
+     "BarbLog",
+     "ElectroSpirit",
+     "Fireball",
+     "FirespiritHut",
+     "GoblinHut"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.006586
+  },
+  {
+   "id": 39,
+   "cards": [
+    "Furnace",
+    "Skeletons",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Knight",
+    "Poison"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "FirespiritHut",
+     "Skeletons",
+     "IceWizard",
+     "BarbLog",
+     "GoblinHut",
+     "Graveyard",
+     "Knight",
+     "Poison"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Graveyard Poison",
+   "share": 0.006454
+  },
+  {
+   "id": 40,
+   "cards": [
+    "Baby Dragon",
+    "Inferno Dragon",
+    "Knight",
+    "Balloon",
+    "Barbarian Barrel",
+    "Bowler",
+    "Freeze",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "InfernoDragon",
+     "Knight",
+     "Balloon",
+     "BarbLog",
+     "Bowler",
+     "Freeze",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "Loon Freeze",
+   "share": 0.006264
+  },
+  {
+   "id": 41,
+   "cards": [
+    "Giant Snowball",
+    "Musketeer",
+    "Balloon",
+    "Barbarian Barrel",
+    "Bomb Tower",
+    "Ice Golem",
+    "Miner",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Musketeer",
+     "Balloon",
+     "BarbLog",
+     "BombTower",
+     "IceGolemite",
+     "Miner",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "MinerLoon",
+   "share": 0.006252
+  },
+  {
+   "id": 42,
+   "cards": [
+    "Wizard",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Giant",
+    "Heal Spirit",
+    "Sparky",
+    "Tornado",
+    "Vines"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Wizard",
+     "Zap",
+     "MiniPekka",
+     "Giant",
+     "Heal",
+     "ZapMachine",
+     "Tornado",
+     "Vines"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.006132
+  },
+  {
+   "id": 43,
+   "cards": [
+    "Wizard",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Heal Spirit",
+    "Sparky",
+    "Tornado",
+    "Vines",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Wizard",
+     "Giant",
+     "MiniPekka",
+     "Heal",
+     "ZapMachine",
+     "Tornado",
+     "Vines",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.005942
+  },
+  {
+   "id": 44,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Drill",
+    "Dark Prince",
+    "Fire Spirit",
+    "Furnace",
+    "Goblin Hut",
+    "Poison",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinDrill",
+     "DarkPrince",
+     "FireSpirits",
+     "FirespiritHut",
+     "GoblinHut",
+     "Poison",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.00593
+  },
+  {
+   "id": 45,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Hunter",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "GoblinHut",
+     "Hunter",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.005923
+  },
+  {
+   "id": 46,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Bomber",
+    "Fireball",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "MiniPekka",
+     "Bomber",
+     "Fireball",
+     "Golem",
+     "DarkWitch",
+     "Phoenix"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.00581
+  },
+  {
+   "id": 47,
+   "cards": [
+    "Knight",
+    "Tesla",
+    "Ice Wizard",
+    "Rocket",
+    "Skeletons",
+    "The Log",
+    "Tornado",
+    "X-Bow"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Knight",
+     "Tesla",
+     "IceWizard",
+     "Rocket",
+     "Skeletons",
+     "Log",
+     "Tornado",
+     "Xbow"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "X-Bow",
+   "share": 0.005526
+  },
+  {
+   "id": 48,
+   "cards": [
+    "Mega Knight",
+    "Royal Ghost",
+    "Ice Wizard",
+    "Bandit",
+    "Poison",
+    "Ram Rider",
+    "Spirit Empress",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "Ghost",
+     "IceWizard",
+     "Assassin",
+     "Poison",
+     "RamRider",
+     "MergeMaiden",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Ram Rider",
+   "share": 0.005254
+  },
+  {
+   "id": 49,
+   "cards": [
+    "Elite Barbarians",
+    "Knight",
+    "Archers",
+    "Elixir Collector",
+    "Heal Spirit",
+    "Monk",
+    "Rage",
+    "Three Musketeers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Knight",
+     "Archer",
+     "Elixir Collector",
+     "Heal",
+     "Monk",
+     "Rage",
+     "ThreeMusketeers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Three Musketeers",
+   "fine": "3M Pump",
+   "share": 0.005172
+  },
+  {
+   "id": 50,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Minions",
+    "Rascals"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "IceWizard",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "Minions",
+     "Rascals"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.005134
+  },
+  {
+   "id": 51,
+   "cards": [
+    "Mega Knight",
+    "Wall Breakers",
+    "Archer Queen",
+    "Arrows",
+    "Bandit",
+    "Goblin Gang",
+    "Prince",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "Wallbreakers",
+     "ArcherQueen",
+     "Arrows",
+     "Assassin",
+     "GoblinGang",
+     "Prince",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Bridge Spam",
+   "share": 0.004932
+  },
+  {
+   "id": 52,
+   "cards": [
+    "Cannon",
+    "Furnace",
+    "Electro Spirit",
+    "Lightning",
+    "Mighty Miner",
+    "Minion Giant",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "FirespiritHut",
+     "ElectroSpirit",
+     "Lightning",
+     "MightyMiner",
+     "MinionGiant",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Minion Giant",
+   "fine": "Minion Giant",
+   "share": 0.004774
+  },
+  {
+   "id": 53,
+   "cards": [
+    "Goblin Cage",
+    "Zap",
+    "Dark Prince",
+    "Barbarian Barrel",
+    "Fireball",
+    "Lava Hound",
+    "Skeleton Dragons",
+    "Spirit Empress"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinCage",
+     "Zap",
+     "DarkPrince",
+     "BarbLog",
+     "Fireball",
+     "LavaHound",
+     "SkeletonDragons",
+     "MergeMaiden"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Hound",
+   "share": 0.004686
+  },
+  {
+   "id": 54,
+   "cards": [
+    "Minion Horde",
+    "Zap",
+    "Giant",
+    "Dark Prince",
+    "Mini P.E.K.K.A",
+    "Mother Witch",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Zap",
+     "Giant",
+     "DarkPrince",
+     "MiniPekka",
+     "WitchMother",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.00454
+  },
+  {
+   "id": 55,
+   "cards": [
+    "Barbarians",
+    "Zap",
+    "Tombstone",
+    "Flying Machine",
+    "Goblin Curse",
+    "Lava Hound",
+    "Miner",
+    "Phoenix"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Barbarians",
+     "Zap",
+     "Tombstone",
+     "DartBarrell",
+     "GoblinCurse",
+     "LavaHound",
+     "Miner",
+     "Phoenix"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Miner",
+   "share": 0.004471
+  },
+  {
+   "id": 56,
+   "cards": [
+    "Skeleton Army",
+    "Witch",
+    "Arrows",
+    "Elixir Golem",
+    "Goblin Curse",
+    "Lightning",
+    "Night Witch",
+    "Skeleton King"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "SkeletonArmy",
+     "Witch",
+     "Arrows",
+     "ElixirGolem",
+     "GoblinCurse",
+     "Lightning",
+     "DarkWitch",
+     "SkeletonKing"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Elixir Golem",
+   "share": 0.004427
+  },
+  {
+   "id": 57,
+   "cards": [
+    "Goblin Giant",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "GoblinGiant",
+     "Zap",
+     "MiniPekka",
+     "DarkPrince",
+     "ElectroWizard",
+     "Heal",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Sparky",
+   "fine": "GobGiant Sparky",
+   "share": 0.004408
+  },
+  {
+   "id": 58,
+   "cards": [
+    "Battle Ram",
+    "P.E.K.K.A",
+    "Electro Wizard",
+    "Bandit",
+    "Fireball",
+    "Magic Archer",
+    "Royal Ghost",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Pekka",
+     "ElectroWizard",
+     "Assassin",
+     "Fireball",
+     "EliteArcher",
+     "Ghost",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.004212
+  },
+  {
+   "id": 59,
+   "cards": [
+    "Inferno Dragon",
+    "Witch",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Elixir Golem",
+    "Goblin Curse",
+    "Golem",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Witch",
+     "MiniPekka",
+     "Arrows",
+     "ElixirGolem",
+     "GoblinCurse",
+     "Golem",
+     "Zap"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.004162
+  },
+  {
+   "id": 60,
+   "cards": [
+    "Barbarians",
+    "Battle Ram",
+    "Archer Queen",
+    "Arrows",
+    "Bandit",
+    "Elixir Collector",
+    "Heal Spirit",
+    "Royal Ghost"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Barbarians",
+     "BattleRam",
+     "ArcherQueen",
+     "Arrows",
+     "Assassin",
+     "Elixir Collector",
+     "Heal",
+     "Ghost"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Bridge Spam",
+   "share": 0.004092
+  },
+  {
+   "id": 61,
+   "cards": [
+    "Minion Horde",
+    "Mortar",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Goblin Gang",
+    "Goblinstein",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Cannoneer",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Mortar",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "GoblinGang",
+     "Goblinstein",
+     "WitchMother"
+    ],
+    "tower": "King_CannonTowers"
+   },
+   "group": "Siege",
+   "fine": "Goblinstein Mortar",
+   "share": 0.004073
+  },
+  {
+   "id": 62,
+   "cards": [
+    "Goblin Barrel",
+    "Princess",
+    "Ice Wizard",
+    "Goblin Gang",
+    "Prince",
+    "Rascals",
+    "Royal Ghost",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "Princess",
+     "IceWizard",
+     "GoblinGang",
+     "Prince",
+     "Rascals",
+     "Ghost",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.003903
+  },
+  {
+   "id": 63,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Giant Skeleton",
+    "Heal Spirit",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "GiantSkeleton",
+     "Heal",
+     "WitchMother"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.00389
+  },
+  {
+   "id": 64,
+   "cards": [
+    "Royal Ghost",
+    "Skeleton Barrel",
+    "Goblins",
+    "Dart Goblin",
+    "Rascals",
+    "Rocket",
+    "Suspicious Bush",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Ghost",
+     "SkeletonBalloon",
+     "Goblins",
+     "BlowdartGoblin",
+     "Rascals",
+     "Rocket",
+     "SuspiciousBush",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Hyperbait",
+   "share": 0.003852
+  },
+  {
+   "id": 65,
+   "cards": [
+    "Firecracker",
+    "Tesla",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Firecracker",
+     "Tesla",
+     "Earthquake",
+     "ElectroSpirit",
+     "HogRider",
+     "MightyMiner",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog EQ",
+   "share": 0.003852
+  },
+  {
+   "id": 66,
+   "cards": [
+    "Inferno Dragon",
+    "Witch",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Elixir Golem",
+    "Golem",
+    "Night Witch",
+    "Rage"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Witch",
+     "MiniPekka",
+     "Arrows",
+     "ElixirGolem",
+     "Golem",
+     "DarkWitch",
+     "Rage"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.003821
+  },
+  {
+   "id": 67,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Drill",
+    "Knight",
+    "Bomber",
+    "Cannon",
+    "Fire Spirit",
+    "Poison",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinDrill",
+     "Knight",
+     "Bomber",
+     "Cannon",
+     "FireSpirits",
+     "Poison",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.003757
+  },
+  {
+   "id": 68,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "Giant Skeleton",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "GiantSkeleton",
+     "WitchMother"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.003732
+  },
+  {
+   "id": 69,
+   "cards": [
+    "Goblin Drill",
+    "Skeletons",
+    "Knight",
+    "Bomb Tower",
+    "Goblin Demolisher",
+    "Magic Archer",
+    "The Log",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinDrill",
+     "Skeletons",
+     "Knight",
+     "BombTower",
+     "GoblinDemolisher",
+     "EliteArcher",
+     "Log",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.003726
+  },
+  {
+   "id": 70,
+   "cards": [
+    "Goblin Cage",
+    "Royal Recruits",
+    "Barbarian Barrel",
+    "Arrows",
+    "Fireball",
+    "Flying Machine",
+    "Royal Hogs",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinCage",
+     "RoyalRecruits",
+     "BarbLog",
+     "Arrows",
+     "Fireball",
+     "DartBarrell",
+     "RoyalHogs",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "RR Hogs",
+   "share": 0.003719
+  },
+  {
+   "id": 71,
+   "cards": [
+    "Giant Snowball",
+    "Musketeer",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Guards",
+    "Night Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Musketeer",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "SkeletonWarriors",
+     "DarkWitch"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.003663
+  },
+  {
+   "id": 72,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Barrel",
+    "Dark Prince",
+    "Bandit",
+    "Cannon Cart",
+    "Princess",
+    "Rascals",
+    "Rocket"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinBarrel",
+     "DarkPrince",
+     "Assassin",
+     "MovingCannon",
+     "Princess",
+     "Rascals",
+     "Rocket"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.003644
+  },
+  {
+   "id": 73,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Goblin Cage",
+    "Knight",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "GoblinCage",
+     "Knight",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.003568
+  },
+  {
+   "id": 74,
+   "cards": [
+    "Battle Ram",
+    "P.E.K.K.A",
+    "Electro Wizard",
+    "Bandit",
+    "Fireball",
+    "Furnace",
+    "Royal Ghost",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Pekka",
+     "ElectroWizard",
+     "Assassin",
+     "Fireball",
+     "FirespiritHut",
+     "Ghost",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.003511
+  },
+  {
+   "id": 75,
+   "cards": [
+    "Minion Horde",
+    "Zap",
+    "Giant",
+    "Arrows",
+    "Bats",
+    "Mini P.E.K.K.A",
+    "Skeleton Army",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Zap",
+     "Giant",
+     "Arrows",
+     "Bats",
+     "MiniPekka",
+     "SkeletonArmy",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.003511
+  },
+  {
+   "id": 76,
+   "cards": [
+    "Minion Horde",
+    "Mortar",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Goblinstein",
+    "Mother Witch",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Mortar",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "Goblinstein",
+     "WitchMother",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Goblinstein Mortar",
+   "share": 0.00341
+  },
+  {
+   "id": 77,
+   "cards": [
+    "Bats",
+    "Cannon",
+    "Ice Wizard",
+    "Knight",
+    "Lightning",
+    "Minion Giant",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Cannon",
+     "IceWizard",
+     "Knight",
+     "Lightning",
+     "MinionGiant",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Minion Giant",
+   "fine": "Minion Giant",
+   "share": 0.003391
+  },
+  {
+   "id": 78,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Drill",
+    "Knight",
+    "Bomber",
+    "Fire Spirit",
+    "Poison",
+    "Skeletons",
+    "Tesla"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinDrill",
+     "Knight",
+     "Bomber",
+     "FireSpirits",
+     "Poison",
+     "Skeletons",
+     "Tesla"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.003353
+  },
+  {
+   "id": 79,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Lightning",
+    "Mother Witch",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "GoblinHut",
+     "Lightning",
+     "WitchMother",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.003322
+  },
+  {
+   "id": 80,
+   "cards": [
+    "Giant Snowball",
+    "Witch",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Mini P.E.K.K.A",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Witch",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "MiniPekka",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.003246
+  },
+  {
+   "id": 81,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "Giant Skeleton",
+    "Heal Spirit"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "GiantSkeleton",
+     "Heal"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.00324
+  },
+  {
+   "id": 82,
+   "cards": [
+    "Inferno Dragon",
+    "Witch",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Elixir Golem",
+    "Golem",
+    "Night Witch",
+    "Rage"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Witch",
+     "MiniPekka",
+     "Arrows",
+     "ElixirGolem",
+     "Golem",
+     "DarkWitch",
+     "Rage"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.003176
+  },
+  {
+   "id": 83,
+   "cards": [
+    "Inferno Dragon",
+    "Zap",
+    "Goblin Cage",
+    "Goblin Demolisher",
+    "Little Prince",
+    "Miner",
+    "Poison",
+    "Rune Giant"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Zap",
+     "GoblinCage",
+     "GoblinDemolisher",
+     "LittlePrince",
+     "Miner",
+     "Poison",
+     "GiantBuffer"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Miner",
+   "fine": "Miner Poison",
+   "share": 0.003157
+  },
+  {
+   "id": 84,
+   "cards": [
+    "Lumberjack",
+    "Royal Giant",
+    "Electro Wizard",
+    "Barbarian Barrel",
+    "Fireball",
+    "Goblin Cage",
+    "Heal Spirit",
+    "Phoenix"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "RageBarbarian",
+     "RoyalGiant",
+     "ElectroWizard",
+     "BarbLog",
+     "Fireball",
+     "GoblinCage",
+     "Heal",
+     "Phoenix"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Giant",
+   "fine": "Royal Giant",
+   "share": 0.003132
+  },
+  {
+   "id": 85,
+   "cards": [
+    "Giant Snowball",
+    "Witch",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Minions",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Witch",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "Minions",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.003101
+  },
+  {
+   "id": 86,
+   "cards": [
+    "Baby Dragon",
+    "Furnace",
+    "Valkyrie",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Golem",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "FirespiritHut",
+     "Valkyrie",
+     "BarbLog",
+     "GoblinHut",
+     "Golem",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.003094
+  },
+  {
+   "id": 87,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Knight",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "GoblinHut",
+     "Knight",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.003075
+  },
+  {
+   "id": 88,
+   "cards": [
+    "Goblin Giant",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinGiant",
+     "Zap",
+     "MiniPekka",
+     "DarkPrince",
+     "ElectroWizard",
+     "Heal",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "GobGiant Sparky",
+   "share": 0.002955
+  },
+  {
+   "id": 89,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Bomber",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "MiniPekka",
+     "Arrows",
+     "Bomber",
+     "Golem",
+     "DarkWitch",
+     "Phoenix"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.002936
+  },
+  {
+   "id": 90,
+   "cards": [
+    "Mega Knight",
+    "Wall Breakers",
+    "Archer Queen",
+    "Arrows",
+    "Bandit",
+    "Bats",
+    "Prince",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "Wallbreakers",
+     "ArcherQueen",
+     "Arrows",
+     "Assassin",
+     "Bats",
+     "Prince",
+     "Zap"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Bridge Spam",
+   "share": 0.002905
+  },
+  {
+   "id": 91,
+   "cards": [
+    "Wizard",
+    "Zap",
+    "Giant",
+    "Heal Spirit",
+    "Mini P.E.K.K.A",
+    "Skeletons",
+    "Sparky",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Wizard",
+     "Zap",
+     "Giant",
+     "Heal",
+     "MiniPekka",
+     "Skeletons",
+     "ZapMachine",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.002772
+  },
+  {
+   "id": 92,
+   "cards": [
+    "Firecracker",
+    "Minion Horde",
+    "Barbarians",
+    "Giant Skeleton",
+    "Guards",
+    "Hog Rider",
+    "Lightning",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Firecracker",
+     "MinionHorde",
+     "Barbarians",
+     "GiantSkeleton",
+     "SkeletonWarriors",
+     "HogRider",
+     "Lightning",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Cycle",
+   "share": 0.00276
+  },
+  {
+   "id": 93,
+   "cards": [
+    "Baby Dragon",
+    "Inferno Dragon",
+    "Balloon",
+    "Barbarian Barrel",
+    "Bowler",
+    "Freeze",
+    "Lumberjack",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "InfernoDragon",
+     "Balloon",
+     "BarbLog",
+     "Bowler",
+     "Freeze",
+     "RageBarbarian",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "LumberLoon Freeze",
+   "share": 0.00276
+  },
+  {
+   "id": 94,
+   "cards": [
+    "Electro Dragon",
+    "Lumberjack",
+    "Dark Prince",
+    "Barbarian Barrel",
+    "Elixir Collector",
+    "Golem",
+    "Skeleton Dragons",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroDragon",
+     "RageBarbarian",
+     "DarkPrince",
+     "BarbLog",
+     "Elixir Collector",
+     "Golem",
+     "SkeletonDragons",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.002728
+  },
+  {
+   "id": 95,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Electro Wizard",
+    "Dark Prince",
+    "Giant",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "ElectroWizard",
+     "DarkPrince",
+     "Giant",
+     "Heal",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.002715
+  },
+  {
+   "id": 96,
+   "cards": [
+    "Elite Barbarians",
+    "Minion Horde",
+    "Boss Bandit",
+    "Executioner",
+    "Freeze",
+    "Hog Rider",
+    "Ronin",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "MinionHorde",
+     "BossBandit",
+     "AxeMan",
+     "Freeze",
+     "HogRider",
+     "Ronin",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Freeze",
+   "share": 0.002684
+  },
+  {
+   "id": 97,
+   "cards": [
+    "Baby Dragon",
+    "Giant Snowball",
+    "Electro Wizard",
+    "Bandit",
+    "Barbarian Barrel",
+    "Lightning",
+    "P.E.K.K.A",
+    "Ram Rider"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Snowball",
+     "ElectroWizard",
+     "Assassin",
+     "BarbLog",
+     "Lightning",
+     "Pekka",
+     "RamRider"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Ram Rider",
+   "share": 0.002633
+  },
+  {
+   "id": 98,
+   "cards": [
+    "Electro Giant",
+    "Skeleton Barrel",
+    "Dart Goblin",
+    "Fireball",
+    "Goblin Gang",
+    "Mighty Miner",
+    "Minions",
+    "Suspicious Bush"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroGiant",
+     "SkeletonBalloon",
+     "BlowdartGoblin",
+     "Fireball",
+     "GoblinGang",
+     "MightyMiner",
+     "Minions",
+     "SuspiciousBush"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant Bait",
+   "share": 0.002602
+  },
+  {
+   "id": 99,
+   "cards": [
+    "Barbarians",
+    "Zap",
+    "Mega Minion",
+    "Balloon",
+    "Fireball",
+    "Lava Hound",
+    "Skeleton Dragons",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Barbarians",
+     "Zap",
+     "MegaMinion",
+     "Balloon",
+     "Fireball",
+     "LavaHound",
+     "SkeletonDragons",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.002551
+  },
+  {
+   "id": 100,
+   "cards": [
+    "Skeleton Army",
+    "Witch",
+    "Arrows",
+    "Elixir Golem",
+    "Goblin Curse",
+    "Night Witch",
+    "Skeleton King",
+    "Void"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "SkeletonArmy",
+     "Witch",
+     "Arrows",
+     "ElixirGolem",
+     "GoblinCurse",
+     "DarkWitch",
+     "SkeletonKing",
+     "DarkMagic"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Elixir Golem",
+   "share": 0.002532
+  },
+  {
+   "id": 101,
+   "cards": [
+    "Baby Dragon",
+    "Electro Dragon",
+    "Mini P.E.K.K.A",
+    "Barbarian Barrel",
+    "Battle Healer",
+    "Elixir Collector",
+    "Golem",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroDragon",
+     "MiniPekka",
+     "BarbLog",
+     "BattleHealer",
+     "Elixir Collector",
+     "Golem",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.00252
+  },
+  {
+   "id": 102,
+   "cards": [
+    "Baby Dragon",
+    "P.E.K.K.A",
+    "Ice Wizard",
+    "Balloon",
+    "Barbarian Barrel",
+    "Freeze",
+    "Lumberjack",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Pekka",
+     "IceWizard",
+     "Balloon",
+     "BarbLog",
+     "Freeze",
+     "RageBarbarian",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "LumberLoon Freeze",
+   "share": 0.002507
+  },
+  {
+   "id": 103,
+   "cards": [
+    "Skeleton Army",
+    "Witch",
+    "Arrows",
+    "Elixir Golem",
+    "Lightning",
+    "Night Witch",
+    "Rage",
+    "Skeleton King"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "SkeletonArmy",
+     "Witch",
+     "Arrows",
+     "ElixirGolem",
+     "Lightning",
+     "DarkWitch",
+     "Rage",
+     "SkeletonKing"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Elixir Golem",
+   "share": 0.002482
+  },
+  {
+   "id": 104,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Giant",
+    "Dark Prince",
+    "Electro Wizard",
+    "Fireball",
+    "Mega Minion",
+    "Rage"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "Giant",
+     "DarkPrince",
+     "ElectroWizard",
+     "Fireball",
+     "MegaMinion",
+     "Rage"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Giant Beatdown",
+   "share": 0.002482
+  },
+  {
+   "id": 105,
+   "cards": [
+    "Battle Ram",
+    "Zap",
+    "Electro Wizard",
+    "Bandit",
+    "Fireball",
+    "Furnace",
+    "P.E.K.K.A",
+    "Royal Ghost"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Zap",
+     "ElectroWizard",
+     "Assassin",
+     "Fireball",
+     "FirespiritHut",
+     "Pekka",
+     "Ghost"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.002456
+  },
+  {
+   "id": 106,
+   "cards": [
+    "Archers",
+    "Tesla",
+    "Knight",
+    "Electro Spirit",
+    "Rocket",
+    "Skeletons",
+    "The Log",
+    "X-Bow"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Archer",
+     "Tesla",
+     "Knight",
+     "ElectroSpirit",
+     "Rocket",
+     "Skeletons",
+     "Log",
+     "Xbow"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "X-Bow",
+   "share": 0.002425
+  },
+  {
+   "id": 107,
+   "cards": [
+    "Wizard",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Heal Spirit",
+    "Skeletons",
+    "Sparky",
+    "Tornado",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Wizard",
+     "Giant",
+     "MiniPekka",
+     "Heal",
+     "Skeletons",
+     "ZapMachine",
+     "Tornado",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.002419
+  },
+  {
+   "id": 108,
+   "cards": [
+    "Mega Knight",
+    "Wall Breakers",
+    "Archer Queen",
+    "Arrows",
+    "Bandit",
+    "Goblin Gang",
+    "Prince",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "Wallbreakers",
+     "ArcherQueen",
+     "Arrows",
+     "Assassin",
+     "GoblinGang",
+     "Prince",
+     "Zap"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Bridge Spam",
+   "share": 0.002393
+  },
+  {
+   "id": 109,
+   "cards": [
+    "Knight",
+    "Ice Wizard",
+    "Tombstone",
+    "Baby Dragon",
+    "Barbarian Barrel",
+    "Graveyard",
+    "Poison",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Knight",
+     "IceWizard",
+     "Tombstone",
+     "BabyDragon",
+     "BarbLog",
+     "Graveyard",
+     "Poison",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Splashyard",
+   "share": 0.002368
+  },
+  {
+   "id": 110,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Electro Wizard",
+    "Barbarian Barrel",
+    "Berserker",
+    "Cannon Cart",
+    "Furnace",
+    "Golem"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "ElectroWizard",
+     "BarbLog",
+     "Berserker",
+     "MovingCannon",
+     "FirespiritHut",
+     "Golem"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.002337
+  },
+  {
+   "id": 111,
+   "cards": [
+    "Cannon",
+    "Princess",
+    "Goblin Barrel",
+    "Goblins",
+    "Ice Spirit",
+    "Mighty Miner",
+    "Rocket",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Princess",
+     "GoblinBarrel",
+     "Goblins",
+     "IceSpirits",
+     "MightyMiner",
+     "Rocket",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.002318
+  },
+  {
+   "id": 112,
+   "cards": [
+    "Minion Horde",
+    "Mortar",
+    "Bowler",
+    "Arrows",
+    "Goblin Gang",
+    "Miner",
+    "Mother Witch",
+    "Rascals"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Mortar",
+     "Bowler",
+     "Arrows",
+     "GoblinGang",
+     "Miner",
+     "WitchMother",
+     "Rascals"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Miner Mortar",
+   "share": 0.002292
+  },
+  {
+   "id": 113,
+   "cards": [
+    "Wizard",
+    "Zap",
+    "Giant",
+    "Heal Spirit",
+    "Mini P.E.K.K.A",
+    "Sparky",
+    "Tornado",
+    "Vines"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Wizard",
+     "Zap",
+     "Giant",
+     "Heal",
+     "MiniPekka",
+     "ZapMachine",
+     "Tornado",
+     "Vines"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.002235
+  },
+  {
+   "id": 114,
+   "cards": [
+    "Barbarians",
+    "Zap",
+    "Mega Minion",
+    "Fireball",
+    "Lava Hound",
+    "Minion Giant",
+    "Skeleton Dragons",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Barbarians",
+     "Zap",
+     "MegaMinion",
+     "Fireball",
+     "LavaHound",
+     "MinionGiant",
+     "SkeletonDragons",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Hound",
+   "share": 0.00221
+  },
+  {
+   "id": 115,
+   "cards": [
+    "Battle Ram",
+    "Elite Barbarians",
+    "Wizard",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Mother Witch",
+    "Vines",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "AngryBarbarians",
+     "Wizard",
+     "BarbLog",
+     "GiantSkeleton",
+     "WitchMother",
+     "Vines",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.002172
+  },
+  {
+   "id": 116,
+   "cards": [
+    "Baby Dragon",
+    "Goblin Cage",
+    "Bowler",
+    "Barbarian Barrel",
+    "Freeze",
+    "Graveyard",
+    "Knight",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "GoblinCage",
+     "Bowler",
+     "BarbLog",
+     "Freeze",
+     "Graveyard",
+     "Knight",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Splashyard",
+   "share": 0.00216
+  },
+  {
+   "id": 117,
+   "cards": [
+    "Bats",
+    "Tesla",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Graveyard",
+    "Knight",
+    "Poison",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Tesla",
+     "IceWizard",
+     "BarbLog",
+     "Graveyard",
+     "Knight",
+     "Poison",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Graveyard Poison",
+   "share": 0.002128
+  },
+  {
+   "id": 118,
+   "cards": [
+    "Cannon",
+    "Royal Hogs",
+    "Archer Queen",
+    "Earthquake",
+    "Electro Spirit",
+    "Royal Delivery",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "RoyalHogs",
+     "ArcherQueen",
+     "Earthquake",
+     "ElectroSpirit",
+     "RoyalDelivery",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs EQ",
+   "share": 0.002128
+  },
+  {
+   "id": 119,
+   "cards": [
+    "Zap",
+    "Balloon",
+    "Mega Minion",
+    "Barbarians",
+    "Fireball",
+    "Lava Hound",
+    "Skeleton Dragons",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Zap",
+     "Balloon",
+     "MegaMinion",
+     "Barbarians",
+     "Fireball",
+     "LavaHound",
+     "SkeletonDragons",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.002115
+  },
+  {
+   "id": 120,
+   "cards": [
+    "Minion Horde",
+    "Mortar",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Goblinstein",
+    "Guards",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Mortar",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "Goblinstein",
+     "SkeletonWarriors",
+     "WitchMother"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Goblinstein Mortar",
+   "share": 0.002109
+  },
+  {
+   "id": 121,
+   "cards": [
+    "Baby Dragon",
+    "Zap",
+    "Mega Minion",
+    "Barbarians",
+    "Fireball",
+    "Flying Machine",
+    "Lava Hound",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Zap",
+     "MegaMinion",
+     "Barbarians",
+     "Fireball",
+     "DartBarrell",
+     "LavaHound",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Hound",
+   "share": 0.00209
+  },
+  {
+   "id": 122,
+   "cards": [
+    "Goblin Cage",
+    "Royal Recruits",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Flying Machine",
+    "Royal Hogs",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinCage",
+     "RoyalRecruits",
+     "BarbLog",
+     "ElectroSpirit",
+     "Fireball",
+     "DartBarrell",
+     "RoyalHogs",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "RR Hogs",
+   "share": 0.00209
+  },
+  {
+   "id": 123,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Musketeer",
+    "Barbarian Barrel",
+    "Fireball",
+    "Knight",
+    "Skeleton Dragons",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "Musketeer",
+     "BarbLog",
+     "Fireball",
+     "Knight",
+     "SkeletonDragons",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.002052
+  },
+  {
+   "id": 124,
+   "cards": [
+    "Cannon",
+    "Musketeer",
+    "Ice Golem",
+    "Fireball",
+    "Hog Rider",
+    "Ice Spirit",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Musketeer",
+     "IceGolemite",
+     "Fireball",
+     "HogRider",
+     "IceSpirits",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog 2.6",
+   "share": 0.002021
+  },
+  {
+   "id": 125,
+   "cards": [
+    "Princess",
+    "Tesla",
+    "Knight",
+    "Electro Spirit",
+    "Goblin Barrel",
+    "Rocket",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Princess",
+     "Tesla",
+     "Knight",
+     "ElectroSpirit",
+     "GoblinBarrel",
+     "Rocket",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001977
+  },
+  {
+   "id": 126,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Dark Prince",
+    "Baby Dragon",
+    "Barbarian Barrel",
+    "Electro Wizard",
+    "Furnace",
+    "Golem"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "DarkPrince",
+     "BabyDragon",
+     "BarbLog",
+     "ElectroWizard",
+     "FirespiritHut",
+     "Golem"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.00197
+  },
+  {
+   "id": 127,
+   "cards": [
+    "Minion Horde",
+    "Wizard",
+    "Giant",
+    "Dark Prince",
+    "Elixir Collector",
+    "Mini P.E.K.K.A",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Wizard",
+     "Giant",
+     "DarkPrince",
+     "Elixir Collector",
+     "MiniPekka",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.001951
+  },
+  {
+   "id": 128,
+   "cards": [
+    "Cannon",
+    "Furnace",
+    "Electro Spirit",
+    "Hog Rider",
+    "Lightning",
+    "Mighty Miner",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "FirespiritHut",
+     "ElectroSpirit",
+     "HogRider",
+     "Lightning",
+     "MightyMiner",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Cycle",
+   "share": 0.001945
+  },
+  {
+   "id": 129,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Ice Wizard",
+    "Cannon Cart",
+    "Fireball",
+    "Goblin Gang",
+    "Rascals",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "IceWizard",
+     "MovingCannon",
+     "Fireball",
+     "GoblinGang",
+     "Rascals",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.001945
+  },
+  {
+   "id": 130,
+   "cards": [
+    "Cannon",
+    "Giant Snowball",
+    "Knight",
+    "Bomber",
+    "Fire Spirit",
+    "Goblin Drill",
+    "Rocket",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Snowball",
+     "Knight",
+     "Bomber",
+     "FireSpirits",
+     "GoblinDrill",
+     "Rocket",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.00185
+  },
+  {
+   "id": 131,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Giant Skeleton",
+    "Heal Spirit",
+    "Mother Witch",
+    "Royal Ghost"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "GiantSkeleton",
+     "Heal",
+     "WitchMother",
+     "Ghost"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.001844
+  },
+  {
+   "id": 132,
+   "cards": [
+    "Giant Snowball",
+    "Goblin Drill",
+    "Ice Wizard",
+    "Fire Spirit",
+    "Knight",
+    "Poison",
+    "Skeletons",
+    "Tesla"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "GoblinDrill",
+     "IceWizard",
+     "FireSpirits",
+     "Knight",
+     "Poison",
+     "Skeletons",
+     "Tesla"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.001825
+  },
+  {
+   "id": 133,
+   "cards": [
+    "Mega Knight",
+    "Wall Breakers",
+    "Archer Queen",
+    "Arrows",
+    "Bandit",
+    "Minions",
+    "Prince",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "Wallbreakers",
+     "ArcherQueen",
+     "Arrows",
+     "Assassin",
+     "Minions",
+     "Prince",
+     "Zap"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Bridge Spam",
+   "share": 0.001793
+  },
+  {
+   "id": 134,
+   "cards": [
+    "Archers",
+    "Tesla",
+    "Knight",
+    "Fireball",
+    "Ice Spirit",
+    "Skeletons",
+    "The Log",
+    "X-Bow"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Archer",
+     "Tesla",
+     "Knight",
+     "Fireball",
+     "IceSpirits",
+     "Skeletons",
+     "Log",
+     "Xbow"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "X-Bow",
+   "share": 0.001768
+  },
+  {
+   "id": 135,
+   "cards": [
+    "Bomber",
+    "Elite Barbarians",
+    "Ice Golem",
+    "Freeze",
+    "Hog Rider",
+    "Minions",
+    "Tesla",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bomber",
+     "AngryBarbarians",
+     "IceGolemite",
+     "Freeze",
+     "HogRider",
+     "Minions",
+     "Tesla",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Freeze",
+   "share": 0.001743
+  },
+  {
+   "id": 136,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "P.E.K.K.A",
+    "Royal Ghost"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "Pekka",
+     "Ghost"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.001718
+  },
+  {
+   "id": 137,
+   "cards": [
+    "Royal Ghost",
+    "Royal Hogs",
+    "Ice Golem",
+    "Barbarian Barrel",
+    "Fireball",
+    "Heal Spirit",
+    "Hunter",
+    "Three Musketeers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Ghost",
+     "RoyalHogs",
+     "IceGolemite",
+     "BarbLog",
+     "Fireball",
+     "Heal",
+     "Hunter",
+     "ThreeMusketeers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Three Musketeers",
+   "fine": "3M Hogs",
+   "share": 0.001711
+  },
+  {
+   "id": 138,
+   "cards": [
+    "Skeleton Army",
+    "Skeleton Barrel",
+    "Valkyrie",
+    "Cannon",
+    "Dart Goblin",
+    "Electro Spirit",
+    "Princess",
+    "Suspicious Bush"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "SkeletonArmy",
+     "SkeletonBalloon",
+     "Valkyrie",
+     "Cannon",
+     "BlowdartGoblin",
+     "ElectroSpirit",
+     "Princess",
+     "SuspiciousBush"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Hyperbait",
+   "share": 0.001699
+  },
+  {
+   "id": 139,
+   "cards": [
+    "Inferno Dragon",
+    "Zap",
+    "Balloon",
+    "Arrows",
+    "Barbarians",
+    "Lava Hound",
+    "Miner",
+    "Skeleton Dragons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Zap",
+     "Balloon",
+     "Arrows",
+     "Barbarians",
+     "LavaHound",
+     "Miner",
+     "SkeletonDragons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.001667
+  },
+  {
+   "id": 140,
+   "cards": [
+    "Minion Horde",
+    "Giant",
+    "Mini P.E.K.K.A",
+    "Arrows",
+    "Bats",
+    "Skeleton Army",
+    "Sparky",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MinionHorde",
+     "Giant",
+     "MiniPekka",
+     "Arrows",
+     "Bats",
+     "SkeletonArmy",
+     "ZapMachine",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.001654
+  },
+  {
+   "id": 141,
+   "cards": [
+    "Electro Dragon",
+    "Lumberjack",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Golem",
+    "Lightning",
+    "Tombstone",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroDragon",
+     "RageBarbarian",
+     "IceWizard",
+     "BarbLog",
+     "Golem",
+     "Lightning",
+     "Tombstone",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.001642
+  },
+  {
+   "id": 142,
+   "cards": [
+    "Skeleton Army",
+    "Wizard",
+    "Arrows",
+    "Elixir Golem",
+    "Night Witch",
+    "Rage",
+    "Skeleton King",
+    "Void"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "SkeletonArmy",
+     "Wizard",
+     "Arrows",
+     "ElixirGolem",
+     "DarkWitch",
+     "Rage",
+     "SkeletonKing",
+     "DarkMagic"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Elixir Golem",
+   "share": 0.001636
+  },
+  {
+   "id": 143,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Mega Minion",
+    "Arrows",
+    "Bomber",
+    "Golem",
+    "Lumberjack",
+    "Night Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "MegaMinion",
+     "Arrows",
+     "Bomber",
+     "Golem",
+     "RageBarbarian",
+     "DarkWitch"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.001604
+  },
+  {
+   "id": 144,
+   "cards": [
+    "Archers",
+    "Royal Hogs",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Knight",
+    "Lightning",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Archer",
+     "RoyalHogs",
+     "IceWizard",
+     "BarbLog",
+     "GoblinHut",
+     "Knight",
+     "Lightning",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.001579
+  },
+  {
+   "id": 145,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Goblins",
+    "Barbarian Barrel",
+    "Cannon Cart",
+    "Fireball",
+    "Minions",
+    "Rascals"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "Goblins",
+     "BarbLog",
+     "MovingCannon",
+     "Fireball",
+     "Minions",
+     "Rascals"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.00156
+  },
+  {
+   "id": 146,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Valkyrie",
+    "Cannon",
+    "Dart Goblin",
+    "Electro Spirit",
+    "Princess",
+    "Wall Breakers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Valkyrie",
+     "Cannon",
+     "BlowdartGoblin",
+     "ElectroSpirit",
+     "Princess",
+     "Wallbreakers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001553
+  },
+  {
+   "id": 147,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Arrows",
+    "Bandit",
+    "Electro Wizard",
+    "Furnace",
+    "Golden Knight",
+    "P.E.K.K.A"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "Arrows",
+     "Assassin",
+     "ElectroWizard",
+     "FirespiritHut",
+     "GoldenKnight",
+     "Pekka"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.001553
+  },
+  {
+   "id": 148,
+   "cards": [
+    "Electro Giant",
+    "Inferno Dragon",
+    "Baby Dragon",
+    "Fireball",
+    "Golden Knight",
+    "Lightning",
+    "Tombstone",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroGiant",
+     "InfernoDragon",
+     "BabyDragon",
+     "Fireball",
+     "GoldenKnight",
+     "Lightning",
+     "Tombstone",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.001553
+  },
+  {
+   "id": 149,
+   "cards": [
+    "Baby Dragon",
+    "Electro Dragon",
+    "Mini P.E.K.K.A",
+    "Barbarian Barrel",
+    "Golem",
+    "Lightning",
+    "Night Witch",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroDragon",
+     "MiniPekka",
+     "BarbLog",
+     "Golem",
+     "Lightning",
+     "DarkWitch",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.001541
+  },
+  {
+   "id": 150,
+   "cards": [
+    "Inferno Dragon",
+    "Skeleton Army",
+    "Balloon",
+    "Bomber",
+    "Fireball",
+    "Giant Snowball",
+    "Lava Hound",
+    "Minions"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "SkeletonArmy",
+     "Balloon",
+     "Bomber",
+     "Fireball",
+     "Snowball",
+     "LavaHound",
+     "Minions"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.001516
+  },
+  {
+   "id": 151,
+   "cards": [
+    "Inferno Dragon",
+    "Zap",
+    "Valkyrie",
+    "Balloon",
+    "Fireball",
+    "Lava Hound",
+    "Skeleton Dragons",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Zap",
+     "Valkyrie",
+     "Balloon",
+     "Fireball",
+     "LavaHound",
+     "SkeletonDragons",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "LavaLoon",
+   "share": 0.001503
+  },
+  {
+   "id": 152,
+   "cards": [
+    "Elite Barbarians",
+    "Zap",
+    "Giant",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Zap",
+     "Giant",
+     "DarkPrince",
+     "ElectroWizard",
+     "Heal",
+     "Rage",
+     "ZapMachine"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Sparky",
+   "fine": "Giant Sparky",
+   "share": 0.00149
+  },
+  {
+   "id": 153,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Mega Minion",
+    "Barbarian Barrel",
+    "Dark Prince",
+    "Goblin Cage",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "MegaMinion",
+     "BarbLog",
+     "DarkPrince",
+     "GoblinCage",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.00149
+  },
+  {
+   "id": 154,
+   "cards": [
+    "Cannon",
+    "Firecracker",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Cannon",
+     "Firecracker",
+     "Earthquake",
+     "ElectroSpirit",
+     "HogRider",
+     "MightyMiner",
+     "Skeletons",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog EQ",
+   "share": 0.001478
+  },
+  {
+   "id": 155,
+   "cards": [
+    "Elite Barbarians",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "Golem",
+    "Heal Spirit"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Royal Chef",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "Golem",
+     "Heal"
+    ],
+    "tower": "King_ChefTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.001478
+  },
+  {
+   "id": 156,
+   "cards": [
+    "Furnace",
+    "Royal Recruits",
+    "Barbarian Barrel",
+    "Fisherman",
+    "Lightning",
+    "Mother Witch",
+    "Skeleton King",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "FirespiritHut",
+     "RoyalRecruits",
+     "BarbLog",
+     "Fisherman",
+     "Lightning",
+     "WitchMother",
+     "SkeletonKing",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Control",
+   "fine": "Royal Recruits Control",
+   "share": 0.001478
+  },
+  {
+   "id": 157,
+   "cards": [
+    "Musketeer",
+    "Skeletons",
+    "Ice Golem",
+    "Balloon",
+    "Barbarian Barrel",
+    "Bomb Tower",
+    "Giant Snowball",
+    "Miner"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Musketeer",
+     "Skeletons",
+     "IceGolemite",
+     "Balloon",
+     "BarbLog",
+     "BombTower",
+     "Snowball",
+     "Miner"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Balloon",
+   "fine": "MinerLoon",
+   "share": 0.001465
+  },
+  {
+   "id": 158,
+   "cards": [
+    "Inferno Dragon",
+    "Knight",
+    "Bowler",
+    "Executioner",
+    "Freeze",
+    "Graveyard",
+    "Tornado",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "InfernoDragon",
+     "Knight",
+     "Bowler",
+     "AxeMan",
+     "Freeze",
+     "Graveyard",
+     "Tornado",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Graveyard Freeze",
+   "share": 0.001459
+  },
+  {
+   "id": 159,
+   "cards": [
+    "Electro Dragon",
+    "Elite Barbarians",
+    "Mega Minion",
+    "Arrows",
+    "Dark Prince",
+    "Golem",
+    "Lightning",
+    "Night Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroDragon",
+     "AngryBarbarians",
+     "MegaMinion",
+     "Arrows",
+     "DarkPrince",
+     "Golem",
+     "Lightning",
+     "DarkWitch"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Golem Beatdown",
+   "share": 0.001421
+  },
+  {
+   "id": 160,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Electro Wizard",
+    "Arrows",
+    "Furnace",
+    "Giant Skeleton",
+    "Heal Spirit",
+    "Royal Ghost"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "ElectroWizard",
+     "Arrows",
+     "FirespiritHut",
+     "GiantSkeleton",
+     "Heal",
+     "Ghost"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.001421
+  },
+  {
+   "id": 161,
+   "cards": [
+    "Giant Snowball",
+    "Witch",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Mini P.E.K.K.A",
+    "Minions"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Witch",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "MiniPekka",
+     "Minions"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.001421
+  },
+  {
+   "id": 162,
+   "cards": [
+    "Baby Dragon",
+    "Bomber",
+    "Tombstone",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Lightning",
+    "Rascals",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Bomber",
+     "Tombstone",
+     "BarbLog",
+     "ElectroSpirit",
+     "Lightning",
+     "Rascals",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Control",
+   "fine": "Control",
+   "share": 0.001415
+  },
+  {
+   "id": 163,
+   "cards": [
+    "Royal Ghost",
+    "Royal Hogs",
+    "Archer Queen",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Goblin Hut",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Ghost",
+     "RoyalHogs",
+     "ArcherQueen",
+     "BarbLog",
+     "ElectroSpirit",
+     "Fireball",
+     "GoblinHut",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.001415
+  },
+  {
+   "id": 164,
+   "cards": [
+    "Baby Dragon",
+    "Electro Giant",
+    "Bowler",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Guards",
+    "Lightning",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "ElectroGiant",
+     "Bowler",
+     "BarbLog",
+     "GoblinHut",
+     "SkeletonWarriors",
+     "Lightning",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Electro Giant",
+   "fine": "E-Giant",
+   "share": 0.001408
+  },
+  {
+   "id": 165,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Furnace",
+    "Giant Skeleton",
+    "Mother Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "FirespiritHut",
+     "GiantSkeleton",
+     "WitchMother"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.001383
+  },
+  {
+   "id": 166,
+   "cards": [
+    "Furnace",
+    "Zap",
+    "Dark Prince",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Goblin Curse",
+    "Goblin Hut",
+    "Graveyard"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "FirespiritHut",
+     "Zap",
+     "DarkPrince",
+     "BarbLog",
+     "GiantSkeleton",
+     "GoblinCurse",
+     "GoblinHut",
+     "Graveyard"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Skeleton Graveyard",
+   "share": 0.001345
+  },
+  {
+   "id": 167,
+   "cards": [
+    "Giant Snowball",
+    "Skeleton Army",
+    "Dart Goblin",
+    "Fireball",
+    "Goblin Drill",
+    "Inferno Tower",
+    "Skeleton King",
+    "Wall Breakers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "SkeletonArmy",
+     "BlowdartGoblin",
+     "Fireball",
+     "GoblinDrill",
+     "InfernoTower",
+     "SkeletonKing",
+     "Wallbreakers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Drill Bait",
+   "share": 0.001345
+  },
+  {
+   "id": 168,
+   "cards": [
+    "Baby Dragon",
+    "Knight",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Knight",
+     "IceWizard",
+     "BarbLog",
+     "GoblinHut",
+     "Graveyard",
+     "Poison",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Splashyard",
+   "share": 0.001339
+  },
+  {
+   "id": 169,
+   "cards": [
+    "Dart Goblin",
+    "Skeleton Barrel",
+    "Boss Bandit",
+    "Goblin Curse",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Rage",
+    "Suspicious Bush"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Cannoneer",
+   "crforge": {
+    "cards": [
+     "BlowdartGoblin",
+     "SkeletonBalloon",
+     "BossBandit",
+     "GoblinCurse",
+     "GoblinGang",
+     "IceSpirits",
+     "Rage",
+     "SuspiciousBush"
+    ],
+    "tower": "King_CannonTowers"
+   },
+   "group": "Bait",
+   "fine": "Hyperbait",
+   "share": 0.001332
+  },
+  {
+   "id": 170,
+   "cards": [
+    "Bats",
+    "Mega Knight",
+    "Musketeer",
+    "Bandit",
+    "Barbarian Barrel",
+    "Miner",
+    "Wall Breakers",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "MegaKnight",
+     "Musketeer",
+     "Assassin",
+     "BarbLog",
+     "Miner",
+     "Wallbreakers",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Miner",
+   "share": 0.001326
+  },
+  {
+   "id": 171,
+   "cards": [
+    "Electro Dragon",
+    "Skeleton Army",
+    "Arrows",
+    "Elixir Golem",
+    "Goblin Curse",
+    "Lightning",
+    "Night Witch",
+    "Skeleton King"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "ElectroDragon",
+     "SkeletonArmy",
+     "Arrows",
+     "ElixirGolem",
+     "GoblinCurse",
+     "Lightning",
+     "DarkWitch",
+     "SkeletonKing"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Elixir Golem",
+   "share": 0.00132
+  },
+  {
+   "id": 172,
+   "cards": [
+    "Bats",
+    "Skeleton Barrel",
+    "Goblins",
+    "Inferno Dragon",
+    "Mega Knight",
+    "Miner",
+    "Spear Goblins",
+    "Zap"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "SkeletonBalloon",
+     "Goblins",
+     "InfernoDragon",
+     "MegaKnight",
+     "Miner",
+     "SpearGoblins",
+     "Zap"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Miner",
+   "share": 0.001307
+  },
+  {
+   "id": 173,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Valkyrie",
+    "Dart Goblin",
+    "Ice Spirit",
+    "Princess",
+    "Tesla",
+    "Wall Breakers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Valkyrie",
+     "BlowdartGoblin",
+     "IceSpirits",
+     "Princess",
+     "Tesla",
+     "Wallbreakers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001301
+  },
+  {
+   "id": 174,
+   "cards": [
+    "Mortar",
+    "Skeleton Barrel",
+    "Goblins",
+    "Barbarian Barrel",
+    "Dart Goblin",
+    "Fireball",
+    "Knight",
+    "Minions"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Mortar",
+     "SkeletonBalloon",
+     "Goblins",
+     "BarbLog",
+     "BlowdartGoblin",
+     "Fireball",
+     "Knight",
+     "Minions"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Siege",
+   "fine": "Mortar Bait",
+   "share": 0.001295
+  },
+  {
+   "id": 175,
+   "cards": [
+    "Bats",
+    "Royal Hogs",
+    "Mini P.E.K.K.A",
+    "Fireball",
+    "Firecracker",
+    "Goblin Gang",
+    "Ice Golem",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "RoyalHogs",
+     "MiniPekka",
+     "Fireball",
+     "Firecracker",
+     "GoblinGang",
+     "IceGolemite",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.001288
+  },
+  {
+   "id": 176,
+   "cards": [
+    "Goblin Cage",
+    "Mega Minion",
+    "Valkyrie",
+    "Arrows",
+    "Guards",
+    "Lava Hound",
+    "Lightning",
+    "Skeleton Dragons"
+   ],
+   "forms": [
+    "evo",
+    "hero",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinCage",
+     "MegaMinion",
+     "Valkyrie",
+     "Arrows",
+     "SkeletonWarriors",
+     "LavaHound",
+     "Lightning",
+     "SkeletonDragons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Hound",
+   "share": 0.001282
+  },
+  {
+   "id": 177,
+   "cards": [
+    "Baby Dragon",
+    "Knight",
+    "Ice Wizard",
+    "Barbarian Barrel",
+    "Graveyard",
+    "Poison",
+    "Tombstone",
+    "Tornado"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BabyDragon",
+     "Knight",
+     "IceWizard",
+     "BarbLog",
+     "Graveyard",
+     "Poison",
+     "Tombstone",
+     "Tornado"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Splashyard",
+   "share": 0.001276
+  },
+  {
+   "id": 178,
+   "cards": [
+    "Dart Goblin",
+    "Skeleton Barrel",
+    "Berserker",
+    "Goblin Gang",
+    "Rascals",
+    "Rocket",
+    "Suspicious Bush",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BlowdartGoblin",
+     "SkeletonBalloon",
+     "Berserker",
+     "GoblinGang",
+     "Rascals",
+     "Rocket",
+     "SuspiciousBush",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Hyperbait",
+   "share": 0.001276
+  },
+  {
+   "id": 179,
+   "cards": [
+    "Royal Giant",
+    "Witch",
+    "Barbarian Barrel",
+    "Fireball",
+    "Fisherman",
+    "Skeleton King",
+    "Tombstone",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "RoyalGiant",
+     "Witch",
+     "BarbLog",
+     "Fireball",
+     "Fisherman",
+     "SkeletonKing",
+     "Tombstone",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Giant",
+   "fine": "RG Fisherman",
+   "share": 0.001276
+  },
+  {
+   "id": 180,
+   "cards": [
+    "Giant Snowball",
+    "Musketeer",
+    "Giant",
+    "Arrows",
+    "Bowler",
+    "Graveyard",
+    "Guards",
+    "Night Witch"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Musketeer",
+     "Giant",
+     "Arrows",
+     "Bowler",
+     "Graveyard",
+     "SkeletonWarriors",
+     "DarkWitch"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.001263
+  },
+  {
+   "id": 181,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Valkyrie",
+    "Dart Goblin",
+    "Ice Spirit",
+    "Inferno Tower",
+    "Princess",
+    "Wall Breakers"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Valkyrie",
+     "BlowdartGoblin",
+     "IceSpirits",
+     "InfernoTower",
+     "Princess",
+     "Wallbreakers"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001263
+  },
+  {
+   "id": 182,
+   "cards": [
+    "Giant Snowball",
+    "Musketeer",
+    "Bowler",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Night Witch",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Snowball",
+     "Musketeer",
+     "Bowler",
+     "Arrows",
+     "Giant",
+     "Graveyard",
+     "DarkWitch",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Graveyard",
+   "share": 0.001257
+  },
+  {
+   "id": 183,
+   "cards": [
+    "Bomber",
+    "Zap",
+    "Giant",
+    "Dark Prince",
+    "Lightning",
+    "Mega Minion",
+    "Prince",
+    "Rage"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Dagger Duchess",
+   "crforge": {
+    "cards": [
+     "Bomber",
+     "Zap",
+     "Giant",
+     "DarkPrince",
+     "Lightning",
+     "MegaMinion",
+     "Prince",
+     "Rage"
+    ],
+    "tower": "King_KnifeTowers"
+   },
+   "group": "Golem / Beatdown",
+   "fine": "Giant Double Prince",
+   "share": 0.001244
+  },
+  {
+   "id": 184,
+   "cards": [
+    "Bats",
+    "Royal Hogs",
+    "Bowler",
+    "Arrows",
+    "Electro Spirit",
+    "Inferno Tower",
+    "Lightning",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "RoyalHogs",
+     "Bowler",
+     "Arrows",
+     "ElectroSpirit",
+     "InfernoTower",
+     "Lightning",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.001238
+  },
+  {
+   "id": 185,
+   "cards": [
+    "Barbarians",
+    "Zap",
+    "Mega Minion",
+    "Flying Machine",
+    "Goblin Curse",
+    "Lava Hound",
+    "Miner",
+    "Tombstone"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Barbarians",
+     "Zap",
+     "MegaMinion",
+     "DartBarrell",
+     "GoblinCurse",
+     "LavaHound",
+     "Miner",
+     "Tombstone"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Lava",
+   "fine": "Lava Miner",
+   "share": 0.001231
+  },
+  {
+   "id": 186,
+   "cards": [
+    "Mega Knight",
+    "Royal Hogs",
+    "Electro Wizard",
+    "Cannon Cart",
+    "Fireball",
+    "Goblin Cage",
+    "Magic Archer",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "MegaKnight",
+     "RoyalHogs",
+     "ElectroWizard",
+     "MovingCannon",
+     "Fireball",
+     "GoblinCage",
+     "EliteArcher",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Mega Knight",
+   "fine": "MK Royal Hogs",
+   "share": 0.001231
+  },
+  {
+   "id": 187,
+   "cards": [
+    "Bats",
+    "Cannon",
+    "Barbarian Barrel",
+    "Little Prince",
+    "Miner",
+    "Poison",
+    "Rune Giant",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "Cannon",
+     "BarbLog",
+     "LittlePrince",
+     "Miner",
+     "Poison",
+     "GiantBuffer",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Miner",
+   "fine": "Miner Poison",
+   "share": 0.001225
+  },
+  {
+   "id": 188,
+   "cards": [
+    "Battle Ram",
+    "Royal Ghost",
+    "Electro Wizard",
+    "Arrows",
+    "Bandit",
+    "Fireball",
+    "Furnace",
+    "P.E.K.K.A"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "Ghost",
+     "ElectroWizard",
+     "Arrows",
+     "Assassin",
+     "Fireball",
+     "FirespiritHut",
+     "Pekka"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "PEKKA Bridge Spam",
+   "share": 0.001212
+  },
+  {
+   "id": 189,
+   "cards": [
+    "Elite Barbarians",
+    "Giant Snowball",
+    "Barbarian Barrel",
+    "Boss Bandit",
+    "Executioner",
+    "Freeze",
+    "Hog Rider",
+    "Hunter"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "AngryBarbarians",
+     "Snowball",
+     "BarbLog",
+     "BossBandit",
+     "AxeMan",
+     "Freeze",
+     "HogRider",
+     "Hunter"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Freeze",
+   "share": 0.001187
+  },
+  {
+   "id": 190,
+   "cards": [
+    "Bomber",
+    "Cannon",
+    "Archer Queen",
+    "Earthquake",
+    "Ice Spirit",
+    "Royal Delivery",
+    "Royal Hogs",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bomber",
+     "Cannon",
+     "ArcherQueen",
+     "Earthquake",
+     "IceSpirits",
+     "RoyalDelivery",
+     "RoyalHogs",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs EQ",
+   "share": 0.001187
+  },
+  {
+   "id": 191,
+   "cards": [
+    "Goblin Barrel",
+    "Princess",
+    "Knight",
+    "Dart Goblin",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Inferno Tower",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "Princess",
+     "Knight",
+     "BlowdartGoblin",
+     "GoblinGang",
+     "IceSpirits",
+     "InfernoTower",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001181
+  },
+  {
+   "id": 192,
+   "cards": [
+    "Royal Recruits",
+    "Wall Breakers",
+    "Fireball",
+    "Firecracker",
+    "Guards",
+    "Hog Rider",
+    "Mighty Miner",
+    "Minions"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "RoyalRecruits",
+     "Wallbreakers",
+     "Fireball",
+     "Firecracker",
+     "SkeletonWarriors",
+     "HogRider",
+     "MightyMiner",
+     "Minions"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Hog",
+   "fine": "Hog Cycle",
+   "share": 0.001181
+  },
+  {
+   "id": 193,
+   "cards": [
+    "Royal Hogs",
+    "Zap",
+    "Mini P.E.K.K.A",
+    "Bomber",
+    "Fireball",
+    "Goblin Gang",
+    "Minions",
+    "Princess"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "RoyalHogs",
+     "Zap",
+     "MiniPekka",
+     "Bomber",
+     "Fireball",
+     "GoblinGang",
+     "Minions",
+     "Princess"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "Royal Hogs",
+   "share": 0.001168
+  },
+  {
+   "id": 194,
+   "cards": [
+    "Battle Ram",
+    "Lumberjack",
+    "Bowler",
+    "Arrows",
+    "Bandit",
+    "Giant Skeleton",
+    "Mother Witch",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "BattleRam",
+     "RageBarbarian",
+     "Bowler",
+     "Arrows",
+     "Assassin",
+     "GiantSkeleton",
+     "WitchMother",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bridge Spam",
+   "fine": "Giant Skeleton Bridge Spam",
+   "share": 0.001162
+  },
+  {
+   "id": 195,
+   "cards": [
+    "Hunter",
+    "Royal Giant",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Fisherman",
+    "Monk",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Hunter",
+     "RoyalGiant",
+     "BarbLog",
+     "ElectroSpirit",
+     "Fireball",
+     "Fisherman",
+     "Monk",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Giant",
+   "fine": "RG Fisherman",
+   "share": 0.001149
+  },
+  {
+   "id": 196,
+   "cards": [
+    "Goblin Barrel",
+    "Skeleton Army",
+    "Valkyrie",
+    "Dart Goblin",
+    "Ice Spirit",
+    "Inferno Tower",
+    "Princess",
+    "The Log"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinBarrel",
+     "SkeletonArmy",
+     "Valkyrie",
+     "BlowdartGoblin",
+     "IceSpirits",
+     "InfernoTower",
+     "Princess",
+     "Log"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Bait",
+   "fine": "Log Bait",
+   "share": 0.001149
+  },
+  {
+   "id": 197,
+   "cards": [
+    "Goblin Drill",
+    "Mirror",
+    "Bowler",
+    "Arrows",
+    "Furnace",
+    "Hunter",
+    "Rascals",
+    "Rocket"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "GoblinDrill",
+     "Mirror",
+     "Bowler",
+     "Arrows",
+     "FirespiritHut",
+     "Hunter",
+     "Rascals",
+     "Rocket"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.001137
+  },
+  {
+   "id": 198,
+   "cards": [
+    "Bats",
+    "Furnace",
+    "Berserker",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "Bats",
+     "FirespiritHut",
+     "Berserker",
+     "BarbLog",
+     "GiantSkeleton",
+     "GoblinHut",
+     "Graveyard",
+     "Poison"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Graveyard",
+   "fine": "Giant Skeleton Graveyard",
+   "share": 0.001137
+  },
+  {
+   "id": 199,
+   "cards": [
+    "Furnace",
+    "Giant Snowball",
+    "Berserker",
+    "Cannon",
+    "Goblin Drill",
+    "Poison",
+    "Royal Delivery",
+    "Skeletons"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "FirespiritHut",
+     "Snowball",
+     "Berserker",
+     "Cannon",
+     "GoblinDrill",
+     "Poison",
+     "RoyalDelivery",
+     "Skeletons"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Goblin Drill",
+   "fine": "Goblin Drill",
+   "share": 0.001118
+  },
+  {
+   "id": 200,
+   "cards": [
+    "Royal Hogs",
+    "Royal Recruits",
+    "Barbarian Barrel",
+    "Arrows",
+    "Fireball",
+    "Flying Machine",
+    "Goblin Cage",
+    "Zappies"
+   ],
+   "forms": [
+    "evo",
+    "evo",
+    "hero",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "normal"
+   ],
+   "tower": "Tower Princess",
+   "crforge": {
+    "cards": [
+     "RoyalHogs",
+     "RoyalRecruits",
+     "BarbLog",
+     "Arrows",
+     "Fireball",
+     "DartBarrell",
+     "GoblinCage",
+     "MiniSparkys"
+    ],
+    "tower": "King_PrincessTowers"
+   },
+   "group": "Royal Hogs",
+   "fine": "RR Hogs",
+   "share": 0.001118
+  }
+ ],
+ "share_note": "share: the chance this deck is drawn for a bot in a matchup, from how often top players used it (eval/pool/deck_weights.json)"
+}

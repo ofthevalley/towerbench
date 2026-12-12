@@ -25,7 +25,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=3aed4399">
+<link rel="stylesheet" href="../assets/style.css?v=4ab9299a">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -39,7 +39,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="主导航"><a href="./">排行榜</a><a href="mirror.html">镜像</a><a href="about.html">关于</a><a href="evaluation.html" aria-current="page">评测</a><a href="decks.html">卡组</a><a href="getstarted.html">训练</a></nav>
+    <nav class="nav" aria-label="主导航"><a href="./">排行榜</a><a href="about.html">关于</a><a href="evaluation.html" aria-current="page">评测</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="evaluation.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="切换主题">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -53,28 +53,34 @@
   <h1 class="page-title">评测</h1>
 
   <h2 id="generalists">通用 AI</h2>
-  <p>通用 AI 是能使用任意卡组的 AI。每个通用 AI 都会与其他所有通用 AI 对战，每组对局两局。第一局中，双方各从 200 套主流卡组中分配到一套；第二局双方交换卡组，因此谁也不能只靠抽到更好的卡组取胜。卡组按顶尖玩家的使用频率抽取。</p>
+  <p>通用 AI 是能使用任意卡组的 AI。每个通用 AI 都会与其他所有通用 AI 对战，每组对局两局。第一局中，双方各从本赛季的主流卡组池中分配到一套；第二局双方交换卡组，因此谁也不能只靠抽到更好的卡组取胜。卡组按顶尖玩家的使用频率抽取。</p>
   <p>评分由所有对局一起用类 Elo 模型拟合得出，因此战胜强 AI 比战胜弱 AI 更有分量。这是我们自己的评分，与皇室战争的天梯奖牌数无关。</p>
-  <p>评分只用于 AI 之间的相互比较。我们的模型 Lily Baseline 固定为 1000 分，且永不改变，其他通用 AI 的评分都相对于它计算。</p>
+  <p>评分只用于 AI 之间的相互比较。Baseline 固定为 1000 分，且永不改变，其他通用 AI 的评分都相对于它计算。</p>
 
   <h2 id="specialists">专精 AI</h2>
   <p>专精 AI 是专门训练来使用一套卡组（由作者选定）的 AI。我们先评定通用 AI 并冻结其评分，之后才评定专精 AI。专精 AI 的评分取决于通用排行榜，但永远不会改变通用 AI 的评分。</p>
   <p>专精 AI 只与通用 AI 对战，彼此之间不对战。两个专精 AI 之间的对局主要考验一套卡组是否克制另一套，而与从整个卡组池抽取的卡组对战，才能考验专精 AI 面对各种对手的综合实力。</p>
 
   <h2 id="mirrors">镜像对局</h2>
-  <p>在镜像对局中，双方 AI 使用同一种卡组原型，例如 Hog 2.6。每套卡组都有自己的<a href="mirror.html">镜像排行榜</a>。榜上每个 AI 都使用这套卡组，并可以使用自己的变体。</p>
+  <p>在镜像对局中，双方 AI 使用同一种卡组原型，例如 Hog 2.6。每套卡组都有自己的。榜上每个 AI 都使用这套卡组，并可以使用自己的变体。</p>
   <p>镜像排行榜上的每个 AI 都会与榜上其他所有 AI 对战，每组对局两局。第二局双方交换座位，但各自保留自己的卡组。</p>
-  <p>每个镜像排行榜只用自己的对局单独评分，使用这套卡组的 Lily Baseline 固定为 1000 分。它的评分不能与通用或专精排行榜的评分比较，也不能与其他卡组的镜像排行榜比较，只反映 AI 在这一种镜像对局中的水平。</p>
+  <p>每个镜像排行榜只用自己的对局单独评分，使用这套卡组的 Baseline 固定为 1000 分。它的评分不能与通用或专精排行榜的评分比较，也不能与其他卡组的镜像排行榜比较，只反映 AI 在这一种镜像对局中的水平。</p>
+
+  <h2 id="decks">卡组</h2>
+  <p>每个排行榜版本都有自己的卡组池，取自该版本游戏中顶尖玩家所使用的卡组。一套卡组由确切的八张卡牌（每张卡牌注明形态：普通、进化或英雄）加一个皇家塔部队组成。</p>
+  <p id="deck-source">每个版本，我们从公开的天梯统计或顶尖天梯回放中收集该游戏版本里顶尖玩家最常用的卡组，保留使用最多的几百套，并按顶尖玩家的使用频率为每套卡组加权。卡组池在整个版本内固定不变；新版本使用新的卡组池。</p>
+  <p>在通用对局中，双方各按顶尖玩家的使用频率从卡组池中抽取一套卡组，因此热门卡组出现得更频繁。第二局双方交换卡组。专精 AI 每局都使用自己的卡组，其对手照常从卡组池中抽取。</p>
+  <p>所有卡牌和皇家塔均为 11 级，每套卡组都一样。</p>
 
   <h2 id="rules">规则</h2>
   <h3>对局</h3>
-  <p>每组对局包含两局。第一局中，双方各从<a href="decks.html">卡组池</a>中抽取一套卡组（含皇家塔部队），抽取概率与顶尖玩家的使用频率成正比。第二局双方交换卡组和座位。</p>
+  <p>每组对局包含两局。第一局中，双方各从<a href="#decks">卡组池</a>中抽取一套卡组（含皇家塔部队），抽取概率与顶尖玩家的使用频率成正比。第二局双方交换卡组和座位。</p>
   <h3>硬件</h3>
   <p>所有 AI 使用相同的硬件，每次决策的时间限制也相同。超时的那次决策不执行任何动作。</p>
   <h3>上榜</h3>
   <p>AI 打满最低局数后上榜。超时决策比例超过超时上限的 AI 需经人工审核才能上榜。</p>
   <h3>评分</h3>
-  <p>评分采用 Bradley-Terry 模型，基于全部对局做最大似然拟合，平局记为半场胜利。Lily Baseline 固定为基准分，其余通用 AI 的评分均以它为参照。专精 AI 以冻结的通用评分为对手评定，不会影响通用评分。每个镜像排行榜只用自己的对局单独评分，并有各自的基准。</p>
+  <p>评分采用 Bradley-Terry 模型，基于全部对局做最大似然拟合，平局记为半场胜利。Baseline 固定为基准分，其余通用 AI 的评分均以它为参照。专精 AI 以冻结的通用评分为对手评定，不会影响通用评分。每个镜像排行榜只用自己的对局单独评分，并有各自的基准。</p>
 
   <h3 id="adapters">适配器</h3>
   <p>为其他模拟器开发的 AI 通过适配器参赛。适配器只转换 AI 看到的信息和它做出的动作，不会自行添加任何信息或动作。</p>
@@ -107,7 +113,8 @@
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营，与 Supercell 无任何关联，也未获得其认可。</p></div>
 </footer>
-<script src="../assets/app.js?v=434f221a" defer></script>
+<script src="../assets/app.js?v=ee2179f0" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+<!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>
 </html>
