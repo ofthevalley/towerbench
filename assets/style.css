@@ -1369,9 +1369,8 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
 .spec-filter[hidden] { display: none; }
 .spec-filter + .spec-filter { margin-left: 32px; }
 @media (max-width: 720px) {  /* phones: its own full-width row under the board buttons */
-  .spec-filter { order: 3; flex-basis: 100%; margin: 12px 0 0; }
+  .spec-filter { order: 3; flex-basis: 100%; min-width: 0; margin: 12px 0 0; display: grid; grid-template-columns: 6.5em minmax(0, 1fr); }
   .spec-filter + .spec-filter { margin: 8px 0 0; }
-  .spec-filter select { flex: 1 1 0; width: auto; min-width: 0; }
-  .spec-filter label { flex: 0 0 6.5em; }
+  .spec-filter select { width: 100%; max-width: 100%; min-width: 0; }
 }
 table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none; }  /* rows set display; keep [hidden] working */
