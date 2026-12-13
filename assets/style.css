@@ -946,6 +946,18 @@ html { scroll-behavior: smooth; }
 .cr-card .gem { position: absolute; top: -12px; left: 50%; width: 18px; height: 18px; margin-left: -9px; transform: rotate(45deg); border-radius: 2px; border: 2px solid #fff; }
 .cr-card.f-evo .gem { background: #9b3fe6; }
 .cr-card.f-hero .gem { background: #eaa10e; }
+/* Evo Champion (Evo Archer Queen): both forms, so a purple-to-gold border and both gems side by side */
+.cr-card.f-evochamp { border-color: transparent; color: #4a2a5e;
+  background: linear-gradient(135deg, #e6d0fc, #fce6a6) padding-box, linear-gradient(135deg, #b24cf2, #f0a818) border-box;
+  box-shadow: -4px 0 10px -1px rgba(178, 76, 242, .5), 4px 0 10px -1px rgba(240, 168, 24, .5); }
+.cr-card .gem.g-evo { background: #9b3fe6; margin-left: -21px; }
+.cr-card .gem.g-hero { background: #eaa10e; margin-left: 3px; }
+:root[data-theme="dark"] .cr-card.f-evochamp { color: #f3e6ff; border-color: transparent;
+  background: linear-gradient(135deg, #312456, #3e3111) padding-box, linear-gradient(135deg, #b24cf2, #f0a818) border-box; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cr-card.f-evochamp { color: #f3e6ff; border-color: transparent;
+    background: linear-gradient(135deg, #312456, #3e3111) padding-box, linear-gradient(135deg, #b24cf2, #f0a818) border-box; }
+}
 :root[data-theme="dark"] .cr-card:not(.tower) { background: #242c44; border-color: #5d6884; color: var(--text); }
 :root[data-theme="dark"] .cr-card.f-evo { background: #312456; border-color: #b24cf2; color: #eadbff; box-shadow: 0 0 10px 1px rgba(178, 76, 242, .5); }
 :root[data-theme="dark"] .cr-card.f-hero { background: #3e3111; border-color: #f0a818; color: #ffe7a6; box-shadow: 0 0 10px 1px rgba(240, 168, 24, .45); }
@@ -956,6 +968,17 @@ html { scroll-behavior: smooth; }
   :root:not([data-theme="light"]) .cr-card.f-hero { background: #3e3111; border-color: #f0a818; color: #ffe7a6; box-shadow: 0 0 10px 1px rgba(240, 168, 24, .45); }
   :root:not([data-theme="light"]) .cr-card .gem { border-color: #1d2439; }
 }
+/* card art tiles: the game's own card image (frame and Evo/Hero glow included), so no border, fill or gem of our own.
+   Every image is cut so the card's body (the frame without its cap, crown, castle top, point or glow) is the same
+   120 px wide and centred at (78, 100) on a 156 x 197 canvas; the tile is that body, and the rest spills over it.
+   The name and gem stay in the markup only as a fallback for cards with no art yet. */
+.cr-card.art, .cr-card.art.tower { width: min(68px, 100%); height: auto; aspect-ratio: 120 / 149; padding: 0; border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; overflow: visible; }
+.cr-card.art img { position: absolute; left: -15%; top: 50%; width: 130%; max-width: none; height: auto; margin-top: -83.333%; }
+.cr-card.art > :not(img) { display: none; }
+.cr-card.art.tower, .cr-card.tower-art { clip-path: none; -webkit-mask: none; mask: none; margin-left: 22px; }
+.cr-card.art.tower::before, .cr-card.art.tower::after, .cr-card.tower-art::before, .cr-card.tower-art::after { content: none; }
+.cr-deck:has(.cr-card.art) { padding-top: 24px; padding-bottom: 20px; row-gap: 26px; }
+@media (min-width: 721px) { .cr-deck:has(.cr-card.art) { column-gap: 18px; } }
 /* leaderboard pages: a narrower, centred column with wide side margins; the short numeric columns get
    tight fixed widths so spare width goes to the model name instead of spreading the numbers out */
 main .wrap.board-page { max-width: 1000px; }
@@ -1096,6 +1119,12 @@ main .wrap.board-page { max-width: 1000px; }
   .board:not(.decks) td.c-wl .w::before { content: "W"; }
   .board:not(.decks) td.c-wl .l::before { content: "L"; margin-left: .45em; }
   .board:not(.decks) td.c-win::before { content: "WR "; }
+  :lang(fr) .board:not(.decks) td.c-wl .w::before { content: "V"; }
+  :lang(fr) .board:not(.decks) td.c-wl .l::before { content: "D"; }
+  :lang(fr) .board:not(.decks) td.c-win::before { content: "Taux de victoire\00a0: "; }
+  :lang(ja) .board:not(.decks) td.c-wl .w::before { content: "勝"; }
+  :lang(ja) .board:not(.decks) td.c-wl .l::before { content: "敗"; }
+  :lang(ja) .board:not(.decks) td.c-win::before { content: "勝率 "; }
   /* specialists: the deck and W / L only (the winrate made the line too wide) */
   .board.spec > tbody > tr > td.c-win { display: none; }
   :lang(zh) .board:not(.decks) td.c-wl .w::before { content: "胜"; }

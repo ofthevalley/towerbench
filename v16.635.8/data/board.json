@@ -4,7 +4,7 @@
   "season": {
     "name": "Leaderboard",
     "status": "First board",
-    "updated": "2026-12-12",
+    "updated": "2026-12-13",
     "engine": "crforge",
     "engine_tag": "v16.635.13-range-16.635.10-16.635.13",
     "engine_commit": "1f4243c4aec474199ba83edc329b651686c350c6",
@@ -264,7 +264,7 @@
       "native": "crforge",
       "url": "#",
       "base_model": null,
-      "released": "2026-12-12",
+      "released": "2026-12-13",
       "run_id": "lily-il-20261130",
       "rating": 1000,
       "games": 392,

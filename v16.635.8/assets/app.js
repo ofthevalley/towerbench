@@ -4,9 +4,33 @@
 
   /* ---------- theme ---------- */
   var root = document.documentElement;
-  /* language: Chinese pages live in zh/ and set <html lang="zh-CN"> */
-  var ZH = /^zh/i.test(root.lang || "");
-  function T(en, zh) { return ZH ? zh : en; }
+  /* language: each language's pages live in <code>/ (zh/, fr/, ja/) and set <html lang>. T(en, zh) gives the
+     Chinese text on Chinese pages; French and Japanese come from L10N, keyed by the English text (English if missing). */
+  var LANG = String(root.lang || "en").slice(0, 2).toLowerCase();
+  var ZH = LANG === "zh";
+  var L10N = {
+    fr: {
+      "Switch to dark theme": "Passer au thème sombre", "Switch to light theme": "Passer au thème clair",
+      "Hide deck": "Masquer le deck", "Show deck": "Afficher le deck", "Avg. elixir": "Élixir moyen",
+      "Evo": "Évolution", "Hero": "Héros", "Champion": "Champion", "Evo Champion": "Champion évolué",
+      "Tower troop": "troupe de tour", "Other": "Autres", "deck": "deck", "decks": "decks",
+      "The leaderboard was last updated on ": "Classement mis à jour le ",
+      "Chance this deck is drawn": "Probabilité que ce deck soit tiré",
+      "Could not load <code>data/decks.json</code>.": "Impossible de charger <code>data/decks.json</code>.",
+      "Could not load <code>data/board.json</code>.": "Impossible de charger <code>data/board.json</code>."
+    },
+    ja: {
+      "Switch to dark theme": "ダークテーマに切り替え", "Switch to light theme": "ライトテーマに切り替え",
+      "The leaderboard was last updated on ": "ランキング最終更新：", ". ": "",
+      "Hide deck": "デッキを非表示", "Show deck": "デッキを表示", "Avg. elixir": "平均コスト",
+      "Evo": "限界突破", "Hero": "ヒーロー", "Champion": "チャンピオン", "Evo Champion": "限界突破チャンピオン",
+      "Tower troop": "タワーユニット", "Other": "その他", "deck": "デッキ", "decks": "デッキ",
+      "Chance this deck is drawn": "このデッキが配られる確率",
+      "Could not load <code>data/decks.json</code>.": "<code>data/decks.json</code> を読み込めませんでした。",
+      "Could not load <code>data/board.json</code>.": "<code>data/board.json</code> を読み込めませんでした。"
+    }
+  };
+  function T(en, zh) { var m = L10N[LANG]; return ZH ? zh : m && Object.prototype.hasOwnProperty.call(m, en) ? m[en] : en; }
   /* site root, from this script's own URL (assets/app.js), so data paths work from zh/ too */
   var BASE = "";
   try { BASE = new URL("../", document.currentScript.src).href; } catch (err) { /* keep page-relative */ }
@@ -19,7 +43,7 @@
     var btn = document.querySelector(".theme-btn");
     if (!btn) return;
     var next = currentTheme() === "dark" ? "light" : "dark";
-    var label = T("Switch to " + next + " theme", next === "dark" ? "切换到深色主题" : "切换到浅色主题");
+    var label = next === "dark" ? T("Switch to dark theme", "切换到深色主题") : T("Switch to light theme", "切换到浅色主题");
     btn.setAttribute("aria-label", label);
     btn.setAttribute("title", label);
   }
@@ -103,11 +127,15 @@
     if (m.reference) t += '<span class="tag tag-ref">reference bot</span>';
     return t;
   }
-  var ADAPTED_TIP = "This model was trained in another environment or on an older version of the game, so it may perform worse here than it would natively.";
-  var ADAPTED_TIP_ZH = "该模型并非在当前环境中训练，需通过适配器运行，表现可能不及其原环境。";
+  /* the "!" tooltip (same text as build.py's STR[lang]["tip"]) */
+  var ADAPTED_TIP = {
+    en: "This model was trained in another environment or on an older version of the game, so it may perform worse here than it would natively.",
+    zh: "该模型在其他环境或更早的游戏版本中训练，因此在这里的表现可能不及其原环境。",
+    fr: "Ce modèle a été entraîné dans un autre environnement ou sur une version plus ancienne du jeu : il peut donc être moins performant ici que dans son environnement d’origine.",
+    ja: "このモデルは別の環境、または古いバージョンのゲームで学習されているため、ここでは本来の環境より性能が落ちる可能性があります。"
+  };
   function adaptedMark() {
-    var s = (BOARD && BOARD.season) || {};
-    var t = esc(ZH ? (s.adapted_tooltip_zh || ADAPTED_TIP_ZH) : (s.adapted_tooltip || ADAPTED_TIP));
+    var t = esc(ADAPTED_TIP[LANG] || ADAPTED_TIP.en);
     return '<span class="adapted-mark" tabindex="0" role="img" aria-label="' + t + '" data-tip="' + t + '">!</span>';
   }
   function displayName(m) { return esc(m.name) + (m.adapted ? " " + adaptedMark() : ""); }
@@ -118,15 +146,20 @@
     var p = String(iso).split("-");
     return p.length === 3 ? MONTHS[+p[1] - 1] + " " + (+p[2]) : esc(iso);
   }
+  var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  var MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function longDate(iso) {
     var p = String(iso).split("-");
-    if (ZH && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
+    if ((ZH || LANG === "ja") && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
+    if (LANG === "fr" && p.length === 3) return ((+p[2]) === 1 ? "1er" : +p[2]) + " " + MOIS_LONG[+p[1] - 1] + " " + p[0];
     return p.length === 3 ? MONTHS_LONG[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
   function medDate(iso) {
     var p = String(iso).split("-");
     if (ZH && p.length === 3) return p[0] + "-" + p[1] + "-" + p[2];
+    if (LANG === "ja" && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
+    if (LANG === "fr" && p.length === 3) return ((+p[2]) === 1 ? "1er" : +p[2]) + " " + MOIS[+p[1] - 1] + " " + p[0];
     return p.length === 3 ? MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
   /* sorting: every column, both ways. The rank number always follows the rating. */
@@ -482,21 +515,21 @@
   function renderDecks() {
     var body = $("#decks-body");
     if (!body) return;
-    /* zh pages show the client's Simplified Chinese card names; missing names fall back to English */
-    var names = ZH
-      ? fetch(BASE + "data/cards_zh.json", { cache: "no-cache" })
-          .then(function (r) { return r.ok ? r.json() : {}; })
-          .catch(function () { return {}; })
-      : Promise.resolve({});
+    /* other languages show the game's own card names (data/cards_<lang>.json) and the deck names their players use
+       (data/archetypes_<lang>.json); missing names fall back to English */
+    function json(path) { return fetch(BASE + path, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
+    var names = LANG !== "en" ? json("data/cards_" + LANG + ".json") : Promise.resolve({});
+    var archNames = LANG !== "en" ? json("data/archetypes_" + LANG + ".json") : Promise.resolve({});
     Promise.all([
       fetch(BASE + "data/decks.json", { cache: "no-cache" })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
       names,
       fetch(BASE + "data/card_rarity.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
-      fetch(BASE + "data/card_elixir.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch(BASE + "data/card_elixir.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      archNames
     ])
       .then(function (res) {
-        var d = res[0], zh = res[1], RAR = (res[2] && res[2].rarity) || {}, ELX = (res[3] && res[3].elixir) || {};
+        var d = res[0], zh = res[1], AN = res[4] || {}, RAR = (res[2] && res[2].rarity) || {}, ELX = (res[3] && res[3].elixir) || {};
         /* the deck's average elixir cost, as a tile after the tower troop (left out if any cost is unknown) */
         function elixir(cards) {
           var s = 0;
@@ -508,35 +541,46 @@
         /* Evo cells purple; Hero and Champion cells gold (they share the deck's hero slot, as in the game).
            Cards show in the game's slot order: slot 1 Evo, slot 2 Hero or Champion, slot 3 the second Evo, Hero or Champion, then the rest. The form stays in the text for screen readers. */
         var CHAMPS = ["Archer Queen", "Boss Bandit", "Goblinstein", "Golden Knight", "Little Prince", "Mighty Miner", "Monk", "Skeleton King"];
-        var FORM = { Evo: ["f-evo", T("Evo", "觉醒")], Hero: ["f-hero", T("Hero", "精英")], Champion: ["f-hero", T("Champion", "英雄")] };
+        var FORM = { Evo: ["f-evo", T("Evo", "觉醒")], Hero: ["f-hero", T("Hero", "精英")], Champion: ["f-hero", T("Champion", "英雄")],
+          EvoChampion: ["f-evochamp", T("Evo Champion", "觉醒英雄")] };
+        /* an Evo Champion (Evo Archer Queen) is both forms: it fills two of the three special slots (the Wild slot), so it gets both marks */
         /* card names are plain; deck.forms says which slot is an Evo or Hero (champions are plain cards in the data) */
         function parse(c, f) {
-          var form = f === "evo" ? "Evo" : f === "hero" ? "Hero" : CHAMPS.indexOf(c) >= 0 ? "Champion" : "";
-          return { name: zh[c] || c, form: form, rar: (RAR[c] || "").toLowerCase() };
+          var champ = CHAMPS.indexOf(c) >= 0;
+          var form = f === "evo" ? (champ ? "EvoChampion" : "Evo") : f === "hero" ? "Hero" : champ ? "Champion" : "";
+          return { name: zh[c] || c, en: c, form: form, rar: (RAR[c] || "").toLowerCase() };
         }
         /* each deck is a row of same-size card tiles (the markup build.py writes for the specialist board) */
         /* soft hyphens for words too wide for a tile, so they break as "Tomb-stone" (same list as build.py) */
         var HYPH = {"Berserker": "Berser­ker", "Skeletons": "Skele­tons", "Barbarian": "Barbar­ian", "Executioner": "Execu\u00adtioner", "Lumberjack": "Lumber\u00adjack", "Musketeers": "Muske\u00adteers", "Musketeer": "Muske\u00adteer", "Earthquake": "Earth\u00adquake", "Firecracker": "Fire\u00adcracker", "Demolisher": "Demol\u00adisher", "Goblinstein": "Goblin\u00adstein", "Tombstone": "Tomb\u00adstone", "Cannoneer": "Cannon\u00adeer", "Barbarians": "Barbar\u00adians", "Suspicious": "Suspi\u00adcious", "Fisherman": "Fisher\u00adman", "Graveyard": "Grave\u00adyard"};
         function hy(n) { return n.split(" ").map(function (w) { return HYPH[w] || w; }).join(" "); }
+        /* card art (assets/cards, same files and names as build.py); if a card has no art yet, the tile drops the image and shows the name */
+        function art(en, form, label) {
+          var slug = en.toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") +
+            (form === "Evo" || form === "EvoChampion" ? "-evo" : form === "Hero" ? "-hero" : "");
+          return '<img src="' + BASE + "assets/cards/" + slug + '.webp" alt="' + esc(label) + '" width="156" height="197" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove(\'art\');this.remove()">';
+        }
         function tile(x) {
           var cond = x.name.indexOf("P.E.K.K.A") >= 0 ? " cond" : "";  /* set tighter so it never breaks inside the name */
-          if (!x.form) return '<li class="cr-card r-' + x.rar + cond + '"><span class="cr-name">' + esc(hy(x.name)) + "</span></li>";
+          var label = x.name + (x.form ? " (" + FORM[x.form][1] + ")" : "");
+          if (!x.form) return '<li class="cr-card art r-' + x.rar + cond + '" title="' + esc(label) + '">' + art(x.en, "", label) + '<span class="cr-name">' + esc(hy(x.name)) + "</span></li>";
           var f = FORM[x.form];
-          return '<li class="cr-card ' + f[0] + cond + '" title="' + f[1] + '"><span class="gem" aria-hidden="true"></span><span class="cr-name">' + esc(hy(x.name)) +
+          var gems = x.form === "EvoChampion" ? '<span class="gem g-evo" aria-hidden="true"></span><span class="gem g-hero" aria-hidden="true"></span>' : '<span class="gem" aria-hidden="true"></span>';
+          return '<li class="cr-card art ' + f[0] + cond + '" title="' + esc(label) + '">' + art(x.en, x.form, label) + gems + '<span class="cr-name">' + esc(hy(x.name)) +
             '</span><span class="sr-only"> (' + f[1] + ")</span></li>";
         }
         var TOWER = T("Tower troop", "皇家塔部队");
         /* "Princess", not "Tower Princess" */
-        function towerName(t) { return zh[t] ? zh[t].replace(/^皇家塔/, "") : t.replace(/^Tower /, ""); }
+        function towerName(t) { return zh[t] ? zh[t].replace(/^皇家塔|^タワー| de la tour$/, "") : t.replace(/^Tower /, ""); }
         function row(deck) {
-          var E = [], H = [], R = [];
-          deck.cards.forEach(function (c, i) { var x = parse(c, (deck.forms || [])[i]); (x.form === "Evo" ? E : x.form ? H : R).push(x); });
-          var cs = [E.shift() || R.shift(), H.shift() || R.shift(), E.shift() || H.shift() || R.shift()]
-            .concat(E, H, R).filter(Boolean);
+          var E = [], H = [], R = [], D = [];
+          deck.cards.forEach(function (c, i) { var x = parse(c, (deck.forms || [])[i]); (x.form === "EvoChampion" ? D : x.form === "Evo" ? E : x.form ? H : R).push(x); });
+          var cs = (D.length ? [E.shift() || R.shift(), D.shift()] : [E.shift() || R.shift(), H.shift() || R.shift(), E.shift() || H.shift() || R.shift()])
+            .concat(D, E, H, R).filter(Boolean);
           var fine = deck.fine;
-          var sub = fine && fine !== deck.group ? ' title="' + esc(fine) + '"' : "";
+          var sub = fine && fine !== deck.group ? ' title="' + esc(AN[fine] || fine) + '"' : "";
           return '<li class="deck-item"><ul class="cr-deck"' + sub + ">" + cs.map(tile).join("") +
-            '<li class="cr-card tower' + (Math.max.apply(null, towerName(deck.tower).split(/\s+/).map(function (w) { return w.length; })) >= 9 ? " long" : "") + '" title="' + TOWER + '"><span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
+            '<li class="cr-card art tower' + (Math.max.apply(null, towerName(deck.tower).split(/\s+/).map(function (w) { return w.length; })) >= 9 ? " long" : "") + '" title="' + esc(towerName(deck.tower)) + " (" + TOWER + ')">' + art(deck.tower, "", towerName(deck.tower) + " (" + TOWER + ")") + '<span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
         }
         /* each deck's draw chance: under 1% with two decimals */
         function pct(x) { var v = 100 * x; return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }
@@ -552,7 +596,7 @@
         body.innerHTML = order.map(function (a) {
           var n = groups[a].length;
           /* closed by default: only the archetypes and their draw chances show; a click opens the decks */
-          return '<details class="deck-group"><summary><h2 class="arch-head"><span class="arch-chev" aria-hidden="true"></span><span class="arch-title">' + esc(a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
+          return '<details class="deck-group"><summary><h2 class="arch-head"><span class="arch-chev" aria-hidden="true"></span><span class="arch-title">' + esc(AN[a] || a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
             "</span></span>" + (share[a] ? '<span class="arch-share">' + pct(share[a]) + "</span>" : "") + '</h2></summary><ul class="deck-list">' + groups[a].join("") + "</ul></details>";
         }).join("");
       })

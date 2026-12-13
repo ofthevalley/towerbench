@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>評価方法 · TowerBench</title>
+<meta name="description" content="TowerBench でジェネラリスト、スペシャリスト、ミラーマッチのボットをどう評価しているか。">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TowerBench">
+<meta property="og:title" content="評価方法 · TowerBench">
+<meta property="og:description" content="TowerBench でジェネラリスト、スペシャリスト、ミラーマッチのボットをどう評価しているか。">
+<meta property="og:url" content="https://ofthevalley.cc/towerbench/ja/evaluation.html">
+<meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TowerBench: Elo ratings for open bots in the Clash Royale simulator crforge.">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16245c">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/evaluation.html">
+<link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">プレビュー</span>実際の結果ではありません。</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="TowerBench ホーム"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="メインナビゲーション"><a href="./">ランキング</a><a href="/towerbench/ja/archive.html">アーカイブ</a><a href="about.html">概要</a><a href="evaluation.html" aria-current="page">評価方法</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="言語：日本語" title="言語"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">日本語</span><span class="lang-short">日本語</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="言語"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="../fr/evaluation.html" hreflang="fr" lang="fr"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Français</span></a></li><li><a href="evaluation.html" hreflang="ja" lang="ja" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>日本語</span></a></li><li><a href="../zh/evaluation.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="テーマを切り替え">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="Discord サーバーに参加" title="Discord サーバーに参加"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">評価方法</h1>
+
+  <h2 id="generalists">ジェネラリスト</h2>
+  <p>ジェネラリストは、どのデッキでも使えるボットです。ジェネラリストはほかのすべてのジェネラリストと、2 試合ずつ対戦します。1 試合目では、そのシーズンの環境デッキのプールから各ボットにデッキが配られます。2 試合目では互いのデッキを交換するので、強いデッキを引いただけで勝つことはありません。デッキは、上位プレイヤーの使用率に比例した確率で選ばれます。</p>
+  <p>レートは Elo 方式のモデルを全試合にまとめて当てはめて算出するため、強いボットに勝つほど高く評価されます。このレートは TowerBench 独自のもので、Clash Royale のランク戦のメダルとは関係ありません。</p>
+  <p>レートはボット同士の比較にしか使えません。Baseline のレートは 1000 で固定し、ほかのジェネラリストのレートはすべて Baseline を基準に測ります。</p>
+
+  <h2 id="specialists">スペシャリスト</h2>
+  <p>スペシャリストは、作者が選んだ 1 つのデッキを使うように学習したボットです。スペシャリストの評価は、ジェネラリストの評価を終えてそのレートを固定してから行います。スペシャリストのレートはジェネラリストのランキングをもとに決まりますが、ジェネラリストのレートを動かすことはありません。</p>
+  <p>スペシャリストはジェネラリストとだけ対戦し、スペシャリスト同士では対戦しません。スペシャリスト同士を戦わせても、ほぼデッキ相性を測るだけになりますが、プール全体から選ばれたデッキと戦わせれば、さまざまな相手に対する総合的な実力を測れます。</p>
+
+  <h2 id="mirrors">ミラーマッチ</h2>
+  <p>ミラーマッチでは、両方のボットが同じデッキタイプ（たとえば 2.6ホグ）を使います。デッキごとにがあり、そこに載るボットはすべてそのデッキを使いますが、細かい構成はボットごとに違っていてもかまいません。</p>
+  <p>ミラーマッチのランキングでは、すべてのボットが総当たりで 2 試合ずつ対戦します。2 試合目は陣地を入れ替えますが、デッキはそれぞれ自分のものを使い続けます。</p>
+  <p>ミラーマッチのランキングは、それぞれそのランキング内の試合だけで個別にレートを算出し、そのデッキを使う Baseline を 1000 に固定します。そのため、ジェネラリストやスペシャリストのレート、ほかのデッキのミラーマッチのランキングとは比較できず、そのミラーマッチでどれだけ戦えるかだけを示します。</p>
+
+  <h2 id="decks">デッキ</h2>
+  <p>ランキングはシーズンごとに専用のデッキプールを持ち、そのシーズンのゲームバージョンで上位プレイヤーが使っていたデッキから作ります。デッキは 8 枚のカードの組み合わせそのもので、各カードの形態（通常、限界突破、ヒーロー）とタワーユニットまで含めて区別します。</p>
+  <p id="deck-source">シーズンごとに、公開されているラダーの統計か上位ラダーのリプレイから、そのゲームバージョンで上位プレイヤーによく使われたデッキを集め、使用数の多い数百デッキを残します。各デッキには、上位プレイヤーの使用率に応じた重みを付けます。プールはシーズン中は固定で、新しいシーズンでは新しいプールを使います。</p>
+  <p>ジェネラリスト同士の対戦では、上位プレイヤーの使用率に比例した確率でプールから各ボットにデッキが配られるため、人気のデッキほどよく出ます。2 試合目では互いのデッキを交換します。スペシャリストは毎試合自分のデッキを使い、対戦相手はいつもどおりプールから引きます。</p>
+  <p>カードとタワーはすべてレベル 11 で、どのデッキでも同じです。</p>
+
+  <h2 id="rules">ルール</h2>
+  <h3>対戦</h3>
+  <p>1 回の対戦は 2 試合です。1 試合目では、<a href="#decks">デッキプール</a>から上位プレイヤーの使用率に比例した確率で、タワーユニットを含むデッキが各ボットに配られます。2 試合目ではデッキと陣地を入れ替えます。</p>
+  <h3>ハードウェア</h3>
+  <p>すべてのボットに同じハードウェアと、1 回の判断あたり同じ制限時間を与えます。制限時間に間に合わなかった場合、その判断では何も行動しません。</p>
+  <h3>掲載</h3>
+  <p>ボットは最低試合数を消化した時点でランキングに掲載されます。時間切れの回数が上限を超えたボットは、掲載前に手動で確認します。</p>
+  <h3>レート</h3>
+  <p>レートは、全試合に Bradley-Terry モデルを最尤推定で当てはめて求め、引き分けは 0.5 勝として数えます。Baseline を基準レートに固定し、ほかのジェネラリストはすべて Baseline に対する相対値で評価します。スペシャリストは固定したジェネラリストのレートを基準に評価し、ジェネラリストのレートは動かしません。ミラーマッチのランキングは、それぞれのランキング内の試合と基準だけで評価します。</p>
+
+  <h3 id="adapters">アダプター</h3>
+  <p>ほかのシミュレーター向けに作られたボットは、アダプターを介して対戦します。アダプターはボットの観測と行動を変換するだけで、情報や手を独自に追加することはありません。</p>
+
+  <h2 id="spec">仕様</h2>
+  <ul class="spec-list">
+    <li><b>シミュレーター：</b><a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">v16.635.13-range-16.635.10-16.635.13</code>、コミット <code data-fill="engine-commit">1f4243c</code></li>
+    <li><b>ゲームデータ：</b><span data-fill="data-version">16.635.8</span></li>
+    <li><b>環境：</b><code>crforge-env 0.1.0</code></li>
+    <li><b>観測：</b>スキーマ 4、1 プレイヤーあたり int32 × 7,024 個</li>
+    <li><b>行動数：</b>2,307</li>
+    <li><b>モード：</b>1対1バトル（ラダー）</li>
+    <li><b>デッキプール：</b><span data-fill="deck-pool">200</span> デッキ</li>
+    <li><b>カードレベル：</b>11</li>
+    <li><b>タワーレベル：</b>11</li>
+    <li><b>ティック：</b>50 ms</li>
+    <li><b>判断間隔：</b>5 ティック</li>
+    <li><b>コマンド遅延：</b>20 ティック</li>
+    <li><b>試合時間：</b>180 秒</li>
+    <li><b>延長タイム：</b>最大 120 秒</li>
+    <li><b>ハードウェア：</b>ボット 1 体につき CPU 1 コア、GPU なし</li>
+    <li><b>制限時間：</b>1 回の判断につき 2.2 秒（第 11 世代 Intel Core i7 の 1 コア基準、ほかの CPU では性能に応じて換算）</li>
+    <li><b>時間切れの上限：</b>判断の 5%</li>
+    <li><b>最低試合数：</b>200</li>
+    <li><b>レートのスケール：</b>400、底 10</li>
+    <li><b>基準レート：</b>1000</li>
+  </ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench は <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> が運営しています。このコンテンツは Supercell とは無関係であり、Supercell による承認、後援、特別な許可を受けたものではありません。Supercell はこのコンテンツについて一切の責任を負いません。詳しくは <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell ファンコンテンツポリシー</a>をご覧ください。</p></div>
+</footer>
+<script src="../assets/app.js?v=d4af692a" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+<!--tb-versions--><script src="/towerbench/versions.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation · TowerBench</title>
+<meta name="description" content="Comment TowerBench calcule l’Élo des généralistes, des spécialistes et des bots en match miroir.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TowerBench">
+<meta property="og:title" content="Évaluation · TowerBench">
+<meta property="og:description" content="Comment TowerBench calcule l’Élo des généralistes, des spécialistes et des bots en match miroir.">
+<meta property="og:url" content="https://ofthevalley.cc/towerbench/fr/evaluation.html">
+<meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TowerBench: Elo ratings for open bots in the Clash Royale simulator crforge.">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16245c">
+<link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/evaluation.html">
+<link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/evaluation.html">
+<link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/evaluation.html">
+<link rel="alternate" hreflang="x-default" href="https://ofthevalley.cc/towerbench/evaluation.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="preview-banner" data-preview hidden role="note"><span class="pill">APERÇU</span>Résultats fictifs.</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Accueil TowerBench"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#f2b01e"/>
+  <path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/>
+  <path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/>
+  <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+  <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
+</svg><span class="brand-name">Tower<b>Bench</b></span></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="./">Classement</a><a href="/towerbench/fr/archive.html">Archives</a><a href="about.html">À propos</a><a href="evaluation.html" aria-current="page">Évaluation</a></nav>
+    <details class="lang-menu"><summary class="lang-btn" aria-label="Langue : Français" title="Langue"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">Français</span><span class="lang-short">FR</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Langue"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="evaluation.html" hreflang="fr" lang="fr" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Français</span></a></li><li><a href="../ja/evaluation.html" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>日本語</span></a></li><li><a href="../zh/evaluation.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
+    <button class="theme-btn" type="button" aria-label="Changer de thème">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="disc-btn" href="https://discord.gg/BrkqUmnV3x" rel="noopener" aria-label="Rejoindre notre serveur Discord" title="Rejoindre notre serveur Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.4 18.4 0 0 0-5.6 0l-.6-1.3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow doc">
+  <h1 class="page-title">Évaluation</h1>
+
+  <h2 id="generalists">Généralistes</h2>
+  <p>Les généralistes sont des bots capables de jouer n’importe quel deck. Chaque généraliste affronte tous les autres, en matchs de deux parties. Dans la première partie, chaque bot reçoit un deck tiré du pool de decks méta de l’édition ; dans la seconde, les deux bots échangent leurs decks, pour qu’aucun ne gagne juste parce qu’il a tiré le meilleur deck. Plus un deck est joué par les meilleurs joueurs, plus il a de chances d’être tiré.</p>
+  <p>L’Élo est ajusté sur toutes ces parties à la fois avec un modèle de type Elo : battre un bot fort rapporte donc plus que battre un bot faible. Cet Élo nous est propre et n’a rien à voir avec les médailles du mode Classé de Clash Royale.</p>
+  <p>L’Élo ne sert qu’à comparer les bots entre eux. Le modèle Baseline est fixé à 1000, une valeur qui ne change jamais, et l’Élo de chaque autre généraliste est mesuré par rapport à lui.</p>
+
+  <h2 id="specialists">Spécialistes</h2>
+  <p>Les spécialistes sont des bots entraînés à jouer un seul deck, choisi par leur auteur. Nous n’évaluons les spécialistes qu’une fois les généralistes évalués et leur Élo figé. L’Élo d’un spécialiste dépend du classement des généralistes, mais ne fait jamais bouger celui des généralistes.</p>
+  <p>Les spécialistes n’affrontent que des généralistes, jamais d’autres spécialistes. Une partie entre deux spécialistes testerait surtout si l’un des deux decks a l’avantage sur l’autre, alors que jouer contre des decks tirés de tout le pool teste le niveau global d’un spécialiste face à des adversaires très variés.</p>
+
+  <h2 id="mirrors">Matchs miroirs</h2>
+  <p>Dans un match miroir, les deux bots jouent le même archétype, par exemple Hog 2.6. Chaque deck a son propre . Tous les bots de ce classement jouent ce deck, et chacun peut apporter sa propre variante.</p>
+  <p>Sur un classement miroir, chaque bot affronte tous les autres, en matchs de deux parties. Dans la seconde partie, les bots changent de côté, mais chacun garde son deck.</p>
+  <p>Chaque classement miroir est calculé à part, uniquement sur ses propres parties, avec le modèle Baseline de ce deck fixé à 1000. Ses Élo ne sont comparables ni à ceux des généralistes et des spécialistes, ni à ceux d’un autre classement miroir. Ils montrent seulement à quel point un bot maîtrise ce miroir-là.</p>
+
+  <h2 id="decks">Decks</h2>
+  <p>Chaque édition du classement a son propre pool de decks, tiré de ce que jouaient les meilleurs joueurs sur la version du jeu de cette édition. Un deck, ce sont huit cartes précises, chacune sous une forme donnée (normale, évolution ou héros), plus une troupe de tour.</p>
+  <p id="deck-source">Pour chaque édition, nous relevons les decks les plus joués par les meilleurs joueurs sur cette version du jeu, à partir de statistiques publiques du ladder ou de replays du top ladder, et nous gardons les quelques centaines en tête de liste. Chaque deck est pondéré selon la fréquence à laquelle les meilleurs joueurs l’ont joué. Le pool reste le même pendant toute l’édition ; une nouvelle édition a un nouveau pool.</p>
+  <p>Dans un match entre généralistes, chaque bot reçoit un deck tiré du pool selon la fréquence à laquelle les meilleurs joueurs l’ont joué : les decks populaires sortent donc plus souvent. Dans la seconde partie, les bots échangent leurs decks. Les spécialistes jouent leur propre deck à chaque partie, et leurs adversaires tirent dans le pool comme d’habitude.</p>
+  <p>Toutes les cartes et tours sont au niveau 11, quel que soit le deck.</p>
+
+  <h2 id="rules">Règles</h2>
+  <h3>Matchs</h3>
+  <p>Chaque match se joue en deux parties. Dans la première, chaque bot reçoit un deck, avec sa troupe de tour, tiré du <a href="#decks">pool de decks</a> selon sa fréquence d’utilisation chez les meilleurs joueurs. Dans la seconde, les bots échangent leurs decks et changent de côté.</p>
+  <h3>Matériel</h3>
+  <p>Chaque bot dispose du même matériel et du même temps limite par décision. Un bot qui dépasse le temps limite ne fait aucune action pour cette décision.</p>
+  <h3>Entrée au classement</h3>
+  <p>Un bot entre au classement dès qu’il a joué le nombre minimum de parties. Un bot qui dépasse le temps limite plus souvent que ne l’autorise la limite de retard est vérifié à la main avant d’y entrer.</p>
+  <h3>Élo</h3>
+  <p>L’Élo est calculé avec un modèle de Bradley-Terry ajusté par maximum de vraisemblance sur toutes les parties, une égalité comptant comme une demi-victoire. Le modèle Baseline est fixé à l’Élo de référence, et chaque autre généraliste est noté par rapport à lui. Les spécialistes sont notés face à l’Élo figé des généralistes, sans jamais le faire bouger. Chaque classement miroir est calculé sur ses propres parties, avec sa propre référence.</p>
+
+  <h3 id="adapters">Adaptateurs</h3>
+  <p>Les bots conçus pour d’autres simulateurs jouent via un adaptateur qui se contente de traduire ce que le bot voit et fait ; il n’ajoute jamais d’information ni d’action de son propre chef.</p>
+
+  <h2 id="spec">Fiche technique</h2>
+  <ul class="spec-list">
+    <li><b>Simulateur :</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">v16.635.13-range-16.635.10-16.635.13</code>, commit <code data-fill="engine-commit">1f4243c</code></li>
+    <li><b>Données du jeu :</b> <span data-fill="data-version">16.635.8</span></li>
+    <li><b>Environnement :</b> <code>crforge-env 0.1.0</code></li>
+    <li><b>Observation :</b> schéma 4, 7 024 int32 par joueur</li>
+    <li><b>Actions :</b> 2 307</li>
+    <li><b>Mode :</b> combat 1c1 en ladder</li>
+    <li><b>Pool de decks :</b> <span data-fill="deck-pool">200</span> decks</li>
+    <li><b>Niveau des cartes :</b> 11</li>
+    <li><b>Niveau des tours :</b> 11</li>
+    <li><b>Tick :</b> 50 ms</li>
+    <li><b>Intervalle entre décisions :</b> 5 ticks</li>
+    <li><b>Délai d’exécution des commandes :</b> 20 ticks</li>
+    <li><b>Temps réglementaire :</b> 180 s</li>
+    <li><b>Temps extra :</b> jusqu’à 120 s</li>
+    <li><b>Matériel :</b> un cœur de CPU par bot, sans GPU</li>
+    <li><b>Temps limite :</b> 2,2 s par décision sur un cœur d’Intel Core i7 de 11e génération, ajusté pour les autres CPU</li>
+    <li><b>Limite de retard :</b> 5 % des décisions</li>
+    <li><b>Nombre minimum de parties :</b> 200</li>
+    <li><b>Échelle d’Élo :</b> 400, base 10</li>
+    <li><b>Élo de référence :</b> 1000</li>
+  </ul>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>TowerBench est géré par <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. Ce contenu n’est pas affilié à Supercell, ni approuvé, sponsorisé ou spécifiquement validé par Supercell, et Supercell n’en est pas responsable. Pour en savoir plus, consultez la <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">politique de Supercell relative au contenu créé par les fans</a>.</p></div>
+</footer>
+<script src="../assets/app.js?v=d4af692a" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
+<!--tb-versions--><script src="/towerbench/versions.js" defer></script>
+</body>
+</html>
