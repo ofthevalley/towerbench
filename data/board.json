@@ -4,7 +4,7 @@
   "season": {
     "name": "Leaderboard v17 (Season 90, quick)",
     "status": "Linked to 16.635: models on both boards change by -50 on average",
-    "updated": "2026-12-13",
+    "updated": "2026-12-14",
     "engine": "crforge",
     "engine_tag": "main-983fe22",
     "engine_commit": "983fe22",
@@ -25,7 +25,7 @@
       "Search": "Looks ahead by simulating candidate moves in the engine."
     },
     "adapted_tooltip_zh": "该模型并非在当前环境中训练，需通过适配器运行，表现可能不及其原环境。",
-    "edition": "Season 90 (Dec 10)"
+    "edition": "Season 90 (Dec 13)"
   },
   "models": [
     {

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>评测 · TowerBench</title>
-<meta name="description" content="TowerBench 如何为通用 AI、专精 AI 和镜像对局中的 AI 评分。">
+<meta name="description" content="TowerBench 如何为皇室战争模拟器 crforge 中的 AI 评分。">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
 <meta property="og:title" content="评测 · TowerBench">
-<meta property="og:description" content="TowerBench 如何为通用 AI、专精 AI 和镜像对局中的 AI 评分。">
+<meta property="og:description" content="TowerBench 如何为皇室战争模拟器 crforge 中的 AI 评分。">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/zh/evaluation.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -54,37 +54,34 @@
 <div class="wrap narrow doc">
   <h1 class="page-title">评测</h1>
 
-  <h2 id="generalists">通用 AI</h2>
-  <p>通用 AI 是能使用任意卡组的 AI。每个通用 AI 都会与其他所有通用 AI 对战，每组对局两局。第一局中，双方各从本赛季的主流卡组池中分配到一套；第二局双方交换卡组，因此谁也不能只靠抽到更好的卡组取胜。卡组按顶尖玩家的使用频率抽取。</p>
-  <p>评分由所有对局一起用类 Elo 模型拟合得出，因此战胜强 AI 比战胜弱 AI 更有分量。这是我们自己的评分，与皇室战争的天梯奖牌数无关。</p>
-  <p>评分只用于 AI 之间的相互比较。Baseline 固定为 1000 分，且永不改变，其他通用 AI 的评分都相对于它计算。</p>
+  <p>以下是我们评测方法的概述。完整的技术细节见这份<a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>技术报告（HTML 版）</strong></a>或 <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>PDF 版</strong></a>。</p>
 
-  <h2 id="specialists">专精 AI</h2>
-  <p>专精 AI 是专门训练来使用一套卡组（由作者选定）的 AI。我们先评定通用 AI 并冻结其评分，之后才评定专精 AI。专精 AI 的评分取决于通用排行榜，但永远不会改变通用 AI 的评分。</p>
-  <p>专精 AI 只与通用 AI 对战，彼此之间不对战。两个专精 AI 之间的对局主要考验一套卡组是否克制另一套，而与从整个卡组池抽取的卡组对战，才能考验专精 AI 面对各种对手的综合实力。</p>
+  <h2 id="games">对局</h2>
+  <p>每局对局由两个 AI 进行，双方各使用一套卡组，卡组来自一组固定的环境卡组原型。每个 AI 都要使用每一种卡组原型，因此考验的是它在所有原型上的水平，而不只是它最拿手的那一种。</p>
+  <p>对局成对进行。同一局用相同的随机种子打两次，双方交换座位，因此谁也不能靠运气或所在的一侧占便宜。</p>
+  <p>所有卡牌和防御塔均为 11 级。所有 AI 使用相同的硬件，每次决策的时间限制也相同。超时的那次决策不执行任何动作。</p>
 
-  <h2 id="mirrors">镜像对局</h2>
-  <p>在镜像对局中，双方 AI 使用同一种卡组原型，例如 2.6速猪。每套卡组都有自己的。榜上每个 AI 都使用这套卡组，并可以使用自己的变体。</p>
-  <p>镜像排行榜上的每个 AI 都会与榜上其他所有 AI 对战，每组对局两局。第二局双方交换座位，但各自保留自己的卡组。</p>
-  <p>每个镜像排行榜只用自己的对局单独评分，使用这套卡组的 Baseline 固定为 1000 分。它的评分不能与通用或专精排行榜的评分比较，也不能与其他卡组的镜像排行榜比较，只反映 AI 在这一种镜像对局中的水平。</p>
+  <h2 id="ratings">评分</h2>
+  <p>只数胜场是不够的，因为战胜强 AI 比战胜弱 AI 更有分量，而且有些卡组本来就克制另一些卡组。因此我们用一个统计模型同时拟合所有对局。它基于 Bradley-Terry 模型，与国际象棋 Elo 评分的思路相同。</p>
+  <p>模型根据对局结果估计三件事：</p>
+  <ul>
+    <li>每个 AI 使用每套卡组的水平，</li>
+    <li>每个 AI 对阵每套卡组的水平，</li>
+    <li>各卡组之间的克制关系，与使用者无关。</li>
+  </ul>
+  <p>把这三者分开，AI 的评分反映的就是它的水平，而不是它恰好分到或遇到了哪些卡组原型。技术报告解释了我们为什么选择这三项。</p>
+  <p>评分只用于比较榜上的 AI。这是我们自己的评分，与皇室战争的天梯奖牌数无关。</p>
 
-  <h2 id="decks">卡组</h2>
-  <p>每个排行榜版本都有自己的卡组池，取自该版本游戏中顶尖玩家所使用的卡组。一套卡组由确切的八张卡牌（每张卡牌注明形态：普通、觉醒或精英）加一个皇家塔部队组成。</p>
-  <p id="deck-source">每个版本，我们从公开的天梯统计或顶尖天梯回放中收集该游戏版本里顶尖玩家最常用的卡组，保留使用最多的几百套，并按顶尖玩家的使用频率为每套卡组加权。卡组池在整个版本内固定不变；新版本使用新的卡组池。</p>
-  <p>在通用对局中，双方各按顶尖玩家的使用频率从卡组池中抽取一套卡组，因此热门卡组出现得更频繁。第二局双方交换卡组。专精 AI 每局都使用自己的卡组，其对手照常从卡组池中抽取。</p>
-  <p>所有卡牌和皇家塔均为 11 级，每套卡组都一样。</p>
+  <h2 id="leaderboards">排行榜</h2>
+  <p><b>总排名</b>衡量的是：如果一个 AI 和它的对手各从环境中抽取一套卡组，它的胜率有多高。因此更热门的卡组原型出现得更频繁。</p>
+  <p>每个<b>卡组排名</b>衡量的是：一个 AI 使用该卡组原型，对阵从环境中抽取卡组的对手时，胜率有多高。</p>
 
-  <h2 id="rules">规则</h2>
-  <h3>对局</h3>
-  <p>每组对局包含两局。第一局中，双方各从<a href="#decks">卡组池</a>中抽取一套卡组（含皇家塔部队），抽取概率与顶尖玩家的使用频率成正比。第二局双方交换卡组和座位。</p>
-  <h3>硬件</h3>
-  <p>所有 AI 使用相同的硬件，每次决策的时间限制也相同。超时的那次决策不执行任何动作。</p>
-  <h3>上榜</h3>
-  <p>AI 打满最低局数后上榜。超时决策比例超过超时上限的 AI 需经人工审核才能上榜。</p>
-  <h3>评分</h3>
-  <p>评分采用 Bradley-Terry 模型，基于全部对局做最大似然拟合，平局记为半场胜利。Baseline 固定为基准分，其余通用 AI 的评分均以它为参照。专精 AI 以冻结的通用评分为对手评定，不会影响通用评分。每个镜像排行榜只用自己的对局单独评分，并有各自的基准。</p>
+  <h2 id="sampling">抽样</h2>
+  <p>要分辨两个实力相近的 AI 需要几千局对局，所以我们不会让每组对阵打同样多的局数。</p>
+  <p>每个 AI 先用每套卡组打固定局数，对手强弱不一。之后，对局分小批选取。每一局，我们先选一个前三名仍不确定的排行榜，再从争夺名次的 AI 中选一个，然后选择结果最能说明谁该得到这个名次的卡组和对手。对手的卡组从环境中抽取。</p>
+  <p>一小部分对局完全随机选取，用来检验模型。当模型对前三名有把握时，这个排行榜就算确定；胜率差距极小的 AI 视为并列。</p>
 
-  <h3 id="adapters">适配器</h3>
+  <h2 id="adapters">适配器</h2>
   <p>为其他模拟器开发的 AI 通过适配器参赛。适配器只转换 AI 看到的信息和它做出的动作，不会自行添加任何信息或动作。</p>
 
   <h2 id="spec">参数</h2>
@@ -95,7 +92,6 @@
     <li><b>观测：</b>schema 4，每方 7,024 个 int32</li>
     <li><b>动作空间：</b>2,307 个动作</li>
     <li><b>模式：</b>1v1 天梯对战</li>
-    <li><b>卡组池：</b><span data-fill="deck-pool">283</span> 套</li>
     <li><b>卡牌等级：</b>11</li>
     <li><b>防御塔等级：</b>11</li>
     <li><b>Tick：</b>50 ms</li>
@@ -103,19 +99,16 @@
     <li><b>指令延迟：</b>20 tick</li>
     <li><b>常规时间：</b>180 秒</li>
     <li><b>加时：</b>最多 120 秒</li>
-    <li><b>硬件：</b>每个 AI 一个 CPU 核心，不使用 GPU</li>
-    <li><b>时间限制：</b>在 Intel Core i7 第 11 代的一个核心上每次决策 2.2 秒，其他 CPU 按比例换算</li>
+    <li><b>硬件：</b>每个 AI 一个专用 CPU 核心和一块 NVIDIA GPU (V100 或更新型号)</li>
+    <li><b>时间限制：</b>在我们的评测机器上每次决策 250 ms 实际用时，实时运行</li>
     <li><b>超时上限：</b>决策的 5%</li>
-    <li><b>最低局数：</b>200</li>
-    <li><b>评分尺度：</b>400，以 10 为底</li>
-    <li><b>基准分：</b>1000</li>
   </ul>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营。本内容与 Supercell 无关，未经 Supercell 认可、赞助或特别批准，Supercell 对此不承担任何责任。详情请参阅 <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell 粉丝内容政策</a>。</p></div>
 </footer>
-<script src="../assets/app.js?v=d4af692a" defer></script>
+<script src="../assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

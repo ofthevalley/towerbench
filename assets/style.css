@@ -88,7 +88,7 @@
     --hero: linear-gradient(135deg, #0f1840 0%, #1a2f86 60%, #2a55d6 100%);
     --hero-text: #ffffff;
     --hero-muted: #b9c8ff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .5);
     --stripe: repeating-linear-gradient(-45deg, #ffc93d 0 14px, #f0b21c 14px 28px);
     color-scheme: dark;
   }
@@ -122,7 +122,7 @@
   --hero: linear-gradient(135deg, #0f1840 0%, #1a2f86 60%, #2a55d6 100%);
   --hero-text: #ffffff;
   --hero-muted: #b9c8ff;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px rgba(0, 0, 0, .5);
   --stripe: repeating-linear-gradient(-45deg, #ffc93d 0 14px, #f0b21c 14px 28px);
   color-scheme: dark;
 }
@@ -1287,22 +1287,22 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
 /* ---- crowns on ranks 1-3 of the Specialists and Generalists tables (8 Dec 2026, evening); the Mirror boards keep
    plain numbers. Numbers 1-3 use the same font and size as ranks 4+ and sit in the same centred column.
    Crowns: research/podium_experiment_2026-12-08/crown_render_v2.py ---- */
-.board-card[data-board] .board td.c-rank { text-align: center; }
-.board-card[data-board] .board .rank:is(.r1, .r2, .r3) {
+.board-card:is([data-board], .podium) .board td.c-rank { text-align: center; }
+.board-card:is([data-board], .podium) .board .rank:is(.r1, .r2, .r3) {
   display: inline-flex; align-items: flex-end; justify-content: center; box-sizing: border-box;
   width: 40px; height: 31px; margin: 0 -3px; padding-bottom: 2px; vertical-align: middle; line-height: 1;
   background: center / contain no-repeat; font-weight: 700; text-shadow: 0 0 2px rgba(255, 255, 255, .8);
 }
-.board-card[data-board] .board .rank.r1 { background-image: url("podium/crown-1.png"); color: #2a1a00; }
-.board-card[data-board] .board .rank.r2 { background-image: url("podium/crown-2.png"); color: #1d2433; }
-.board-card[data-board] .board .rank.r3 { background-image: url("podium/crown-3.png"); color: #2e1404; }
+.board-card:is([data-board], .podium) .board .rank.r1 { background-image: url("podium/crown-1.png"); color: #2a1a00; }
+.board-card:is([data-board], .podium) .board .rank.r2 { background-image: url("podium/crown-2.png"); color: #1d2433; }
+.board-card:is([data-board], .podium) .board .rank.r3 { background-image: url("podium/crown-3.png"); color: #2e1404; }
 /* the top three rows are a little taller, to hold the crowns (table layout only; phone rows size themselves) */
 
 /* phones: a slightly wider rank gutter on the main boards, so crowns never touch the names */
 @media (max-width: 900px) {
-  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 66px; }
-  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 62px; min-width: 62px; max-width: 62px; padding: 0; box-sizing: border-box; }
-  .board-card[data-board] .board:not(.decks) > thead th.c-rank { width: 62px; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 66px; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 62px; min-width: 62px; max-width: 62px; padding: 0; box-sizing: border-box; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > thead th.c-rank { width: 62px; }
 }
 /* W / L: the slashes line up in one centred column (wins right-aligned, losses left-aligned); table layout only */
 @media (min-width: 901px) {
@@ -1332,16 +1332,16 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
   --pod2-a: #5d6573; --pod2-b: #2f3440; --pod2-edge: #b4bcc9;
   --pod3-a: #6b3f22; --pod3-b: #3a2a1f; --pod3-edge: #d4874a;
   --pod-end: #151a26; --pod-sheen: rgba(255, 255, 255, .10); }
-.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) > td,
-.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover > td { background: transparent !important; }
-.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) {
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) > td,
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover > td { background: transparent !important; }
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)) {
   --pa: var(--pod1-a); --pb: var(--pod1-b); --pe: var(--pod1-edge);
   background: linear-gradient(90deg, var(--pa), var(--pb) 40%, var(--pend, var(--pod-end)) 92%);
   box-shadow: inset 4px 0 0 var(--pe);
 }
-.board-card[data-board] .board > tbody > tr:has(.rank.r2) { --pa: var(--pod2-a); --pb: var(--pod2-b); --pe: var(--pod2-edge); }
-.board-card[data-board] .board > tbody > tr:has(.rank.r3) { --pa: var(--pod3-a); --pb: var(--pod3-b); --pe: var(--pod3-edge); }
-.board-card[data-board] .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover { filter: brightness(.97); }
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank.r2) { --pa: var(--pod2-a); --pb: var(--pod2-b); --pe: var(--pod2-edge); }
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank.r3) { --pa: var(--pod3-a); --pb: var(--pod3-b); --pe: var(--pod3-edge); }
+.board-card:is([data-board], .podium) .board > tbody > tr:has(.rank:is(.r1, .r2, .r3)):hover { filter: brightness(.97); }
 /* the model name on the darker left end of the top-3 tints gets a thin, sharp 1px outline in the page colour, so it stays crisp */
 :root { --pod-halo: rgba(255, 255, 255, .55); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pod-halo: rgba(13, 16, 24, .55); } }
@@ -1349,15 +1349,15 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
 /* (outline on the model names removed 8 Dec at the user's request; --pod-halo kept for a later try) */
 /* the tints fade into the row's own zebra colour, so a striped row ends in the stripe colour */
 :root { --pod-end-alt: var(--row-alt); }
-.board-card[data-board] .board:not(.spec) > tbody > tr:nth-child(even):has(.rank:is(.r1, .r2, .r3)),
-.board-card[data-board] .board.spec > tbody > tr.spec-row:nth-child(4n+3):has(.rank:is(.r1, .r2, .r3)) { --pend: var(--row-alt); }
+.board-card:is([data-board], .podium) .board:not(.spec) > tbody > tr:nth-child(even):has(.rank:is(.r1, .r2, .r3)),
+.board-card:is([data-board], .podium) .board.spec > tbody > tr.spec-row:nth-child(4n+3):has(.rank:is(.r1, .r2, .r3)) { --pend: var(--row-alt); }
 /* crown numbers: white with a dark outline in each crown's own metal, the way game badges do it, so they read
    against the crown instead of blending into it */
-.board-card[data-board] .board .rank:is(.r1, .r2, .r3) { color: #fff; font-weight: 800; --ol: #6b4300;
+.board-card:is([data-board], .podium) .board .rank:is(.r1, .r2, .r3) { color: #fff; font-weight: 800; --ol: #6b4300;
   text-shadow: 1px 0 0 var(--ol), -1px 0 0 var(--ol), 0 1px 0 var(--ol), 0 -1px 0 var(--ol),
                1px 1px 0 var(--ol), -1px 1px 0 var(--ol), 1px -1px 0 var(--ol), -1px -1px 0 var(--ol), 0 2px 0 var(--ol); }
-.board-card[data-board] .board .rank.r2 { color: #fff; --ol: #3c4556; }
-.board-card[data-board] .board .rank.r3 { color: #fff; --ol: #5c2a0a; }
+.board-card:is([data-board], .podium) .board .rank.r2 { color: #fff; --ol: #3c4556; }
+.board-card:is([data-board], .podium) .board .rank.r3 { color: #fff; --ol: #5c2a0a; }
 /* phones: second-line pieces that would wrap to a third line are hidden (app.js fitSecondLine) */
 .board td.fit-hide { display: none !important; }
 /* Decks page: the draw chance stays on the first line at the right; on a narrow phone the deck count
@@ -1381,14 +1381,14 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
    the Model header and the names start at the same place */
 @media (max-width: 900px) {
   .board:not(.decks) > thead > tr,
-  .board-card[data-board] .board:not(.decks) > thead > tr { grid-template-columns: 72px max-content max-content minmax(0, 1fr) auto; column-gap: 0; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > thead > tr { grid-template-columns: 72px max-content max-content minmax(0, 1fr) auto; column-gap: 0; }
   .board:not(.decks) > thead th.c-rank,
-  .board-card[data-board] .board:not(.decks) > thead th.c-rank { width: 72px; min-width: 72px; max-width: 72px; box-sizing: border-box; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > thead th.c-rank { width: 72px; min-width: 72px; max-width: 72px; box-sizing: border-box; }
   .board:not(.decks) > thead th.c-rank button.sort { display: flex; width: 100%; justify-content: center; padding-left: 0; padding-right: 0; }
   .board:not(.decks) > tbody > tr:not(.deck-row),
-  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 72px; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > tbody > tr:not(.deck-row) { padding-left: 72px; }
   .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank,
-  .board-card[data-board] .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 72px; min-width: 72px; max-width: 72px; padding: 0; box-sizing: border-box; }
+  .board-card:is([data-board], .podium) .board:not(.decks) > tbody > tr:not(.deck-row) > td.c-rank { width: 72px; min-width: 72px; max-width: 72px; padding: 0; box-sizing: border-box; }
 }
 
 /* specialist board: archetype filter */
@@ -1403,3 +1403,514 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
   .spec-filter select { width: 100%; max-width: 100%; min-width: 0; }
 }
 table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none; }  /* rows set display; keep [hidden] working */
+
+/* ---- Leaderboard overhaul (13 Dec): Overall ranking, then Deck rankings (banner buttons pick the deck) ---- */
+#overall-board + .board-head { margin-top: 44px; }
+.no-deck { color: var(--line-strong); font-weight: 600; }
+/* long boards: the first 9 entries, the 10th greyed out, then a Show more link */
+.board.cells > tbody > tr.cut { display: none !important; }
+.board.cells > tbody > tr.peek { opacity: .35; pointer-events: none; }
+.board.cells > tbody > tr.peek ~ tr.peek { opacity: .2; }
+.board.cells > tbody > tr.peek > td { border-bottom-color: transparent; }
+.curtail { position: relative; }
+.curtail:not(.expanded) .table-scroll { overflow-y: hidden; }
+.show-more {
+  display: block; margin: 0 auto; padding: 10px 6px; border: 0; background: none; color: var(--brand);
+  position: absolute; left: 50%; bottom: calc(var(--peek-h, 48px) / 2 + 14px); transform: translate(-50%, 50%); z-index: 2;
+  font: 600 .95rem/1.4 var(--font-body); cursor: pointer;
+}
+.show-more[hidden] { display: none; }
+.curtail.expanded .show-more { position: static; transform: none; }   /* Show less: under the full board */
+.show-more:hover { text-decoration: underline; }
+.show-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+/* no hover colour on these boards: rows keep their stripe */
+.board.cells > tbody > tr.spec-row:hover > td { background: transparent; }
+.board.cells > tbody > tr.spec-row:nth-child(4n+3):hover > td { background: var(--row-alt); }
+.board-card.podium .board.cells > tbody > tr:hover { filter: none; }
+@media (max-width: 640px) {
+  .board.cells tbody tr.spec-row:hover td.c-rank, .board.cells tbody tr.spec-row:hover td.c-model { background: var(--surface); }
+  .board.cells tbody tr.spec-row:nth-child(4n+3):hover td.c-rank, .board.cells tbody tr.spec-row:nth-child(4n+3):hover td.c-model { background: var(--row-alt); }
+}
+/* Rating: the label's right edge lines up with the numbers (the sort arrow hangs past it) */
+@media (min-width: 641px) {
+  .board.cells th.c-rating button.sort { position: relative; }
+  .board.cells th.c-rating .sort-ind { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 3px; }
+}
+/* deck banners: wide, short buttons with the deck's banner art; the chosen one is in full colour with a gold
+   frame and a notch pointing at its board, the others are dimmed */
+.deck-banners { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; }
+.deck-banner {
+  position: relative; display: flex; align-items: flex-end; height: 64px; padding: 0 12px 8px; overflow: visible;
+  background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
+  color: #fff; text-decoration: none; font: 1.15rem/1.1 var(--font-display); letter-spacing: .01em;
+  text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .7);
+}
+.deck-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 70%); }
+.deck-banner span { position: relative; }
+.deck-banner:hover { background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat; text-decoration: none; color: #fff; }   /* hovering changes nothing */
+.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover { outline: 3px solid var(--gold); outline-offset: 2px; }
+.deck-banner:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 900px) { .deck-banners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .deck-banners { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-banner { height: 54px; font-size: 1rem; } }
+
+/* ---- 13 Dec: Rank | Rating | Model | Details | Author; Details opens release date, W / L, win rate, license and the deck ---- */
+.board.cells th.c-author, .board.cells td.c-author { display: table-cell; }
+.board.cells th.c-rating, .board.cells td.c-rating { width: 90px; }
+.board.cells th.c-arch, .board.cells td.c-arch { width: 150px; }
+.board.cells th.c-author { width: 200px; }
+.board.cells .details { padding: 4px 4px 10px; }
+.board.cells .facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0 0 12px; }
+.board.cells .facts div { display: flex; gap: 8px; align-items: baseline; }
+.board.cells .facts dt { color: var(--muted); font-size: .82rem; font-weight: 600; }
+.board.cells .facts dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.board.cells .deck-label { margin: 0 0 6px; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.board.cells .details .deck-mini-wrap { margin: 0; }
+.board.cells th.c-arch { padding: 10px 14px; vertical-align: middle; }   /* not sortable: same padding as the sort buttons */
+/* the old tab styles reset the background on the selected tab; the chosen banner keeps its art exactly as the others */
+.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover, .deck-banner:hover {
+  background-color: transparent; background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
+}
+.board.cells .facts dd { color: var(--muted); font-weight: 600; }   /* the whole facts line is grey */
+/* evener columns (desktop): Rank 9 | Model 32 | Rating 13 | Details 18 | Author 28 (%) */
+@media (min-width: 641px) {
+  table.board.cells { table-layout: fixed; width: 100%; }
+  .board.cells th.c-rank   { width: 9%; }
+  .board.cells th.c-model  { width: 32%; }
+  .board.cells th.c-rating { width: 13%; }
+  .board.cells th.c-arch   { width: 18%; }
+  .board.cells th.c-author { width: 28%; }
+  .board.cells td.c-rating, .board.cells th.c-rating { padding-right: 36px; }
+  .board.cells th.c-arch, .board.cells td.c-arch { padding-left: 36px; }
+}
+/* 13 Dec: narrower boards (no empty room on the right); avg elixir sits on the "Main deck" line; Rating centred over its numbers */
+.board-card.curtail { max-width: 900px; }
+.board.cells .deck-label { display: flex; align-items: center; gap: 22px; }
+.board.cells .deck-label .cr-elixir { height: auto; margin: 0; font-size: .82rem; }
+.board.cells .deck-label .cr-elixir .drop { width: 10px; height: 10px; }
+.board.cells .deck-label .cr-elixir .ev { font-size: .82rem; color: var(--muted); }
+@media (min-width: 641px) {
+  .board.cells th.c-rank   { width: 11%; }
+  .board.cells th.c-model  { width: 33%; }
+  .board.cells th.c-rating { width: 12%; }
+  .board.cells th.c-arch   { width: 18%; }
+  .board.cells th.c-author { width: 26%; }
+  .board.cells td.c-rating, .board.cells th.c-rating { padding-left: 8px; padding-right: 8px; text-align: center; }
+  .board.cells th.c-rating .sort { justify-content: center; width: 100%; padding-left: 0; padding-right: 0; }
+  .board.cells th.c-arch, .board.cells td.c-arch { padding-left: 20px; }
+}
+.board.cells .deck-label .cr-elixir { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
+.board.cells .deck-label .cr-elixir .el { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: inline; font-size: .82rem; font-weight: 600; color: var(--muted); }
+#deck-boards, .deck-banners { max-width: 900px; }
+.board.cells .details { padding-bottom: 6px; }
+/* author names show in full (longest is 15 characters); the column is just wide enough for them */
+.board.cells td.c-author a.trunc { max-width: 100%; }
+.board.cells td a.trunc.over { -webkit-mask-image: none; mask-image: none; }
+@media (min-width: 641px) {
+  .board.cells th.c-rank   { width: 11%; }
+  .board.cells th.c-model  { width: 36%; }
+  .board.cells th.c-rating { width: 13%; }
+  .board.cells th.c-arch   { width: 18%; }
+  .board.cells th.c-author { width: 22%; }
+}
+/* Overall board: Rank | Model | Rating | Main deck (plain text) | Details | Author */
+@media (min-width: 641px) {
+  table.board.cells:has(th.c-main) th.c-rank   { width: 9%; }
+  table.board.cells:has(th.c-main) th.c-model  { width: 27%; }
+  table.board.cells:has(th.c-main) th.c-rating { width: 11%; }
+  table.board.cells:has(th.c-main) th.c-main   { width: 19%; }
+  table.board.cells:has(th.c-main) th.c-arch   { width: 14%; }
+  table.board.cells:has(th.c-main) th.c-author { width: 20%; }
+}
+.board.cells th.c-main { padding: 10px 14px; vertical-align: middle; }
+.board.cells td.c-main { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board.cells .details .facts { margin-bottom: 4px; }
+
+/* 13 Dec (b): five columns, Rank | Model | Rating | Main deck | Details (deck boards: no Main deck); the author and
+   the training simulator move into the details bar, two even lines of three; avg elixir back beside the cards */
+@media (min-width: 641px) {
+  .board.cells th.c-rank   { width: 12%; }
+  .board.cells th.c-model  { width: 46%; }
+  .board.cells th.c-rating { width: 16%; }
+  .board.cells th.c-arch   { width: 26%; }
+  table.board.cells:has(th.c-main) th.c-rank   { width: 10%; }
+  table.board.cells:has(th.c-main) th.c-model  { width: 33%; }
+  table.board.cells:has(th.c-main) th.c-rating { width: 14%; }
+  table.board.cells:has(th.c-main) th.c-main   { width: 23%; }
+  table.board.cells:has(th.c-main) th.c-arch   { width: 20%; }
+}
+.board.cells .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 24px; margin: 2px 0 0; }
+.board.cells .facts div { min-width: 0; }
+.board.cells .facts dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board.cells .facts dd a { color: var(--muted); }
+@media (max-width: 640px) { .board.cells .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.board.cells .details .deck-mini-wrap { overflow: visible; }
+.board.cells .details .cr-deck { padding: 26px 4px 8px; column-gap: 10px; }
+/* the cut bottom: the rows themselves fade out slowly to transparent, no white strip under them */
+.curtail:not(.expanded) { padding-bottom: 0; background: transparent; border-color: transparent; box-shadow: none; }
+.curtail:not(.expanded)::after { content: none; }
+.curtail:not(.expanded) .table-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--peek-h, 34px) * 3.5), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--peek-h, 34px) * 3.5), transparent);
+}
+.curtail:not(.expanded) .show-more { bottom: calc(var(--peek-h, 34px) / 2); z-index: 2; }
+.board.cells > tbody > tr.peek, .board.cells > tbody > tr.peek ~ tr.peek { opacity: 1; }   /* the mask does the fading */
+.board-page .board-head { max-width: 900px; }   /* the (?) note ends level with the board's right edge */
+/* 13 Dec (c): the word Rank centred over the rank numbers (its sort arrow hangs to the right, outside the centring);
+   (Details stays left-aligned: the user preferred it, 13 Dec) */
+.board.cells th.c-rank button.sort { position: relative; justify-content: center; padding-left: 0; padding-right: 0; }
+.board.cells th.c-rank .sort-ind { position: absolute; left: calc(50% + 1.45em + 4px); top: 50%; transform: translateY(-50%); margin: 0; }
+.board.cells td.c-rank { padding-left: 0; padding-right: 0; text-align: center; }
+/* 13 Dec (d): the table keeps its white background (rows are white, not see-through); only the last row and a half
+   taper off to transparent at the cut */
+.curtail:not(.expanded) table.board.cells { background: var(--surface); }
+.curtail:not(.expanded) .table-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--peek-h, 34px) * 1.6), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--peek-h, 34px) * 1.6), transparent);
+}
+/* the border is back: while cut, it is drawn on the masked scroller, so its sides fade out with the rows */
+.curtail:not(.expanded) .table-scroll { border: 1px solid var(--table-edge); border-bottom: 0; }
+/* Show less floats under the board, outside its border (the border is drawn on the table, not the card) */
+.curtail.expanded { border-color: transparent; background: transparent; box-shadow: none; }
+.curtail.expanded .table-scroll { border: 1px solid var(--table-edge); }
+.curtail.expanded .show-more { width: auto; height: auto; padding: 10px 6px; margin: 6px auto 0; background: none; }
+/* 13 Dec (e): no fade at all. Cut, the board ends under row 10 with its full border and Show more floats below,
+   outside it, exactly like Show less */
+.curtail:not(.expanded) .table-scroll { -webkit-mask-image: none; mask-image: none; border: 1px solid var(--table-edge); }
+.curtail:not(.expanded) .show-more { position: static; transform: none; width: auto; height: auto; padding: 10px 6px; margin: 6px auto 0; background: none; }
+.board.cells > tbody > tr.peek > td { border-bottom-color: var(--line); }
+.curtail table.board.cells { background: var(--surface); }   /* white rows in both states (the card itself is transparent) */
+/* 13 Dec (f): the chosen deck stands out. The others' art is 70% desaturated and a little dimmed (a layer over the
+   art, so the deck names stay white); hovering fades the colour back in; the chosen one is in full colour with a bright
+   gold ring and a soft glow */
+.deck-banner { transition: box-shadow .3s ease, outline-color .3s ease; }
+.deck-banner::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-backdrop-filter: grayscale(.7) brightness(.8); backdrop-filter: grayscale(.7) brightness(.8);
+  opacity: 1; transition: opacity .35s ease;
+}
+.deck-banner span { z-index: 1; }
+.deck-banner:hover::after, .deck-banner:focus-visible::after, .deck-banner[aria-current="true"]::after { opacity: 0; }
+.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover {
+  outline: 3px solid #ffd23f; outline-offset: 2px;
+  box-shadow: 0 0 12px 3px rgba(255, 196, 0, .45);
+}
+/* deck names: a thin dark stroke round the white letters, so they read on light art too */
+.deck-banner span { -webkit-text-stroke: 3px rgba(10, 14, 40, .85); paint-order: stroke fill; }
+.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover { outline-offset: 0; }   /* the ring hugs the banner */
+/* 13 Dec (g): Details is a round chevron button (no text); opening flips it over to point up */
+.board.cells th.c-arch, .board.cells td.c-arch { text-align: center; }
+.board.cells .deck-toggle.chev {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
+  width: 34px; height: 34px; border-radius: 50%; font-size: 0; text-decoration: none; color: var(--brand);
+  transition: transform .3s ease, background-color .2s ease;
+}
+.board.cells .deck-toggle.chev::after {
+  width: 11px; height: 11px; margin: 0; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+.board.cells .deck-toggle.chev[aria-expanded="true"] { transform: rotate(180deg); }
+.board.cells .deck-toggle.chev[aria-expanded="true"]::after { transform: translateY(-3px) rotate(45deg); }   /* the button turns, not the mark */
+.board.cells .deck-toggle.chev:hover { background: var(--row-hover); }
+.board.cells tbody tr.spec-row { cursor: pointer; }   /* the whole row opens its details */
+/* the chevron: no header text, no circle, a dim grey mark, a little smaller */
+.board.cells .deck-toggle.chev { width: 26px; height: 26px; color: var(--muted); border-radius: 0; }
+.board.cells .deck-toggle.chev:hover { background: none; color: var(--text-2); }
+.board.cells .deck-toggle.chev::after { width: 8px; height: 8px; border-right-width: 2px; border-bottom-width: 2px; transform: translateY(-2px) rotate(45deg); }
+.board.cells .deck-toggle.chev[aria-expanded="true"]::after { transform: translateY(-2px) rotate(45deg); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 13 Dec (h): the chevron is a larger, faint navy mark that spins over when its row opens; the details panel slides
+   open and shut; its content sits centred in the panel */
+.board.cells .deck-toggle.chev {
+  width: 32px; height: 32px; color: var(--text); opacity: .32;
+  transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .2s ease;
+}
+.board.cells tr.spec-row:hover .deck-toggle.chev, .board.cells .deck-toggle.chev:focus-visible,
+.board.cells .deck-toggle.chev[aria-expanded="true"] { opacity: .6; color: var(--text); }
+.board.cells .deck-toggle.chev::after,
+.board.cells .deck-toggle.chev[aria-expanded="true"]::after {
+  width: 11px; height: 11px; border-right-width: 2.5px; border-bottom-width: 2.5px; border-radius: 1px;
+  transform: translateY(-3px) rotate(45deg);
+}
+.board.cells tr.deck-row > td { padding: 0 !important; height: auto; }
+.board.cells .details-clip { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .24s ease, opacity .24s ease; }
+.board.cells tr.deck-row.shown .details-clip { grid-template-rows: 1fr; opacity: 1; }
+.board.cells .details-clip > .details { min-height: 0; overflow: hidden; }
+.board.cells .details { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding: 14px 16px 12px; }
+/* these two short, click-started animations were asked for by name, so they also run when the system asks for
+   reduced motion (the site-wide rule above turns every other transition off) */
+@media (prefers-reduced-motion: reduce) {
+  .board.cells .deck-toggle.chev { transition: transform .4s cubic-bezier(.3, 1.3, .5, 1), opacity .2s ease !important; }
+  .board.cells .details-clip { transition: grid-template-rows .24s ease, opacity .24s ease !important; }
+}
+.board.cells .details .deck-mini-wrap { width: auto; min-width: 0; }   /* so the panel is as wide as the row of cards, and centred */
+.board.cells .details { width: min(100%, 832px); }   /* one row of cards plus the panel's padding; the facts line up with it */
+/* 13 Dec (i): Bootstrap-accordion style, picked from the reference page: a larger dark chevron that turns half a
+   turn in .2s and goes blue while its row is open; the open row is tinted blue (podium rows keep their metal tint) */
+.board.cells .deck-toggle.chev, .board.cells tr.spec-row:hover .deck-toggle.chev, .board.cells .deck-toggle.chev:focus-visible {
+  opacity: 1; color: var(--text); transition: transform .2s ease-in-out, color .2s ease-in-out;
+}
+.board.cells .deck-toggle.chev[aria-expanded="true"] { opacity: 1; color: #0c63e4; transform: rotate(-180deg); }
+.board.cells .deck-toggle.chev::after, .board.cells .deck-toggle.chev[aria-expanded="true"]::after {
+  width: 10px; height: 10px; border-right-width: 2px; border-bottom-width: 2px; border-radius: 0; transform: translateY(-3px) rotate(45deg);
+}
+.board.cells > tbody > tr.spec-row.open:not([data-rank="1"]):not([data-rank="2"]):not([data-rank="3"]) > td { background: #e7f1ff; }
+@media (prefers-reduced-motion: reduce) {
+  .board.cells .deck-toggle.chev { transition: transform .2s ease-in-out, color .2s ease-in-out !important; }
+}
+/* the sliding item must have no padding of its own, or the slide stops at the padding's height and jumps the rest */
+.board.cells .details-clip > .details-in { min-height: 0; overflow: hidden; padding: 0; border: 0; }
+/* Show more / Show less slide the board open and shut (asked for by name, so it also runs under reduced motion) */
+.curtail .table-scroll.sliding { overflow-y: hidden; transition: max-height .3s ease !important; }
+
+/* 13 Dec (j): every board is Rank | Model | Rating | deck | chevron (deck boards name the specific list); a little
+   narrower, and the chevron column is as wide as the Rank column, both centred, so the two side margins match */
+.board-card.curtail, #deck-boards, .deck-banners { max-width: 850px; }
+@media (min-width: 641px) {
+  table.board.cells:has(th.c-main) th.c-rank   { width: 10%; }
+  table.board.cells:has(th.c-main) th.c-model  { width: 32%; }
+  table.board.cells:has(th.c-main) th.c-rating { width: 14%; }
+  table.board.cells:has(th.c-main) th.c-main   { width: 34%; }
+  table.board.cells:has(th.c-main) th.c-arch   { width: 10%; }
+  .board.cells th.c-arch, .board.cells td.c-arch { padding-left: 0; padding-right: 0; text-align: center; }
+}
+.deck-banner span { white-space: nowrap; }
+@media (min-width: 901px) { .deck-banner { font-size: 1.06rem; } }   /* "Three Musketeers" on one line in the narrower banners */
+.board-card.curtail, #deck-boards, .deck-banners { margin-left: auto; margin-right: auto; }   /* centred in the page column */
+/* the leaderboard page's column is as wide as its boards, so headings, banners and tables share both edges and the
+   whole column sits in the middle of the page */
+main .wrap.board-page { max-width: 898px; }
+.doc ul:not(.spec-list) { margin: 0 0 1em; padding-left: 22px; color: var(--text-2); }   /* a plain list reads like the paragraphs around it */
+.doc ul:not(.spec-list) li { color: var(--text-2); margin: 2px 0; }
+/* more air under headings on text pages (the board titles keep their edition line close) */
+.doc .page-title { margin-bottom: 16px; }
+.doc h2 { margin-bottom: 14px; }
+.doc h3 { margin-bottom: 10px; }
+.how.doc .page-title { margin-bottom: 12px; }
+
+/* ---- 14 Dec: the Overall and deck boards below 900 px. Each row is one grid at every width, so nothing
+   jumps between breakpoints: 721-900 px keeps the desktop columns (Rank | Model | Rating | Deck | chevron);
+   720 px and below puts the deck name under the model's name (Rank | Model + deck | Rating | chevron). ---- */
+@media (max-width: 900px) {
+  .board-page .board-card .board.cells.spec { --cols: 10% 32% 14% minmax(0, 1fr) 10%; }
+  .board-page .board-card .board.cells.spec > thead > tr,
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row {
+    display: grid; grid-template-columns: var(--cols); column-gap: 0; align-items: center; padding: 0; position: static;
+  }
+  .board-page .board-card .board.cells.spec > thead > tr > th {
+    display: block; position: static !important; box-sizing: border-box; width: auto; min-width: 0; max-width: none; padding: 0; grid-column: auto; grid-row: auto;
+  }
+  .board-page .board-card .board.cells.spec > thead > tr > th.c-main { padding: 0 14px; text-align: left; }
+  .board-page .board-card .board.cells.spec > thead th button.sort { padding: 10px 0; }
+  .board-page .board-card .board.cells.spec > thead th.c-rating button.sort { width: 100%; justify-content: center; padding: 10px 0; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row { min-height: 50px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td {
+    display: block; position: static !important; transform: none; box-sizing: border-box; width: auto; min-width: 0; max-width: none;
+    margin: 0; padding: 0; grid-column: auto; grid-row: auto; font-size: inherit;
+  }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rank { text-align: center; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-model { padding: 8px 10px 8px 0; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rating { text-align: center; padding: 0 8px; font-size: 1.05rem; font-weight: 700; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main { padding: 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-arch { text-align: center; line-height: 0; }
+}
+@media (max-width: 720px) {
+  .board-page .board-card .board.cells.spec { --cols: 56px minmax(0, 1fr) 68px 40px; }
+  .board-page .board-card .board.cells.spec > thead > tr > th.c-main { display: none; }
+  .board-page .board-card .board.cells.spec > thead th.c-rating button.sort { justify-content: flex-end; padding-right: 4px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row { padding: 9px 0; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rank { grid-column: 1; grid-row: 1 / span 2; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-model { grid-column: 2; grid-row: 1; align-self: end; padding: 0 8px 0 0; white-space: normal; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-model .name-wrap { display: block; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-model a.mname { display: inline; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main { grid-column: 2; grid-row: 2; align-self: start; padding: 2px 8px 0 0; font-size: .86rem; white-space: normal; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main.none { display: none; }
+  /* no deck name: the model's name is centred on the row */
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row:has(> td.c-main.none) > td.c-model,
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row:not(:has(> td.c-main)) > td.c-model { grid-row: 1 / span 2; align-self: center; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rating { grid-column: 3; grid-row: 1 / span 2; text-align: right; padding: 0 4px 0 6px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-arch { grid-column: 4; grid-row: 1 / span 2; }
+}
+@media (max-width: 360px) {
+  .board-page .board-card .board.cells.spec { --cols: 46px minmax(0, 1fr) 60px 32px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rating { font-size: 1rem; }
+}
+/* 721-900 px: the same paddings, weights and row height as the desktop table, so 900 -> 901 changes nothing */
+@media (min-width: 721px) and (max-width: 900px) {
+  .board-page .board-card .board.cells.spec > thead th.c-model button.sort { padding-left: 14px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row { min-height: 34px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-model { padding: 0 10px 0 14px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rating { font-size: inherit; font-weight: 600; }
+}
+@media (max-width: 720px) {
+  /* every row the same height, with or without a deck name (a wrapped name still grows it) */
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row { box-sizing: border-box; min-height: 56px; }
+}
+/* deck banners on small phones: the label shrinks with the button, and wraps before it would spill */
+@media (max-width: 400px) {
+  .deck-banners { gap: 6px; }
+  .deck-banner { padding: 0 8px 7px; font-size: clamp(.72rem, 4.2vw, 1rem); }
+  .deck-banner span { white-space: normal; overflow-wrap: anywhere; }
+}
+/* the narrowest screens (down to 260 px): header on one row, long links wrap, less side padding */
+@media (max-width: 300px) {
+  .site-header .wrap { gap: 3px; padding-left: 10px; padding-right: 10px; }
+  .brand { gap: 5px; }
+  .brand-mark { width: 24px; height: 24px; }
+  .brand-name { font-size: .92rem; }
+  .theme-btn, .disc-btn { width: 30px; height: 30px; border-radius: 9px; }
+  .lang-btn { padding-left: 5px; padding-right: 4px; }
+}
+.doc a, section.how a, .site-footer a { overflow-wrap: anywhere; }
+/* a banner label too long for its button (some translated names) wraps onto two lines instead of spilling */
+.deck-banner span { white-space: normal; line-height: 1.05; }
+/* details on phones: each fact is its label over its value, two per row, and nothing is cut off */
+@media (max-width: 720px) {
+  .board.cells .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .board.cells .facts div { flex-direction: column; gap: 1px; align-items: flex-start; }
+  .board.cells .facts dt, .board.cells .facts dd { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  .board.cells .details { padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 300px) {
+  .board-page .board-card .board.cells.spec { --cols: 40px minmax(0, 1fr) 52px 28px; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rating { font-size: .95rem; }
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main { overflow-wrap: anywhere; }
+  .board-card:is([data-board], .podium) .board.cells .rank:is(.r1, .r2, .r3) { width: 36px; height: 28px; }
+}
+@media (max-width: 720px) {
+  /* Rating: the label's right edge lines up with the numbers; its sort arrow hangs past it, over the chevron column */
+  .board-page .board-card .board.cells.spec > thead th.c-rating button.sort { position: relative; }
+  .board-page .board-card .board.cells.spec > thead th.c-rating .sort-ind { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: -1px; }
+  /* Rank: the arrow sits right after the word, inside the column */
+  .board-page .board-card .board.cells.spec > thead th.c-rank .sort-ind { left: calc(50% + 1.2em + 1px); width: 7px; }
+  .board-page .board-card .board.cells.spec > thead th.c-rank button.sort { padding-right: 8px; }
+}
+/* small phones: the four menu links fit without scrolling */
+@media (max-width: 400px) {
+  .nav { gap: 0; }
+  .nav a { padding: 6px clamp(4px, 2vw, 8px); font-size: clamp(.78rem, 3.9vw, .9rem); }
+}
+@media (max-width: 400px) {
+  .nav a { padding: 6px clamp(3px, 1.5vw, 8px); font-size: clamp(.7rem, 3.9vw, .9rem); }
+}
+@media (max-width: 360px) {
+  /* no room for the Rank arrow next to the word; the other columns keep theirs */
+  .board-page .board-card .board.cells.spec > thead th.c-rank .sort-ind { display: none; }
+  .board-page .board-card .board.cells.spec > thead th.c-rank button.sort { padding-right: 0; }
+}
+@media (max-width: 300px) {
+  .board-page .board-card .board.cells.spec > thead th.c-rank button.sort { font-size: .8rem; }
+}
+@media (max-width: 900px) {
+  /* the rank (and its crown) is centred in its cell both ways, so a crown never pokes out of a short row */
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-rank { display: flex; align-items: center; justify-content: center; line-height: 1; }
+}
+@media (max-width: 300px) {
+  .board-page .board-card .board.cells.spec .deck-toggle.chev { width: 26px; height: 26px; }
+}
+@media (max-width: 720px) {
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main { padding-top: 5px; }   /* clear of the name's underline */
+}
+
+/* ---- 14 Dec: on phones the deck is picked from a menu. Only the chosen deck's banner shows, right above its
+   board, with a native menu laid over it, so it is clear what the choice changes. ---- */
+.deck-pick { position: relative; }
+.deck-select { display: none; }
+@media (max-width: 720px) {
+  .deck-pick { margin: 0 0 14px; }
+  .deck-pick .deck-banners { display: block; margin: 0; }
+  .deck-pick .deck-banner { display: none; }
+  .deck-pick .deck-banner[aria-current="true"], .deck-pick .deck-banner[aria-current="true"]:hover {
+    display: flex; height: 64px; padding: 0 56px 10px 14px; font-size: 1.25rem; outline: 0; border-radius: 10px; overflow: hidden;
+  }
+  .deck-pick .deck-banner::before { border-radius: 10px; }
+  /* the menu covers the banner and is see-through: a tap anywhere on it opens the phone's own picker */
+  .deck-select { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+  .deck-pick::after {   /* the chevron that marks it as a menu */
+    content: ""; position: absolute; right: 12px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 9px; pointer-events: none;
+    background: rgba(10, 16, 40, .62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center / 18px no-repeat;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+  }
+  .deck-pick:has(.deck-select:focus-visible) .deck-banner[aria-current="true"] { outline: 2px solid var(--focus); outline-offset: 2px; }
+  /* the average elixir keeps clear of the tower card */
+  .board.cells .details .cr-elixir { padding-left: 14px; }
+}
+@media (max-width: 720px) {
+  /* a deck board where every model plays the same list: the name is already on the banner, so rows show the model only */
+  .board-page .board-card .board.cells.spec.one-name > tbody > tr.spec-row > td.c-main { display: none; }
+  .board-page .board-card .board.cells.spec.one-name > tbody > tr.spec-row > td.c-model { grid-row: 1 / span 2; align-self: center; }
+  .board.cells .details .cr-deck > .cr-elixir { padding-left: 28px !important; }   /* the tower art is wider than its column */
+}
+@media (max-width: 340px) {
+  .deck-pick .deck-banner[aria-current="true"], .deck-pick .deck-banner[aria-current="true"]:hover { font-size: 1.05rem; padding-right: 50px; }
+  .deck-pick::after { right: 8px; }
+}
+@media (max-width: 720px) {
+  /* on a phone it is the only banner, so it needs no "chosen" glow or lift */
+  .deck-pick .deck-banner[aria-current="true"], .deck-pick .deck-banner[aria-current="true"]:hover { box-shadow: none; filter: none; transform: none; animation: none; }
+}
+@media (max-width: 720px) {
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row { min-height: 58px; }
+}
+
+/* the elixir drop: Supercell's Fan Kit drop (icon_elixir_golden), recoloured to the game's pink (14 Dec) */
+.cr-elixir .drop, .deck-list .cr-elixir .drop, .board.cells .deck-label .cr-elixir .drop {
+  width: 15px; height: 17px; margin: 0 2px 0 0; border-radius: 0; transform: none;
+  background: url("elixir.webp") center / contain no-repeat;
+}
+
+/* ---- Deck ranking head (14 Dec): the deck sort menu (three lines) and the (?) note share the right end ---- */
+.head-tools { position: absolute; bottom: 0; right: 0; display: flex; align-items: center; gap: 14px; }
+.head-tools .page-help { position: static; margin: 0; }
+.deck-sort { position: relative; display: flex; }
+.deck-sort-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text-2); cursor: pointer;
+}
+.deck-sort-btn svg { width: 16px; height: 16px; }
+.deck-sort-btn:hover, .deck-sort-btn[aria-expanded="true"] { color: var(--text); border-color: var(--text-2); }
+.deck-sort-btn:focus-visible, .deck-sort-menu button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.deck-sort-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 210px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--shadow);
+}
+.deck-sort-menu[hidden] { display: none; }
+.deck-sort-menu button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; background: none; border: 0; border-radius: 6px;
+  color: var(--text-2); font: inherit; font-size: .92rem; text-align: left; white-space: nowrap; cursor: pointer;
+}
+.deck-sort-menu button::before { content: ""; width: 14px; flex: none; font-weight: 700; color: var(--gold-ink); }
+.deck-sort-menu button[aria-checked="true"] { color: var(--text); font-weight: 600; }
+.deck-sort-menu button[aria-checked="true"]::before { content: "\2713"; }
+.deck-sort-menu button:hover { background: var(--surface-2); }
+@media (max-width: 720px) {
+  .head-tools { position: static; margin-bottom: 10px; justify-content: space-between; }
+  .head-tools .deck-sort { order: 2; }
+}
+/* the sort control reads as a text link: three lines and the current order, no box */
+.deck-sort-btn {
+  width: auto; height: auto; gap: 6px; padding: 0; background: none; border: 0; border-radius: 4px;
+  color: var(--muted); font: inherit; font-size: .9rem; font-weight: 500;
+}
+.deck-sort-btn:hover, .deck-sort-btn[aria-expanded="true"] { color: var(--text-2); }
+@media (max-width: 720px) {   /* the sort link sits at the left on phones, so its menu opens from the left edge */
+  .head-tools { justify-content: flex-start; }
+  .deck-sort-menu { left: 0; right: auto; max-width: calc(100vw - 24px); }
+}
+/* short pages (Archive) have no scrollbar: keep its space so the page does not shift sideways between pages */
+html { scrollbar-gutter: stable; }
+/* open rows in the dark theme: a dark blue tint (the light theme's pale blue hid the white text) */
+:root { --row-open: #e7f1ff; --row-open-ink: #0c63e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --row-open: #1b2a4a; --row-open-ink: #6ea8fe; } }
+:root[data-theme="dark"] { --row-open: #1b2a4a; --row-open-ink: #6ea8fe; }
+.board.cells > tbody > tr.spec-row.open:not([data-rank="1"]):not([data-rank="2"]):not([data-rank="3"]) > td { background: var(--row-open); }
+.board.cells .deck-toggle.chev[aria-expanded="true"] { color: var(--row-open-ink); }
+/* the Main deck / Deck column is in the normal text colour on wide screens (on phones it stays a muted line under the name) */
+@media (min-width: 721px) {
+  .board-page .board-card .board.cells.spec > tbody > tr.spec-row > td.c-main { color: var(--text); }
+}
+/* names are words, not figures: the board's tabular numerals also widen the hyphen (cr-rl, SF-Net), so names opt out */
+.board a.mname, .board td.c-main { font-variant-numeric: normal; }
+/* phones (14 Dec): a wider rank column, so the crown and the number have air on both sides; and on small phones
+   the four menu links spread over the header's full width instead of bunching at the left */
+@media (max-width: 720px) { .board-page .board-card .board.cells.spec { --cols: 56px minmax(0, 1fr) 60px 32px; } }
+@media (max-width: 400px) { .nav { justify-content: space-between; margin: 0; } }

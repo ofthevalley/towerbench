@@ -10,6 +10,7 @@
   var ZH = LANG === "zh";
   var L10N = {
     fr: {
+      "Show more": "Afficher plus", "Show less": "Afficher moins", "Show details": "Afficher les détails", "Hide details": "Masquer les détails",
       "Switch to dark theme": "Passer au thème sombre", "Switch to light theme": "Passer au thème clair",
       "Hide deck": "Masquer le deck", "Show deck": "Afficher le deck", "Avg. elixir": "Élixir moyen",
       "Evo": "Évolution", "Hero": "Héros", "Champion": "Champion", "Evo Champion": "Champion évolué",
@@ -20,6 +21,7 @@
       "Could not load <code>data/board.json</code>.": "Impossible de charger <code>data/board.json</code>."
     },
     ja: {
+      "Show more": "もっと見る", "Show less": "閉じる", "Show details": "詳細を表示", "Hide details": "詳細を非表示",
       "Switch to dark theme": "ダークテーマに切り替え", "Switch to light theme": "ライトテーマに切り替え",
       "The leaderboard was last updated on ": "ランキング最終更新：", ". ": "",
       "Hide deck": "デッキを非表示", "Show deck": "デッキを表示", "Avg. elixir": "平均コスト",
@@ -266,6 +268,7 @@
       return +a.getAttribute("data-rank") - +c.getAttribute("data-rank");
     });
     rows.forEach(function (r) { var d = r.nextElementSibling; body.appendChild(r); if (d && d.classList.contains("deck-row")) body.appendChild(d); });
+    curtail(table.closest(".curtail"));
     table.querySelectorAll("th").forEach(function (th) {
       var s = th.querySelector("button.sort");
       if (!s) return;
@@ -357,13 +360,23 @@
     if (!tabs.length) return;
     var boards = [].slice.call(document.querySelectorAll(".mirror-board"));
     function show(id, focus) {
-      if (!boards.some(function (b) { return b.getAttribute("data-deck") === id; })) id = tabs[0].getAttribute("data-deck");
+      if (!boards.some(function (b) { return b.getAttribute("data-deck") === id; })) {
+        if (tabs.some(function (t) { return t.hasAttribute("aria-current"); }) && id) return;   /* a FAQ link (#how ...): keep the board */
+        id = tabs[0].getAttribute("data-deck");
+      }
       boards.forEach(function (b) { b.hidden = b.getAttribute("data-deck") !== id; });
       tabs.forEach(function (t) {
         if (t.getAttribute("data-deck") === id) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
       });
       markOverflow();
+      if (pick) pick.value = id;
     }
+    /* phones: a menu over the chosen deck's banner; picking a deck is the same as clicking its banner */
+    var pick = document.querySelector(".deck-select");
+    if (pick) pick.addEventListener("change", function () {
+      var t = tabs.filter(function (x) { return x.getAttribute("data-deck") === pick.value; })[0];
+      if (t) t.click();
+    });
     tabs.forEach(function (t) {
       t.addEventListener("click", function (e) {
         e.preventDefault();
@@ -374,7 +387,106 @@
     });
     window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1))); });
     show(decodeURIComponent(location.hash.slice(1)));
+
+    /* deck sort menu: most popular (the page's own order) or alphabetical; reorders the banners and the phone menu */
+    var sbtn = document.querySelector(".deck-sort-btn"), menu = document.querySelector(".deck-sort-menu");
+    var nav = document.querySelector(".deck-banners");
+    if (sbtn && menu && nav) {
+      var items = [].slice.call(menu.querySelectorAll("[data-sort]"));
+      tabs.forEach(function (t, i) { t._i = i; });
+      if (pick) [].forEach.call(pick.options, function (o, i) { o._i = i; });
+      var order = function (mode) {
+        function cmp(ta, tb, a, b) { return mode === "alpha" ? ta.localeCompare(tb, document.documentElement.lang || "en") || a._i - b._i : a._i - b._i; }
+        tabs.slice().sort(function (a, b) { return cmp(a.textContent, b.textContent, a, b); }).forEach(function (t) { nav.appendChild(t); });
+        if (pick) {
+          var v = pick.value;
+          [].slice.call(pick.options).sort(function (a, b) { return cmp(a.text, b.text, a, b); }).forEach(function (o) { pick.appendChild(o); });
+          pick.value = v;
+        }
+        items.forEach(function (it) { it.setAttribute("aria-checked", it.getAttribute("data-sort") === mode ? "true" : "false"); });
+        var lab = sbtn.querySelector(".deck-sort-label"), cur = menu.querySelector('[aria-checked="true"]');
+        if (lab && cur) lab.textContent = cur.textContent;
+        try { localStorage.setItem("tb-deck-sort", mode); } catch (e) {}
+      };
+      var open = function (on) { menu.hidden = !on; sbtn.setAttribute("aria-expanded", on ? "true" : "false"); };
+      sbtn.addEventListener("click", function (e) { open(menu.hidden); if (!menu.hidden && !e.detail) (menu.querySelector('[aria-checked="true"]') || items[0]).focus(); });
+      items.forEach(function (it) { it.addEventListener("click", function () { order(it.getAttribute("data-sort")); open(false); sbtn.focus(); }); });
+      menu.addEventListener("keydown", function (e) {
+        var i = items.indexOf(document.activeElement);
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
+        else if (e.key === "Escape") { open(false); sbtn.focus(); }
+      });
+      document.addEventListener("click", function (e) { if (!menu.hidden && !(e.target.closest && e.target.closest(".deck-sort"))) open(false); });
+      var saved = null; try { saved = localStorage.getItem("tb-deck-sort"); } catch (e) {}
+      if (saved === "alpha") order("alpha");
+    }
   })();
+
+  /* long boards show their first 10 entries, the 11th greyed out under them, and a Show more button that
+     opens the whole board (and Show less, which closes it again); a sort keeps the cut at 10 */
+  var CUT = 9;   // entries shown before the greyed one
+  function curtail(card) {
+    if (!card || card._sliding) return;   // a running Show more / Show less slide owns the height
+    var rows = [].slice.call(card.querySelectorAll("tr.spec-row")), open = card.classList.contains("expanded");
+    rows.forEach(function (r, i) {   // rows 10 and 11 greyed; the board is cut through the middle of row 11
+      var peek = !open && i === CUT + 1, cut = !open && i > CUT + 1, d = r.nextElementSibling;
+      r.classList.toggle("peek", peek); r.classList.toggle("cut", cut);
+      if (d && d.classList.contains("deck-row")) d.classList.toggle("cut", peek || cut);
+    });
+    var b = card.querySelector(".show-more"), sc = card.querySelector(".table-scroll"), last = rows[CUT + 1];
+    if (sc) sc.style.maxHeight = "";
+    if (sc && last && !open && last.offsetHeight) {   // Show more sits on the line between rows 10 and 11
+      var r10 = rows[CUT];   // the board ends cleanly under row 10; Show more floats below it
+      sc.style.maxHeight = (last.offsetTop + 1) + "px";   // under row 10 and its details, when open
+      card.style.setProperty("--peek-h", last.offsetHeight + "px");
+    } else if (rows[CUT] && !open && rows[CUT].offsetHeight) card.style.setProperty("--peek-h", rows[CUT].offsetHeight * 2 + "px");
+    if (b) { b.hidden = rows.length <= CUT; b.textContent = open ? T("Show less", "收起") : T("Show more", "显示更多"); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+  }
+  function curtailAll() { document.querySelectorAll(".curtail").forEach(curtail); }
+  window.tbCurtailAll = curtailAll;
+  curtailAll();
+  window.addEventListener("resize", curtailAll);   // the greyed row's height (Show more floats on its middle)
+  window.addEventListener("hashchange", function () { setTimeout(curtailAll, 0); });   // a deck board was just shown
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".deck-banner")) setTimeout(curtailAll, 0); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".curtail .show-more");
+    if (!b) return;
+    var card = b.closest(".curtail"), sc = card.querySelector(".table-scroll");
+    if (card._slideEnd) card._slideEnd();   // a click during a slide finishes it at once, then starts the next
+    var opening = !card.classList.contains("expanded"), rows = card.querySelectorAll("tr.spec-row"), r10 = rows[CUT];
+    if (!sc || !r10 || !sc.offsetHeight) { card.classList.toggle("expanded"); curtail(card); markOverflow(); return; }
+    /* the board slides open and shut: the scroller's max-height runs between the cut under row 10 and the full
+       height; the hidden rows are in the table for the whole slide */
+    var from = sc.offsetHeight, to;
+    if (opening) { card.classList.add("expanded"); curtail(card); to = sc.scrollHeight + 2; }
+    else {
+      to = rows[CUT + 1] ? rows[CUT + 1].offsetTop + 1 : r10.offsetTop + r10.offsetHeight + 1;
+      b.textContent = T("Show more", "显示更多"); b.setAttribute("aria-expanded", "false");
+    }
+    card._sliding = true;
+    sc.style.maxHeight = from + "px"; sc.classList.add("sliding"); void sc.offsetHeight; sc.style.maxHeight = to + "px";
+    var timer = setTimeout(function () { card._slideEnd(); }, 330);
+    card._slideEnd = function () {
+      clearTimeout(timer); card._slideEnd = null; card._sliding = false;
+      sc.classList.remove("sliding");
+      if (!opening) card.classList.remove("expanded");
+      curtail(card); markOverflow();
+    };
+  });
+
+  /* Overall and deck boards: a click anywhere on a row (except its links and the chevron itself) opens its details */
+  document.addEventListener("click", function (e) {
+    var row = e.target.closest && e.target.closest("table.cells tr.spec-row");
+    if (!row || e.target.closest("a, button, .th-tip")) return;
+    if (e.detail < 2 && window.getSelection && String(window.getSelection())) return;   // a drag that selected text is not a click
+    var b = row.querySelector("button.deck-toggle");
+    if (b) b.click();
+  });
+
+  /* fast repeated clicks on a row toggle it each time; they must not select the text under the pointer instead */
+  document.addEventListener("mousedown", function (e) {
+    if (e.detail > 1 && e.target.closest && e.target.closest("table.cells tr.spec-row") && !e.target.closest("a")) e.preventDefault();
+  });
 
   /* specialist board: clicking a row's deck name opens the deck under it; rows open and close independently */
   document.addEventListener("click", function (e) {
@@ -383,10 +495,30 @@
     var row = document.getElementById(b.getAttribute("aria-controls"));
     if (!row) return;
     var open = b.getAttribute("aria-expanded") !== "true";
-    row.hidden = !open;
+    var clip = row.querySelector(".details-clip");
+    if (clip) {
+      /* the panel slides open and shut: the row stays in the table while its clip animates. Fast repeated clicks
+         only ever leave one pending hide per row and one cut-line loop per board. */
+      clearTimeout(row._t); row._t = 0;
+      var card = b.closest(".curtail");
+      if (card) {   // the collapsed board's cut line follows the moving panel, this board only
+        card._until = performance.now() + 320;
+        if (!card._raf) card._raf = requestAnimationFrame(function follow() {
+          curtail(card);
+          card._raf = performance.now() < card._until ? requestAnimationFrame(follow) : 0;
+        });
+      }
+      if (open) { if (row.hidden) { row.hidden = false; void clip.offsetHeight; } row.classList.add("shown"); }
+      else {
+        row.classList.remove("shown");
+        row._t = setTimeout(function () { row._t = 0; if (!row.classList.contains("shown")) { row.hidden = true; if (card) curtail(card); } }, 260);
+      }
+    } else { row.hidden = !open; row.classList.toggle("shown", open); }
     b.setAttribute("aria-expanded", open ? "true" : "false");
     b.closest("tr").classList.toggle("open", open);
     b.title = open ? T("Hide deck", "隐藏卡组") : T("Show deck", "显示卡组");
+    if (b.closest(".cells")) { b.setAttribute("aria-label", open ? T("Hide details", "隐藏详情") : T("Show details", "显示详情")); b.removeAttribute("title"); }
+    var cc = b.closest(".curtail"); if (cc) curtail(cc);   // the cut line moves with the open row
   });
 
   /* scale labels above the bars: as many as fit with at least 44 px between them, else just the two ends */

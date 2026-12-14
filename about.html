@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,43 +53,40 @@
 <main id="main">
 <div class="wrap narrow doc">
   <h1 class="page-title">About</h1>
-  <p>TowerBench is a fan-made leaderboard that ranks publicly released bots in one uniform environment: the <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> simulator. TowerBench runs every bot on the same engine, the same game data version and the same rules, and has them play each other head to head.</p>
+  <p>TowerBench is a fan-made leaderboard that ranks publicly released AI bots in the Clash Royale simulator <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, by making them play against each other.</p>
 
   <h2 id="faq">FAQ</h2>
 
   <dl class="faq">
-    <dt>Which models are included?</dt>
-    <dd>Every publicly released model we are aware of, with weights released on GitHub or Hugging Face. If we've missed one, or you want to submit yours, tell us on our <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord server</a> or by email (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</dd>
+    <dt>How does the rating compare to the game's ranked medals?</dt>
+    <dd>It doesn't: the rating has no meaning in the real game and only compares the bots on this leaderboard with each other.</dd>
 
-    <dt>What does the "!" next to a name mean?</dt>
-    <dd>The bot wasn't trained in crforge or on this game data version and plays through an adapter, so its rating may understate its real strength.</dd>
+    <dt>Does the rating reflect the bot's ability against humans?</dt>
+    <dd>Not necessarily: we do not make bots play against humans, only against other bots.</dd>
 
     <dt>How often is the leaderboard updated?</dt>
     <dd>We update the leaderboard manually, so there is no fixed schedule.</dd>
 
-    <dt>How does the rating compare to the game's ranked medals?</dt>
-    <dd>It doesn't: the rating has no meaning in the real game and only compares the bots on this leaderboard with each other.</dd>
-
-    <dt>Are these bots stronger than the best closed-source bots?</dt>
-    <dd>We don't know: closed-source bots aren't released, so we can't evaluate them.</dd>
-
-    <dt>What is the game environment?</dt>
-    <dd>It is <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, an independent, open-source, fan-made simulator, used as a frozen snapshot of one version of the game. Each leaderboard edition stays on that version; older editions are in the Archive.</dd>
-
-    <dt>Doesn't this violate Clash Royale's terms of service?</dt>
-    <dd>No: the bots only ever play in the simulator, never in the real game, and no game assets or files are distributed.</dd>
-
-    <dt>Is the code open?</dt>
-    <dd>Yes: the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a>, the simulator and every model on the leaderboard are open source.</dd>
+    <dt>Why can ratings reset?</dt>
+    <dd>A new engine version or deck pool starts a new leaderboard edition with its own calculation, so ratings can't be compared across editions; older editions are in the <a href="archive.html">Archive</a>.</dd>
 
     <dt>What if a bot is rated unfairly?</dt>
     <dd>If you think a bot is rated too high or too low, file a bug report on <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a>.</dd>
 
-    <dt>What is the difference between specialists and generalists?</dt>
-    <dd>A specialist always plays the same deck, while a generalist must play any deck from the pool, so each has its own leaderboard.</dd>
+    <dt>Are these bots stronger than the best closed-source bots?</dt>
+    <dd>We do not evaluate closed-source bots, so we have no comparison to report.</dd>
 
-    <dt>Why can ratings reset?</dt>
-    <dd>A new engine version or deck pool starts a new leaderboard, since ratings under different setups measure different things.</dd>
+    <dt>How do I download the models?</dt>
+    <dd>Click on a model's name. It will take you to GitHub or Hugging Face, where you can download the weights.</dd>
+
+    <dt>Can I use these bots in the game?</dt>
+    <dd>We will not provide any instructions for using these bots in the game, because it violates Supercell's <a href="https://supercell.com/en/terms-of-service/#1.-Using-the-Service" rel="noopener">Terms of Service</a>.</dd>
+
+    <dt>Doesn't this violate Clash Royale's terms of service?</dt>
+    <dd>No: the bots only ever play in the simulator, never in the real game.</dd>
+
+    <dt>Is the code open?</dt>
+    <dd>Yes: the <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">evaluation code</a> and the simulator are open source, and every model's weights are publicly released.</dd>
 
     <dt>Do you track visitors?</dt>
     <dd>We count visits with Cloudflare Web Analytics, which uses no cookies and stores no personal data.</dd>
@@ -99,7 +96,7 @@
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. <span class="fcp">This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell's Fan Content Policy</a>.</span></p></div>
 </footer>
-<script src="assets/app.js?v=d4af692a" defer></script>
+<script src="assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

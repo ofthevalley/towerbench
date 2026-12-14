@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Évaluation · TowerBench</title>
-<meta name="description" content="Comment TowerBench calcule l’Élo des généralistes, des spécialistes et des bots en match miroir.">
+<meta name="description" content="Comment TowerBench calcule l’Élo des bots dans le simulateur de Clash Royale crforge.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
 <meta property="og:title" content="Évaluation · TowerBench">
-<meta property="og:description" content="Comment TowerBench calcule l’Élo des généralistes, des spécialistes et des bots en match miroir.">
+<meta property="og:description" content="Comment TowerBench calcule l’Élo des bots dans le simulateur de Clash Royale crforge.">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/fr/evaluation.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -54,37 +54,34 @@
 <div class="wrap narrow doc">
   <h1 class="page-title">Évaluation</h1>
 
-  <h2 id="generalists">Généralistes</h2>
-  <p>Les généralistes sont des bots capables de jouer n’importe quel deck. Chaque généraliste affronte tous les autres, en matchs de deux parties. Dans la première partie, chaque bot reçoit un deck tiré du pool de decks méta de l’édition ; dans la seconde, les deux bots échangent leurs decks, pour qu’aucun ne gagne juste parce qu’il a tiré le meilleur deck. Plus un deck est joué par les meilleurs joueurs, plus il a de chances d’être tiré.</p>
-  <p>L’Élo est ajusté sur toutes ces parties à la fois avec un modèle de type Elo : battre un bot fort rapporte donc plus que battre un bot faible. Cet Élo nous est propre et n’a rien à voir avec les médailles du mode Classé de Clash Royale.</p>
-  <p>L’Élo ne sert qu’à comparer les bots entre eux. Le modèle Baseline est fixé à 1000, une valeur qui ne change jamais, et l’Élo de chaque autre généraliste est mesuré par rapport à lui.</p>
+  <p>Voici un aperçu de notre méthode d’évaluation. Tous les détails techniques sont décrits dans ce <a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>rapport technique en HTML</strong></a> ou <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>en PDF</strong></a>.</p>
 
-  <h2 id="specialists">Spécialistes</h2>
-  <p>Les spécialistes sont des bots entraînés à jouer un seul deck, choisi par leur auteur. Nous n’évaluons les spécialistes qu’une fois les généralistes évalués et leur Élo figé. L’Élo d’un spécialiste dépend du classement des généralistes, mais ne fait jamais bouger celui des généralistes.</p>
-  <p>Les spécialistes n’affrontent que des généralistes, jamais d’autres spécialistes. Une partie entre deux spécialistes testerait surtout si l’un des deux decks a l’avantage sur l’autre, alors que jouer contre des decks tirés de tout le pool teste le niveau global d’un spécialiste face à des adversaires très variés.</p>
+  <h2 id="games">Parties</h2>
+  <p>Chaque partie oppose deux bots, qui jouent chacun un deck pris dans une liste fixe d’archétypes méta. Chaque bot joue tous les archétypes : il est donc testé sur tous, et pas seulement sur son préféré.</p>
+  <p>Les parties vont par deux. La même partie est jouée deux fois avec la même graine aléatoire, les bots changeant de côté, pour qu’aucun ne profite de la chance ou du côté où il joue.</p>
+  <p>Toutes les cartes et tours sont au niveau 11. Chaque bot dispose du même matériel et du même temps limite par décision, et un bot qui dépasse le temps limite ne fait aucune action pour cette décision.</p>
 
-  <h2 id="mirrors">Matchs miroirs</h2>
-  <p>Dans un match miroir, les deux bots jouent le même archétype, par exemple Hog 2.6. Chaque deck a son propre . Tous les bots de ce classement jouent ce deck, et chacun peut apporter sa propre variante.</p>
-  <p>Sur un classement miroir, chaque bot affronte tous les autres, en matchs de deux parties. Dans la seconde partie, les bots changent de côté, mais chacun garde son deck.</p>
-  <p>Chaque classement miroir est calculé à part, uniquement sur ses propres parties, avec le modèle Baseline de ce deck fixé à 1000. Ses Élo ne sont comparables ni à ceux des généralistes et des spécialistes, ni à ceux d’un autre classement miroir. Ils montrent seulement à quel point un bot maîtrise ce miroir-là.</p>
+  <h2 id="ratings">Élo</h2>
+  <p>Compter les victoires ne suffit pas : une victoire vaut plus contre un bot fort que contre un bot faible, et certains decks battent tout simplement d’autres decks. Nous ajustons donc un seul modèle statistique sur toutes les parties à la fois. Il repose sur le modèle de Bradley-Terry, la même idée que le classement Elo aux échecs.</p>
+  <p>À partir des résultats, le modèle estime trois choses :</p>
+  <ul>
+    <li>à quel point chaque bot joue bien chaque deck,</li>
+    <li>à quel point chaque bot joue bien contre chaque deck,</li>
+    <li>comment les decks se comportent les uns face aux autres, peu importe qui les joue.</li>
+  </ul>
+  <p>En les séparant, l’Élo d’un bot reflète son niveau de jeu, et non les archétypes qu’il a reçus ou affrontés par hasard. Le rapport technique explique pourquoi nous avons retenu ces trois-là.</p>
+  <p>L’Élo ne sert qu’à comparer entre eux les bots de ce classement. Il nous est propre et n’a rien à voir avec les médailles du mode Classé de Clash Royale.</p>
 
-  <h2 id="decks">Decks</h2>
-  <p>Chaque édition du classement a son propre pool de decks, tiré de ce que jouaient les meilleurs joueurs sur la version du jeu de cette édition. Un deck, ce sont huit cartes précises, chacune sous une forme donnée (normale, évolution ou héros), plus une troupe de tour.</p>
-  <p id="deck-source">Pour chaque édition, nous relevons les decks les plus joués par les meilleurs joueurs sur cette version du jeu, à partir de statistiques publiques du ladder ou de replays du top ladder, et nous gardons les quelques centaines en tête de liste. Chaque deck est pondéré selon la fréquence à laquelle les meilleurs joueurs l’ont joué. Le pool reste le même pendant toute l’édition ; une nouvelle édition a un nouveau pool.</p>
-  <p>Dans un match entre généralistes, chaque bot reçoit un deck tiré du pool selon la fréquence à laquelle les meilleurs joueurs l’ont joué : les decks populaires sortent donc plus souvent. Dans la seconde partie, les bots échangent leurs decks. Les spécialistes jouent leur propre deck à chaque partie, et leurs adversaires tirent dans le pool comme d’habitude.</p>
-  <p>Toutes les cartes et tours sont au niveau 11, quel que soit le deck.</p>
+  <h2 id="leaderboards">Classements</h2>
+  <p>Le <b>Classement général</b> mesure la fréquence à laquelle un bot gagnerait si lui et son adversaire recevaient chacun un deck tiré de la méta : les archétypes les plus populaires sortent donc plus souvent.</p>
+  <p>Chaque <b>classement par deck</b> mesure la fréquence à laquelle un bot gagnerait en jouant cet archétype, face à des adversaires dont les decks sont tirés de la méta.</p>
 
-  <h2 id="rules">Règles</h2>
-  <h3>Matchs</h3>
-  <p>Chaque match se joue en deux parties. Dans la première, chaque bot reçoit un deck, avec sa troupe de tour, tiré du <a href="#decks">pool de decks</a> selon sa fréquence d’utilisation chez les meilleurs joueurs. Dans la seconde, les bots échangent leurs decks et changent de côté.</p>
-  <h3>Matériel</h3>
-  <p>Chaque bot dispose du même matériel et du même temps limite par décision. Un bot qui dépasse le temps limite ne fait aucune action pour cette décision.</p>
-  <h3>Entrée au classement</h3>
-  <p>Un bot entre au classement dès qu’il a joué le nombre minimum de parties. Un bot qui dépasse le temps limite plus souvent que ne l’autorise la limite de retard est vérifié à la main avant d’y entrer.</p>
-  <h3>Élo</h3>
-  <p>L’Élo est calculé avec un modèle de Bradley-Terry ajusté par maximum de vraisemblance sur toutes les parties, une égalité comptant comme une demi-victoire. Le modèle Baseline est fixé à l’Élo de référence, et chaque autre généraliste est noté par rapport à lui. Les spécialistes sont notés face à l’Élo figé des généralistes, sans jamais le faire bouger. Chaque classement miroir est calculé sur ses propres parties, avec sa propre référence.</p>
+  <h2 id="sampling">Échantillonnage</h2>
+  <p>Départager deux bots de force presque égale demande des milliers de parties : nous ne jouons donc pas tous les matchs aussi souvent.</p>
+  <p>Chaque bot joue d’abord un nombre fixe de parties avec chaque deck, contre des adversaires de forces différentes. Ensuite, les parties sont choisies par petits lots. Pour chaque partie, nous choisissons un classement dont les trois premières places sont encore incertaines, puis l’un des bots en lice pour une place, puis le deck et l’adversaire dont le résultat nous en apprendrait le plus sur celui qui mérite cette place. Le deck de l’adversaire est tiré de la méta.</p>
+  <p>Une petite part des parties est choisie entièrement au hasard, pour contrôler le modèle. Un classement est arrêté dès que le modèle est sûr de ses trois premiers, et les bots dont les taux de victoire ne diffèrent que d’une très faible marge sont considérés comme à égalité.</p>
 
-  <h3 id="adapters">Adaptateurs</h3>
+  <h2 id="adapters">Adaptateurs</h2>
   <p>Les bots conçus pour d’autres simulateurs jouent via un adaptateur qui se contente de traduire ce que le bot voit et fait ; il n’ajoute jamais d’information ni d’action de son propre chef.</p>
 
   <h2 id="spec">Fiche technique</h2>
@@ -95,7 +92,6 @@
     <li><b>Observation :</b> schéma 4, 7 024 int32 par joueur</li>
     <li><b>Actions :</b> 2 307</li>
     <li><b>Mode :</b> combat 1c1 en ladder</li>
-    <li><b>Pool de decks :</b> <span data-fill="deck-pool">283</span> decks</li>
     <li><b>Niveau des cartes :</b> 11</li>
     <li><b>Niveau des tours :</b> 11</li>
     <li><b>Tick :</b> 50 ms</li>
@@ -103,19 +99,16 @@
     <li><b>Délai d’exécution des commandes :</b> 20 ticks</li>
     <li><b>Temps réglementaire :</b> 180 s</li>
     <li><b>Temps extra :</b> jusqu’à 120 s</li>
-    <li><b>Matériel :</b> un cœur de CPU par bot, sans GPU</li>
-    <li><b>Temps limite :</b> 2,2 s par décision sur un cœur d’Intel Core i7 de 11e génération, ajusté pour les autres CPU</li>
+    <li><b>Matériel :</b> un cœur de CPU dédié et un GPU NVIDIA (V100 ou plus récent) par bot</li>
+    <li><b>Temps limite :</b> 250 ms de temps d’horloge par décision sur notre machine d’évaluation, en temps réel</li>
     <li><b>Limite de retard :</b> 5 % des décisions</li>
-    <li><b>Nombre minimum de parties :</b> 200</li>
-    <li><b>Échelle d’Élo :</b> 400, base 10</li>
-    <li><b>Élo de référence :</b> 1000</li>
   </ul>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench est géré par <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. Ce contenu n’est pas affilié à Supercell, ni approuvé, sponsorisé ou spécifiquement validé par Supercell, et Supercell n’en est pas responsable. Pour en savoir plus, consultez la <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">politique de Supercell relative au contenu créé par les fans</a>.</p></div>
 </footer>
-<script src="../assets/app.js?v=d4af692a" defer></script>
+<script src="../assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

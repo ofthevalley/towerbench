@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -53,43 +53,40 @@
 <main id="main">
 <div class="wrap narrow doc">
   <h1 class="page-title">关于</h1>
-  <p>TowerBench 是一个由玩家搭建的排行榜，让公开发布的对战 AI 在同一个环境中比拼排名。这个环境就是 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 模拟器：所有 AI 使用相同的引擎、游戏数据版本和规则，两两对战。</p>
+  <p>TowerBench 是一个由玩家搭建的排行榜，让皇室战争模拟器 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 中公开发布的对战 AI 相互对战，以此排名。</p>
 
   <h2 id="faq">常见问题</h2>
 
   <dl class="faq">
-    <dt>收录哪些模型？</dt>
-    <dd>我们会收录所有已知的、在 GitHub 或 Hugging Face 上公开权重的模型。如果有遗漏，或者你想提交自己的模型，请在我们的 <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord 服务器</a>或通过邮件（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）告诉我们。</dd>
+    <dt>评分和游戏里的天梯奖牌数怎么换算？</dt>
+    <dd>无法换算。评分在正式游戏中没有意义，只用于比较榜上的 AI。</dd>
 
-    <dt>名字旁边的“!”是什么意思？</dt>
-    <dd>该 AI 并非在 crforge 或当前游戏数据版本上训练，需要通过适配器运行，因此评分可能低于其实际水平。</dd>
+    <dt>评分能反映 AI 对战人类的水平吗？</dt>
+    <dd>不一定：我们不安排 AI 与人类对战，只让 AI 之间对战。</dd>
 
     <dt>排行榜多久更新一次？</dt>
     <dd>排行榜由我们手动更新，没有固定的更新时间。</dd>
 
-    <dt>评分和游戏里的天梯奖牌数怎么换算？</dt>
-    <dd>无法换算。评分在正式游戏中没有意义，只用于比较榜上的 AI。</dd>
-
-    <dt>这些 AI 比最强的闭源 AI 强吗？</dt>
-    <dd>我们不知道：闭源 AI 没有公开发布，我们无法评测它们。</dd>
-
-    <dt>游戏环境是什么？</dt>
-    <dd>是 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>，一个独立、开源、由玩家制作的模拟器。我们用的是它在一个游戏数据版本（16.635.8）上的固定快照。</dd>
-
-    <dt>这样做不违反皇室战争的服务条款吗？</dt>
-    <dd>不违反：这些 AI 只在模拟器中对战，从不进入正式游戏，我们也不分发任何游戏素材或文件。</dd>
-
-    <dt>代码开源吗？</dt>
-    <dd>开源。<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">评测代码</a>、模拟器和榜上的所有模型都是开源的。</dd>
+    <dt>评分为什么会重置？</dt>
+    <dd>引擎版本或卡组池一旦更换，就会开设新一期排行榜并单独计算，因此不同期的评分无法比较；往期排行榜见<a href="archive.html">存档</a>。</dd>
 
     <dt>觉得某个 AI 的评分不公平怎么办？</dt>
     <dd>如果你认为某个 AI 的评分偏高或偏低，请在 <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a> 上提交 bug 报告。</dd>
 
-    <dt>专精 AI 和通用 AI 有什么区别？</dt>
-    <dd>专精 AI 始终使用同一套卡组，而通用 AI 要能打卡组池中的任意一套，因此两者各有自己的排行榜。</dd>
+    <dt>这些 AI 比最强的闭源 AI 强吗？</dt>
+    <dd>我们不评测闭源 AI，因此没有可以给出的比较结果。</dd>
 
-    <dt>评分为什么会重置？</dt>
-    <dd>一旦更换引擎版本或卡组池，就会开设新榜，因为不同设置下的评分无法直接比较。</dd>
+    <dt>如何下载这些模型？</dt>
+    <dd>点击模型名称即可前往 GitHub 或 Hugging Face 下载权重。</dd>
+
+    <dt>我可以在游戏中使用这些 AI 吗？</dt>
+    <dd>我们不会提供在游戏中使用这些 AI 的任何指导，因为这违反 Supercell 的<a href="https://supercell.com/en/terms-of-service/#1.-Using-the-Service" rel="noopener">服务条款</a>。</dd>
+
+    <dt>这样做不违反皇室战争的服务条款吗？</dt>
+    <dd>不违反：这些 AI 只在模拟器中对战，从不进入正式游戏。</dd>
+
+    <dt>代码开源吗？</dt>
+    <dd>开源。<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">评测代码</a>和模拟器都是开源的，所有模型的权重也都已公开。</dd>
 
     <dt>你们会追踪访客吗？</dt>
     <dd>我们用 Cloudflare Web Analytics 统计访问量，它不使用 Cookie，也不存储任何个人数据。</dd>
@@ -99,7 +96,7 @@
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营。本内容与 Supercell 无关，未经 Supercell 认可、赞助或特别批准，Supercell 对此不承担任何责任。详情请参阅 <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell 粉丝内容政策</a>。</p></div>
 </footer>
-<script src="../assets/app.js?v=d4af692a" defer></script>
+<script src="../assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

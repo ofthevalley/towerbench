@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -53,43 +53,40 @@
 <main id="main">
 <div class="wrap narrow doc">
   <h1 class="page-title">概要</h1>
-  <p>TowerBench は、公開されているボットを <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> シミュレーターという共通の環境でランク付けする、ファンメイドのランキングです。すべてのボットを同じエンジン、同じゲームデータバージョン、同じルールで動かし、ボット同士で直接対戦させています。</p>
+  <p>TowerBench は、Clash Royale のシミュレーター <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 上で、公開されている AI ボット同士を対戦させてランク付けする、ファンメイドのランキングです。</p>
 
   <h2 id="faq">よくある質問</h2>
 
   <dl class="faq">
-    <dt>どのモデルが掲載されていますか？</dt>
-    <dd>GitHub または Hugging Face で重みが公開されているモデルのうち、私たちが把握しているものはすべて掲載しています。漏れているモデルがある場合や、自分のモデルを登録したい場合は、<a href="https://discord.gg/BrkqUmnV3x" rel="noopener">Discord サーバー</a>またはメール（<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>）でお知らせください。</dd>
+    <dt>レートはゲーム内のランク戦のメダルと比べられますか？</dt>
+    <dd>いいえ、このレートは実際のゲームとは無関係で、このランキングに載っているボット同士を比べるためだけのものです。</dd>
 
-    <dt>名前の横の「!」は何ですか？</dt>
-    <dd>crforge 以外の環境や別のゲームデータバージョンで学習され、アダプター経由で対戦しているボットに付く印で、レートが本来の実力より低く出ている可能性があります。</dd>
+    <dt>レートは人間相手の強さを表していますか？</dt>
+    <dd>必ずしもそうではありません。ボットは人間とは対戦させておらず、ほかのボットとだけ対戦させています。</dd>
 
     <dt>ランキングはどのくらいの頻度で更新されますか？</dt>
     <dd>手動で更新しているため、決まったスケジュールはありません。</dd>
 
-    <dt>レートはゲーム内のランク戦のメダルと比べられますか？</dt>
-    <dd>いいえ、このレートは実際のゲームとは無関係で、このランキングに載っているボット同士を比べるためだけのものです。</dd>
-
-    <dt>これらのボットは、最強クラスの非公開ボットより強いですか？</dt>
-    <dd>非公開のボットは評価できないため、わかりません。</dd>
-
-    <dt>対戦環境は何ですか？</dt>
-    <dd>独立したオープンソースのファンメイドのシミュレーター <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> を、ゲームの特定のバージョンに固定して使っています。過去のシーズンのランキングはアーカイブで見られます。</dd>
-
-    <dt>Clash Royale の利用規約に違反しませんか？</dt>
-    <dd>違反しません。ボットが対戦するのはシミュレーター内だけで実際のゲームでは一切プレイせず、ゲームのアセットやファイルも配布していません。</dd>
-
-    <dt>コードは公開されていますか？</dt>
-    <dd>はい、<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">評価コード</a>、シミュレーター、ランキングに載っているすべてのモデルがオープンソースです。</dd>
+    <dt>レートがリセットされるのはなぜですか？</dt>
+    <dd>エンジンのバージョンやデッキプールが変わると、独自に計算される新しいシーズンのランキングになるため、シーズンをまたいでレートを比較することはできません。過去のシーズンのランキングは<a href="archive.html">アーカイブ</a>で見られます。</dd>
 
     <dt>レートが不当だと思ったら？</dt>
     <dd>レートが高すぎる、または低すぎると思うボットがあれば、<a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a> でバグ報告をお願いします。</dd>
 
-    <dt>スペシャリストとジェネラリストの違いは何ですか？</dt>
-    <dd>スペシャリストは常に同じデッキを使い、ジェネラリストはプール内のどのデッキでも使いこなす必要があるため、ランキングを分けています。</dd>
+    <dt>これらのボットは、最強クラスの非公開ボットより強いですか？</dt>
+    <dd>非公開のボットは評価していないため、お伝えできる比較結果はありません。</dd>
 
-    <dt>レートがリセットされるのはなぜですか？</dt>
-    <dd>条件が違うとレートが測るものも変わるため、エンジンのバージョンやデッキプールが変わると新しいランキングになります。</dd>
+    <dt>モデルをダウンロードするには？</dt>
+    <dd>モデル名をクリックすると GitHub または Hugging Face のページが開き、重みをダウンロードできます。</dd>
+
+    <dt>このボットを実際のゲームで使えますか？</dt>
+    <dd>Supercell の<a href="https://supercell.com/en/terms-of-service/#1.-Using-the-Service" rel="noopener">利用規約</a>に違反するため、ゲーム内でボットを使う方法は一切案内しません。</dd>
+
+    <dt>Clash Royale の利用規約に違反しませんか？</dt>
+    <dd>違反しません。ボットが対戦するのはシミュレーター内だけで、実際のゲームでは一切プレイしません。</dd>
+
+    <dt>コードは公開されていますか？</dt>
+    <dd>はい、<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">評価コード</a>とシミュレーターはオープンソースで、すべてのモデルの重みが公開されています。</dd>
 
     <dt>アクセス解析をしていますか？</dt>
     <dd>Cloudflare Web Analytics で訪問数を数えていますが、Cookie は使わず、個人データも保存しません。</dd>
@@ -99,7 +96,7 @@
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench は <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> が運営しています。このコンテンツは Supercell とは無関係であり、Supercell による承認、後援、特別な許可を受けたものではありません。Supercell はこのコンテンツについて一切の責任を負いません。詳しくは <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell ファンコンテンツポリシー</a>をご覧ください。</p></div>
 </footer>
-<script src="../assets/app.js?v=d4af692a" defer></script>
+<script src="../assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

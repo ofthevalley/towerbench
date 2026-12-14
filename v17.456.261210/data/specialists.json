@@ -1,0 +1,1326 @@
+{
+ "updated": "2026-12-11",
+ "frozen_board": "v17.456.261210 generalist board, linked to v16.635.8 (shared models -50 on average)",
+ "entries": [
+  {
+   "id": "spec-golemsmash-bridgespam",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-3",
+   "archetype": "Bridge Spam",
+   "subarchetype": null,
+   "deck": [
+    "Battle Ram (Evo)",
+    "Lumberjack (Evo)",
+    "Bowler (Hero)",
+    "Arrows",
+    "Bandit",
+    "Giant Skeleton",
+    "Zappies",
+    "Mother Witch"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1607,
+   "ci": [
+    1568,
+    1651
+   ],
+   "games": 596,
+   "wins": 521,
+   "draws": 2,
+   "losses": 73,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Bridge Spam",
+   "group": "Bridge Spam"
+  },
+  {
+   "id": "spec-golemsmash-giant",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-13",
+   "archetype": "Giant Graveyard",
+   "subarchetype": null,
+   "deck": [
+    "Giant Snowball (Evo)",
+    "Witch (Evo)",
+    "Bowler (Hero)",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Zappies",
+    "Guards"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1569,
+   "ci": [
+    1524,
+    1623
+   ],
+   "games": 596,
+   "wins": 509,
+   "draws": 0,
+   "losses": 87,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Graveyard",
+   "group": "Giant Graveyard"
+  },
+  {
+   "id": "spec-golemsmash-v2",
+   "name": "GolemSmash v2",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": false,
+   "released": "2026-12-11",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "golem-golemsmash",
+   "archetype": "Golem",
+   "subarchetype": null,
+   "deck": [
+    "Elite Barbarians (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Bomber",
+    "Fireball",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1568,
+   "ci": [
+    1537,
+    1598
+   ],
+   "games": 1196,
+   "wins": 1019,
+   "draws": 0,
+   "losses": 177,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash v2",
+   "archetype_short": "Golem",
+   "group": "Golem"
+  },
+  {
+   "id": "spec-golemsmash-v2-giant",
+   "name": "GolemSmash v2",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": false,
+   "released": "2026-12-11",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-13",
+   "archetype": "Giant Graveyard",
+   "subarchetype": null,
+   "deck": [
+    "Giant Snowball (Evo)",
+    "Witch (Evo)",
+    "Bowler (Hero)",
+    "Arrows",
+    "Giant",
+    "Graveyard",
+    "Zappies",
+    "Guards"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1560,
+   "ci": [
+    1523,
+    1602
+   ],
+   "games": 594,
+   "wins": 503,
+   "draws": 0,
+   "losses": 91,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash v2",
+   "archetype_short": "Graveyard",
+   "group": "Giant Graveyard"
+  },
+  {
+   "id": "spec-golemsmash-royalhogs-aq",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-1",
+   "archetype": "Royal Hogs",
+   "subarchetype": null,
+   "deck": [
+    "Archer Queen (Evo)",
+    "Royal Hogs (Evo)",
+    "Cannon",
+    "Earthquake",
+    "Ice Spirit",
+    "The Log",
+    "Royal Delivery",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1553,
+   "ci": [
+    1507,
+    1594
+   ],
+   "games": 596,
+   "wins": 502,
+   "draws": 0,
+   "losses": 94,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Royal Hogs",
+   "group": "Royal Hogs"
+  },
+  {
+   "id": "spec-golemsmash",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "golem-golemsmash",
+   "archetype": "Golem",
+   "subarchetype": null,
+   "deck": [
+    "Elite Barbarians (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Bomber",
+    "Fireball",
+    "Golem",
+    "Night Witch",
+    "Phoenix"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1549,
+   "ci": [
+    1518,
+    1583
+   ],
+   "games": 1196,
+   "wins": 1004,
+   "draws": 0,
+   "losses": 192,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Golem",
+   "group": "Golem"
+  },
+  {
+   "id": "spec-golemsmash-v2-egiant-ronin",
+   "name": "GolemSmash v2",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": false,
+   "released": "2026-12-11",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "egiant-golemsmash-v2-ronin",
+   "archetype": "Electro Giant",
+   "subarchetype": null,
+   "deck": [
+    "Electro Giant (Evo)",
+    "Bowler (Hero)",
+    "Baby Dragon (Evo)",
+    "Phoenix",
+    "Tornado",
+    "Lightning",
+    "Ronin",
+    "Bomber"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1538,
+   "ci": [
+    1494,
+    1578
+   ],
+   "games": 596,
+   "wins": 497,
+   "draws": 0,
+   "losses": 99,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash v2",
+   "archetype_short": "E-Giant",
+   "group": "Electro Giant"
+  },
+  {
+   "id": "spec-golemsmash-ggsparky",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-68",
+   "archetype": "Goblin Giant Sparky",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Giant (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1533,
+   "ci": [
+    1496,
+    1571
+   ],
+   "games": 596,
+   "wins": 494,
+   "draws": 0,
+   "losses": 102,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "GG Sparky",
+   "group": "Goblin Giant Sparky"
+  },
+  {
+   "id": "spec-golemsmash-v2-ggsparky",
+   "name": "GolemSmash v2",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": false,
+   "released": "2026-12-11",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-68",
+   "archetype": "Goblin Giant",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Giant (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1528,
+   "ci": [
+    1490,
+    1566
+   ],
+   "games": 596,
+   "wins": 492,
+   "draws": 0,
+   "losses": 104,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash v2",
+   "archetype_short": "GG Sparky",
+   "group": "Goblin Giant"
+  },
+  {
+   "id": "spec-golemsmash-egiant",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-29",
+   "archetype": "Electro Giant",
+   "subarchetype": null,
+   "deck": [
+    "Baby Dragon (Evo)",
+    "Electro Giant (Evo)",
+    "Bowler (Hero)",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Lightning",
+    "Tornado",
+    "Mother Witch"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1521,
+   "ci": [
+    1473,
+    1570
+   ],
+   "games": 596,
+   "wins": 490,
+   "draws": 0,
+   "losses": 106,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "E-Giant",
+   "group": "Electro Giant"
+  },
+  {
+   "id": "spec-golemsmash-logbait",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-5",
+   "archetype": "Log Bait (Goblin Barrel)",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Barrel (Evo)",
+    "Princess (Evo)",
+    "Knight (Hero)",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Inferno Tower",
+    "The Log",
+    "Rocket"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1454,
+   "ci": [
+    1417,
+    1487
+   ],
+   "games": 593,
+   "wins": 455,
+   "draws": 0,
+   "losses": 138,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Log Bait",
+   "group": "Log Bait (Goblin Barrel)"
+  },
+  {
+   "id": "spec-crrl-graveyard-p7",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-7",
+   "archetype": "Graveyard",
+   "subarchetype": null,
+   "deck": [
+    "Furnace (Evo)",
+    "Knight (Evo)",
+    "Ice Wizard (Hero)",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1418,
+   "ci": [
+    1381,
+    1461
+   ],
+   "games": 590,
+   "wins": 434,
+   "draws": 0,
+   "losses": 156,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Graveyard",
+   "group": "Graveyard"
+  },
+  {
+   "id": "spec-crrl-graveyard",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "splashyard-poison-tornado",
+   "archetype": "Graveyard",
+   "subarchetype": "Splashyard",
+   "deck": [
+    "Baby Dragon (Evo)",
+    "Knight (Evo)",
+    "Tombstone (Hero)",
+    "Ice Wizard",
+    "Graveyard",
+    "Poison",
+    "Tornado",
+    "Barbarian Barrel"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1401,
+   "ci": [
+    1379,
+    1429
+   ],
+   "games": 1188,
+   "wins": 856,
+   "draws": 0,
+   "losses": 332,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Splashyard",
+   "group": "Graveyard"
+  },
+  {
+   "id": "spec-crrl-bridgespam",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-3",
+   "archetype": "Bridge Spam (Battle Ram / Giant Skeleton)",
+   "subarchetype": null,
+   "deck": [
+    "Battle Ram (Evo)",
+    "Lumberjack (Evo)",
+    "Bowler (Hero)",
+    "Arrows",
+    "Bandit",
+    "Giant Skeleton",
+    "Zappies",
+    "Mother Witch"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1398,
+   "ci": [
+    1368,
+    1437
+   ],
+   "games": 589,
+   "wins": 422,
+   "draws": 0,
+   "losses": 167,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Bridge Spam",
+   "group": "Bridge Spam (Battle Ram / Giant Skeleton)"
+  },
+  {
+   "id": "spec-golemsmash-hog26",
+   "name": "GolemSmash",
+   "url": "https://huggingface.co/willyy5/GolemSmash",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-09",
+   "author": {
+    "name": "willyy5",
+    "url": "https://huggingface.co/willyy5"
+   },
+   "deck_name": "v17s90-pool-4",
+   "archetype": "Hog Rider",
+   "subarchetype": null,
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1354,
+   "ci": [
+    1322,
+    1382
+   ],
+   "games": 588,
+   "wins": 396,
+   "draws": 0,
+   "losses": 192,
+   "late_share": null,
+   "provisional": false,
+   "model": "GolemSmash",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog Rider"
+  },
+  {
+   "id": "spec-crrl-ggsparky",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-68",
+   "archetype": "Goblin Giant",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Giant (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1322,
+   "ci": [
+    1292,
+    1353
+   ],
+   "games": 592,
+   "wins": 377,
+   "draws": 1,
+   "losses": 214,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "GG Sparky",
+   "group": "Goblin Giant"
+  },
+  {
+   "id": "spec-sfnet-ggsparky",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-68",
+   "archetype": "Goblin Giant Sparky",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Giant (Evo)",
+    "Zap (Evo)",
+    "Mini P.E.K.K.A (Hero)",
+    "Dark Prince",
+    "Electro Wizard",
+    "Heal Spirit",
+    "Rage",
+    "Sparky"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1267,
+   "ci": [
+    1245,
+    1286
+   ],
+   "games": 1188,
+   "wins": 691,
+   "draws": 0,
+   "losses": 497,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "GG Sparky",
+   "group": "Goblin Giant Sparky"
+  },
+  {
+   "id": "spec-rf-mgiant-v3634",
+   "name": "RoyaleFish Minion Giant v3634",
+   "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-26",
+   "author": {
+    "name": "Sen_normal",
+    "url": "https://github.com/fabiospalla9-tech"
+   },
+   "deck_name": "minion-giant-bats-lightning",
+   "archetype": "Minion Giant",
+   "subarchetype": null,
+   "deck": [
+    "Bats (Evo)",
+    "Cannon (Evo)",
+    "Ice Wizard (Hero)",
+    "Barbarian Barrel",
+    "Knight",
+    "Lightning",
+    "Minion Giant",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1258,
+   "ci": [
+    1225,
+    1287
+   ],
+   "games": 590,
+   "wins": 342,
+   "draws": 0,
+   "losses": 248,
+   "late_share": null,
+   "provisional": false,
+   "model": "RoyaleFish v3634",
+   "archetype_short": "Minion Giant",
+   "group": "Minion Giant"
+  },
+  {
+   "id": "spec-crrl-logbait",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-5",
+   "archetype": "Log Bait (Goblin Barrel)",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Barrel (Evo)",
+    "Princess (Evo)",
+    "Knight (Hero)",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Inferno Tower",
+    "The Log",
+    "Rocket"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1258,
+   "ci": [
+    1222,
+    1290
+   ],
+   "games": 585,
+   "wins": 330,
+   "draws": 0,
+   "losses": 255,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Log Bait",
+   "group": "Log Bait (Goblin Barrel)"
+  },
+  {
+   "id": "spec-crrl-pekka",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-2",
+   "archetype": "Royal Hogs",
+   "subarchetype": null,
+   "deck": [
+    "Archer Queen (Evo)",
+    "Royal Hogs (Evo)",
+    "Barbarian Barrel",
+    "Electro Spirit",
+    "Fireball",
+    "Goblin Hut",
+    "Knight",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1236,
+   "ci": [
+    1200,
+    1269
+   ],
+   "games": 588,
+   "wins": 316,
+   "draws": 0,
+   "losses": 272,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Royal Hogs",
+   "group": "Royal Hogs"
+  },
+  {
+   "id": "spec-crrl-hog-eq",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-11",
+   "archetype": "Hog Rider",
+   "subarchetype": null,
+   "deck": [
+    "Firecracker (Evo)",
+    "Tesla (Evo)",
+    "Barbarian Barrel",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1198,
+   "ci": [
+    1168,
+    1225
+   ],
+   "games": 584,
+   "wins": 285,
+   "draws": 0,
+   "losses": 299,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Hog EQ",
+   "group": "Hog Rider"
+  },
+  {
+   "id": "spec-buttercup-gskel",
+   "name": "Buttercup",
+   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+   "credit": "Buttercup by B)",
+   "adapted": true,
+   "released": "2026-12-05",
+   "author": {
+    "name": "B)",
+    "url": "https://huggingface.co/beeahk"
+   },
+   "deck_name": "giant-skeleton-ram-witch",
+   "archetype": "Giant Skeleton",
+   "subarchetype": "Ram Giant Skeleton",
+   "deck": [
+    "Battle Ram (Evo)",
+    "Elite Barbarians (Evo)",
+    "Wizard (Hero)",
+    "Barbarian Barrel",
+    "Giant Skeleton",
+    "Mother Witch",
+    "Vines",
+    "Zappies"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1183,
+   "ci": [
+    1154,
+    1212
+   ],
+   "games": 595,
+   "wins": 289,
+   "draws": 0,
+   "losses": 306,
+   "late_share": null,
+   "provisional": false,
+   "model": "Buttercup",
+   "archetype_short": "Bridge Spam",
+   "group": "Bridge Spam"
+  },
+  {
+   "id": "spec-crrl-xbow",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-9",
+   "archetype": "X-Bow",
+   "subarchetype": null,
+   "deck": [
+    "Archers (Evo)",
+    "Tesla (Evo)",
+    "Knight (Hero)",
+    "Electro Spirit",
+    "Fireball",
+    "The Log",
+    "Skeletons",
+    "X-Bow"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1165,
+   "ci": [
+    1131,
+    1193
+   ],
+   "games": 590,
+   "wins": 265,
+   "draws": 0,
+   "losses": 325,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "3.0 X-Bow",
+   "group": "X-Bow"
+  },
+  {
+   "id": "spec-lightprobe-v7",
+   "name": "Light Probe v7",
+   "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-12-07",
+   "author": {
+    "name": "axiomgitt",
+    "url": "https://github.com/axiomgitt"
+   },
+   "deck_name": "graveyard-furnace-hut",
+   "archetype": "Graveyard",
+   "subarchetype": "GY Poison",
+   "deck": [
+    "Furnace (Evo)",
+    "Knight (Evo)",
+    "Ice Wizard (Hero)",
+    "Barbarian Barrel",
+    "Goblin Hut",
+    "Graveyard",
+    "Poison",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1137,
+   "ci": [
+    1106,
+    1164
+   ],
+   "games": 592,
+   "wins": 233,
+   "draws": 22,
+   "losses": 337,
+   "late_share": 6e-05,
+   "provisional": false,
+   "model": "Light Probe v7",
+   "archetype_short": "GY Poison",
+   "group": "Graveyard"
+  },
+  {
+   "id": "spec-crrl-hog26",
+   "name": "cr-rl PPO 724M",
+   "url": "https://github.com/Superbaaaaber/cr-rl-public",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-10-31",
+   "author": {
+    "name": "Superbaaaaber",
+    "url": "https://github.com/Superbaaaaber"
+   },
+   "deck_name": "v17s90-pool-4",
+   "archetype": "Hog Rider",
+   "subarchetype": null,
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1125,
+   "ci": [
+    1098,
+    1156
+   ],
+   "games": 592,
+   "wins": 235,
+   "draws": 0,
+   "losses": 357,
+   "late_share": null,
+   "provisional": false,
+   "model": "cr-rl PPO",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog Rider"
+  },
+  {
+   "id": "spec-sfnet-logbait",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-5",
+   "archetype": "Log Bait",
+   "subarchetype": null,
+   "deck": [
+    "Goblin Barrel (Evo)",
+    "Princess (Evo)",
+    "Knight (Hero)",
+    "Goblin Gang",
+    "Ice Spirit",
+    "Inferno Tower",
+    "The Log",
+    "Rocket"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1124,
+   "ci": [
+    1093,
+    1154
+   ],
+   "games": 579,
+   "wins": 238,
+   "draws": 0,
+   "losses": 341,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "Log Bait",
+   "group": "Log Bait"
+  },
+  {
+   "id": "spec-sfnet-royalhogs-eq",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-6",
+   "archetype": "Royal Hogs",
+   "subarchetype": null,
+   "deck": [
+    "Cannon (Evo)",
+    "Royal Hogs (Evo)",
+    "Archer Queen",
+    "Earthquake",
+    "Ice Spirit",
+    "The Log",
+    "Royal Delivery",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1114,
+   "ci": [
+    1084,
+    1142
+   ],
+   "games": 578,
+   "wins": 230,
+   "draws": 0,
+   "losses": 348,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "Royal Hogs",
+   "group": "Royal Hogs"
+  },
+  {
+   "id": "spec-sfnet-hog26",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-4",
+   "archetype": "Hog Rider",
+   "subarchetype": null,
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1030,
+   "ci": [
+    1000,
+    1067
+   ],
+   "games": 578,
+   "wins": 172,
+   "draws": 0,
+   "losses": 406,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog Rider"
+  },
+  {
+   "id": "spec-sfnet-hog-eq",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-11",
+   "archetype": "Hog Rider",
+   "subarchetype": null,
+   "deck": [
+    "Firecracker (Evo)",
+    "Tesla (Evo)",
+    "Barbarian Barrel",
+    "Earthquake",
+    "Electro Spirit",
+    "Hog Rider",
+    "Mighty Miner",
+    "Skeletons"
+   ],
+   "tower": "Tower Princess",
+   "rating": 1012,
+   "ci": [
+    980,
+    1036
+   ],
+   "games": 578,
+   "wins": 156,
+   "draws": 0,
+   "losses": 422,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "Hog EQ",
+   "group": "Hog Rider"
+  },
+  {
+   "id": "spec-sfnet-xbow",
+   "name": "SF-Net",
+   "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-29",
+   "author": {
+    "name": "Clash AI",
+    "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+   },
+   "deck_name": "v17s90-pool-9",
+   "archetype": "X-Bow",
+   "subarchetype": null,
+   "deck": [
+    "Archers (Evo)",
+    "Tesla (Evo)",
+    "Knight (Hero)",
+    "Electro Spirit",
+    "Fireball",
+    "The Log",
+    "Skeletons",
+    "X-Bow"
+   ],
+   "tower": "Tower Princess",
+   "rating": 986,
+   "ci": [
+    950,
+    1022
+   ],
+   "games": 578,
+   "wins": 143,
+   "draws": 0,
+   "losses": 435,
+   "late_share": null,
+   "provisional": false,
+   "model": "SF-Net",
+   "archetype_short": "3.0 X-Bow",
+   "group": "X-Bow"
+  },
+  {
+   "id": "spec-buttercup-hog26",
+   "name": "Buttercup",
+   "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
+   "credit": "Buttercup by B)",
+   "adapted": true,
+   "released": "2026-12-05",
+   "author": {
+    "name": "B)",
+    "url": "https://huggingface.co/beeahk"
+   },
+   "deck_name": "hog-2.6",
+   "archetype": "Hog",
+   "subarchetype": "Hog 2.6",
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 887,
+   "ci": [
+    847,
+    926
+   ],
+   "games": 594,
+   "wins": 92,
+   "draws": 0,
+   "losses": 502,
+   "late_share": 0.00014,
+   "provisional": false,
+   "model": "Buttercup",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog"
+  },
+  {
+   "id": "spec-rf-hog26-v1881",
+   "name": "RoyaleFish Hog 2.6 v1881",
+   "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
+   "credit": null,
+   "adapted": true,
+   "released": "2026-11-16",
+   "author": {
+    "name": "Sen_normal",
+    "url": "https://github.com/fabiospalla9-tech"
+   },
+   "deck_name": "hog-2.6",
+   "archetype": "Hog",
+   "subarchetype": "Hog 2.6",
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 846,
+   "ci": [
+    805,
+    887
+   ],
+   "games": 588,
+   "wins": 75,
+   "draws": 0,
+   "losses": 513,
+   "late_share": 0.00052,
+   "provisional": false,
+   "model": "RoyaleFish v1881",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog"
+  },
+  {
+   "id": "spec-fl-hog26-s2",
+   "name": "FirstLight Hog 2.6 specialist 2",
+   "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR",
+   "credit": null,
+   "adapted": true,
+   "released": null,
+   "author": {
+    "name": "Jaasssoooonnnnn",
+    "url": "https://github.com/Jaasssoooonnnnn"
+   },
+   "deck_name": "hog-2.6",
+   "archetype": "Hog",
+   "subarchetype": "Hog 2.6",
+   "deck": [
+    "Cannon (Evo)",
+    "Skeletons (Evo)",
+    "Musketeer (Hero)",
+    "Fireball",
+    "Hog Rider",
+    "Ice Golem",
+    "Ice Spirit",
+    "The Log"
+   ],
+   "tower": "Tower Princess",
+   "rating": 761,
+   "ci": [
+    698,
+    804
+   ],
+   "games": 592,
+   "wins": 49,
+   "draws": 0,
+   "losses": 543,
+   "late_share": 0.002,
+   "provisional": false,
+   "model": "FirstLight Specialist 2",
+   "archetype_short": "Hog 2.6",
+   "group": "Hog"
+  }
+ ]
+}

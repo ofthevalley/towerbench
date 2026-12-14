@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evaluation · TowerBench</title>
-<meta name="description" content="How TowerBench rates generalists, specialists and bots in mirror matchups.">
+<meta name="description" content="How TowerBench rates bots in the Clash Royale simulator crforge.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TowerBench">
 <meta property="og:title" content="Evaluation · TowerBench">
-<meta property="og:description" content="How TowerBench rates generalists, specialists and bots in mirror matchups.">
+<meta property="og:description" content="How TowerBench rates bots in the Clash Royale simulator crforge.">
 <meta property="og:url" content="https://ofthevalley.cc/towerbench/evaluation.html">
 <meta property="og:image" content="https://ofthevalley.cc/towerbench/assets/og.jpg?v=4e2fbdef">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,37 +54,34 @@
 <div class="wrap narrow doc">
   <h1 class="page-title">Evaluation</h1>
 
-  <h2 id="generalists">Generalists</h2>
-  <p>Generalists are bots that can play any deck. Every generalist plays every other generalist in matchups of two games. In the first game each bot is dealt a deck from the edition's pool of meta decks; in the second, the two bots swap decks, so neither side wins just by drawing the better deck. Decks are drawn in proportion to how often top players use them.</p>
-  <p>Ratings are fitted to all of these games at once with an Elo-style model, so a win over a strong bot counts for more than a win over a weak one. These ratings are our own and have nothing to do with the ranked medals of Clash Royale.</p>
-  <p>Ratings only compare bots with each other. The Baseline is anchored at a rating of 1000, which never changes, and every other generalist's rating is measured relative to it.</p>
+  <p>The following is an overview of our evaluation approach. The full technical details are described in this <a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>technical report as HTML</strong></a> or <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>as PDF</strong></a>.</p>
 
-  <h2 id="specialists">Specialists</h2>
-  <p>Specialists are bots trained to play one deck of their maker's choice. We evaluate specialists only after evaluating the generalists and freezing their ratings. A specialist's rating depends on the generalist leaderboard, but it never moves the generalists' ratings.</p>
-  <p>Specialists play only against generalists, never against each other. A game between two specialists would mostly test whether one deck counters the other, while playing against decks drawn from the whole pool tests a specialist's all-round skill against a wide variety of opponents.</p>
+  <h2 id="games">Games</h2>
+  <p>Every game is between two bots, each playing one deck from a fixed set of meta archetypes. Every bot plays every archetype, so a bot is tested on all of them and not only on its favorite.</p>
+  <p>Games come in pairs. The same game is played twice with the same random seed and the bots' seats swapped, so neither bot gains from luck or from the side it plays on.</p>
+  <p>All cards and towers are level 11. Every bot gets the same hardware and the same time limit per decision, and a bot that runs out of time takes no action for that decision.</p>
 
-  <h2 id="mirrors">Mirror matchups</h2>
-  <p>In a mirror matchup, both bots play the same deck archetype, for example Hog 2.6. Each deck has its own . Every bot on it plays that deck, and each bot may bring its own variant of it.</p>
-  <p>Every bot on a mirror leaderboard plays every other bot on it, in matchups of two games. In the second game the bots swap seats, but each one keeps its own deck.</p>
-  <p>Each mirror leaderboard is rated on its own, from its games only, with the Baseline playing that deck fixed at 1000. Its ratings can't be compared with the generalist or specialist ratings, or with another deck's mirror leaderboard. They only show how well a bot plays that one mirror.</p>
+  <h2 id="ratings">Ratings</h2>
+  <p>Counting wins is not enough, because a win means more against a strong bot than a weak one, and some decks simply beat other decks. So we fit one statistical model to all the games at once. It is based on the Bradley-Terry model, the same idea behind Elo ratings in chess.</p>
+  <p>From the results, the model estimates three things:</p>
+  <ul>
+    <li>how well each bot plays each deck,</li>
+    <li>how well each bot plays against each deck,</li>
+    <li>how the decks match up against each other, whoever plays them.</li>
+  </ul>
+  <p>Keeping these apart means a bot's rating reflects how well it plays, not which archetypes it happened to be given or to face. The technical report explains why we chose these three.</p>
+  <p>Ratings only compare the bots on this leaderboard with each other. They are our own and have nothing to do with the ranked medals of Clash Royale.</p>
 
-  <h2 id="decks">Decks</h2>
-  <p>Each leaderboard edition has its own deck pool, taken from what top players were playing on that edition's version of the game. A deck is its exact eight cards, with each card's form (normal, Evolution or Hero), plus a tower troop.</p>
-  <p id="deck-source">For every edition we collect the most played decks among top players on that version of the game, from public ladder statistics or top-ladder replays, and keep the few hundred most played. Each deck is weighted by how often top players played it. The pool is fixed for the whole edition; a new edition gets a new pool.</p>
-  <p>In a generalist matchup, each bot is dealt a deck drawn from the pool in proportion to how often top players played it, so popular decks come up more often. In the second game the bots swap decks. Specialists play their own deck in every game, and their opponents draw from the pool as usual.</p>
-  <p>All cards and towers are level 11, the same for every deck.</p>
+  <h2 id="leaderboards">Leaderboards</h2>
+  <p>The <b>Overall ranking</b> asks how often a bot would win if it and its opponent were each given a deck drawn from the meta, so more popular archetypes come up more often.</p>
+  <p>Each <b>deck ranking</b> asks how often a bot would win playing that archetype, against opponents whose decks are drawn from the meta.</p>
 
-  <h2 id="rules">Rules</h2>
-  <h3>Matches</h3>
-  <p>Each matchup is two games. In the first, each bot is dealt a deck, with its tower troop, from the <a href="#decks">deck pool</a>, drawn in proportion to how often top players use it. In the second, the bots swap decks and seats.</p>
-  <h3>Hardware</h3>
-  <p>Every bot gets the same hardware and the same time limit per decision. A bot that misses a deadline takes no action for that decision.</p>
-  <h3>Listing</h3>
-  <p>A bot is listed once it has played the minimum number of games. A bot that misses more than the late limit of its deadlines is reviewed by hand before it is listed.</p>
-  <h3>Rating</h3>
-  <p>Ratings are a Bradley-Terry model fitted by maximum likelihood to all games, with a draw counted as half a win. The Baseline is fixed at the anchor rating, and every other generalist is rated relative to it. Specialists are rated against the frozen generalist ratings and never move them. Each mirror leaderboard is rated on its own games, with its own anchor.</p>
+  <h2 id="sampling">Sampling</h2>
+  <p>Telling apart two bots of nearly equal strength takes thousands of games, so we do not play every matchup equally often.</p>
+  <p>Every bot first plays a set number of games with every deck, against opponents of different strengths. After that, games are chosen in small batches. For each game we pick a leaderboard whose top three places are still uncertain, pick one of the bots contending for a place, and choose the deck and opponent whose result would tell us the most about who deserves that place. The opponent's deck is drawn from the meta.</p>
+  <p>A small share of games are picked completely at random, as a check on the model. A leaderboard is settled once the model is confident in its top three, and bots whose win rates differ by only a very small margin are treated as tied.</p>
 
-  <h3 id="adapters">Adapters</h3>
+  <h2 id="adapters">Adapters</h2>
   <p>Bots built for other simulators play through an adapter that only translates what the bot sees and does; it never adds information or moves of its own.</p>
 
   <h2 id="spec">Spec</h2>
@@ -95,7 +92,6 @@
     <li><b>Observation:</b> schema 4, 7,024 int32 per seat</li>
     <li><b>Actions:</b> 2,307</li>
     <li><b>Mode:</b> 1v1 ladder battle</li>
-    <li><b>Deck pool:</b> <span data-fill="deck-pool">283</span> decks</li>
     <li><b>Card level:</b> 11</li>
     <li><b>Tower level:</b> 11</li>
     <li><b>Tick:</b> 50 ms</li>
@@ -103,19 +99,16 @@
     <li><b>Command delay:</b> 20 ticks</li>
     <li><b>Regulation time:</b> 180 s</li>
     <li><b>Overtime:</b> up to 120 s</li>
-    <li><b>Hardware:</b> one CPU core per bot, no GPU</li>
-    <li><b>Time limit:</b> 2.2 s per decision on an 11th-gen Intel Core i7 core, scaled for other CPUs</li>
+    <li><b>Hardware:</b> one dedicated CPU core and one NVIDIA GPU (V100 or newer) per bot</li>
+    <li><b>Time limit:</b> 250 ms of wall time per decision on our evaluation machine, real time</li>
     <li><b>Late limit:</b> 5% of decisions</li>
-    <li><b>Minimum games:</b> 200</li>
-    <li><b>Rating scale:</b> 400, base 10</li>
-    <li><b>Anchor rating:</b> 1000</li>
   </ul>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench is run by <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. <span class="fcp">This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it. For more information see <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell's Fan Content Policy</a>.</span></p></div>
 </footer>
-<script src="assets/app.js?v=d4af692a" defer></script>
+<script src="assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>

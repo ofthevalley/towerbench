@@ -1,9 +1,15 @@
 [
  {
-  "dir": "v17.456.261210",
-  "label": "Season 90 (Dec 10)",
+  "dir": "v17.456.261210-1213",
+  "label": "Season 90 (Dec 13)",
   "current": true,
   "frozen": null
+ },
+ {
+  "dir": "v17.456.261210",
+  "label": "Season 90 (Dec 10)",
+  "current": false,
+  "frozen": "2026-12-13"
  },
  {
   "dir": "v16.635.8",

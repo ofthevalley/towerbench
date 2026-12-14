@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=102bf5cb">
+<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -53,43 +53,40 @@
 <main id="main">
 <div class="wrap narrow doc">
   <h1 class="page-title">À propos</h1>
-  <p>TowerBench est un classement créé par des fans, qui compare les bots publiés dans un seul et même environnement : le simulateur <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>. Tous les bots y tournent sur le même moteur, avec la même version des données du jeu et les mêmes règles, et s’affrontent en face-à-face.</p>
+  <p>TowerBench est un classement créé par des fans, qui compare les bots IA publiés dans le simulateur de Clash Royale <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, en les faisant s’affronter.</p>
 
   <h2 id="faq">FAQ</h2>
 
   <dl class="faq">
-    <dt>Quels modèles sont inclus ?</dt>
-    <dd>Tous les modèles publics que nous connaissons, dont les poids sont disponibles sur GitHub ou Hugging Face. Si nous en avons oublié un, ou si vous voulez soumettre le vôtre, dites-le-nous sur notre <a href="https://discord.gg/BrkqUmnV3x" rel="noopener">serveur Discord</a> ou par e-mail (<a class="mail" data-u="birduedev" data-d="gmail.com" href="#">birduedev [at] gmail [dot] com</a>).</dd>
+    <dt>Quel rapport entre cet Élo et les médailles du mode Classé ?</dt>
+    <dd>Aucun : cet Élo n’a pas de sens dans le vrai jeu et sert seulement à comparer entre eux les bots de ce classement.</dd>
 
-    <dt>Que signifie le « ! » à côté d’un nom ?</dt>
-    <dd>Le bot a été entraîné hors de crforge ou sur une autre version des données du jeu, et joue via un adaptateur : son Élo peut donc sous-estimer sa vraie force.</dd>
+    <dt>L’Élo reflète-t-il le niveau du bot face à des humains ?</dt>
+    <dd>Pas forcément : nous ne faisons pas jouer les bots contre des humains, seulement contre d’autres bots.</dd>
 
     <dt>À quelle fréquence le classement est-il mis à jour ?</dt>
     <dd>Nous le mettons à jour à la main, sans calendrier fixe.</dd>
 
-    <dt>Quel rapport entre cet Élo et les médailles du mode Classé ?</dt>
-    <dd>Aucun : cet Élo n’a pas de sens dans le vrai jeu et sert seulement à comparer entre eux les bots de ce classement.</dd>
-
-    <dt>Ces bots sont-ils plus forts que les meilleurs bots propriétaires ?</dt>
-    <dd>Impossible à dire : les bots propriétaires ne sont pas publiés, nous ne pouvons donc pas les évaluer.</dd>
-
-    <dt>Quel est l’environnement de jeu ?</dt>
-    <dd>C’est <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, un simulateur indépendant, open source et fait par des fans, figé sur une version précise du jeu. Chaque édition du classement reste sur cette version ; les éditions précédentes sont dans les Archives.</dd>
-
-    <dt>Cela n’enfreint-il pas les conditions d’utilisation de Clash Royale ?</dt>
-    <dd>Non : les bots jouent uniquement dans le simulateur, jamais dans le vrai jeu, et aucun fichier ni élément du jeu n’est distribué.</dd>
-
-    <dt>Le code est-il open source ?</dt>
-    <dd>Oui : le <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">code d’évaluation</a>, le simulateur et tous les modèles du classement sont open source.</dd>
+    <dt>Pourquoi l’Élo peut-il repartir de zéro ?</dt>
+    <dd>Une nouvelle version du moteur ou un nouvel ensemble de decks ouvre une nouvelle édition du classement, avec son propre calcul : les Élo ne sont donc pas comparables d’une édition à l’autre ; les éditions précédentes sont dans les <a href="archive.html">Archives</a>.</dd>
 
     <dt>Et si l’Élo d’un bot semble injuste ?</dt>
     <dd>Si vous pensez que l’Élo d’un bot est trop haut ou trop bas, signalez-le sur <a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">GitHub</a>.</dd>
 
-    <dt>Quelle est la différence entre spécialistes et généralistes ?</dt>
-    <dd>Un spécialiste joue toujours le même deck, alors qu’un généraliste doit jouer n’importe quel deck du pool, d’où un classement séparé pour chacun.</dd>
+    <dt>Ces bots sont-ils plus forts que les meilleurs bots propriétaires ?</dt>
+    <dd>Nous n’évaluons pas les bots propriétaires, nous n’avons donc aucune comparaison à présenter.</dd>
 
-    <dt>Pourquoi l’Élo peut-il repartir de zéro ?</dt>
-    <dd>Une nouvelle version du moteur ou un nouveau pool de decks ouvre un nouveau classement, car un Élo obtenu dans d’autres conditions ne mesure pas la même chose.</dd>
+    <dt>Comment télécharger les modèles ?</dt>
+    <dd>Cliquez sur le nom d’un modèle. Vous arriverez sur GitHub ou Hugging Face, où vous pourrez télécharger les poids.</dd>
+
+    <dt>Puis-je utiliser ces bots en jeu ?</dt>
+    <dd>Nous ne donnerons aucune instruction pour utiliser ces bots en jeu, car cela enfreint les <a href="https://supercell.com/en/terms-of-service/#1.-Using-the-Service" rel="noopener">conditions d’utilisation</a> de Supercell.</dd>
+
+    <dt>Cela n’enfreint-il pas les conditions d’utilisation de Clash Royale ?</dt>
+    <dd>Non : les bots jouent uniquement dans le simulateur, jamais dans le vrai jeu.</dd>
+
+    <dt>Le code est-il open source ?</dt>
+    <dd>Oui : le <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">code d’évaluation</a> et le simulateur sont open source, et les poids de tous les modèles sont publiés.</dd>
 
     <dt>Collectez-vous des données sur les visiteurs ?</dt>
     <dd>Nous comptons les visites avec Cloudflare Web Analytics, qui n’utilise aucun cookie et ne stocke aucune donnée personnelle.</dd>
@@ -99,7 +96,7 @@
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench est géré par <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. Ce contenu n’est pas affilié à Supercell, ni approuvé, sponsorisé ou spécifiquement validé par Supercell, et Supercell n’en est pas responsable. Pour en savoir plus, consultez la <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">politique de Supercell relative au contenu créé par les fans</a>.</p></div>
 </footer>
-<script src="../assets/app.js?v=d4af692a" defer></script>
+<script src="../assets/app.js?v=dd3d26bf" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 <!--tb-versions--><script src="/towerbench/versions.js" defer></script>
 </body>
