@@ -5,7 +5,7 @@
   "engine_tag": "crforge 17.456",
   "status": "active",
   "cutoff_at": null,
-  "published_at": "2026-12-19T20:07:02Z",
+  "published_at": "2026-12-19T20:28:28Z",
   "decks": [
     {
       "slug": "royal-hogs",
@@ -1186,6 +1186,19 @@
         -0.08128
       ]
     },
+    "ref_elo_cov_order": [
+      "golemsmash-v1",
+      "crrl-ppo-724m-v1",
+      "royalefish-general-12m-v424k-r2"
+    ],
+    "ref_elo_cov_packed": [
+      96.2812,
+      44.598,
+      50.0755,
+      67.5163,
+      44.4622,
+      113.317
+    ],
     "field_theta": [
       [
         2.69784,
