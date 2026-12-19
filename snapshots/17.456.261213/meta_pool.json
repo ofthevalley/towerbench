@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "game_data": "17.456.261213",
+  "updated_at": "2026-12-19T20:07:02Z",
+  "source": "TowerBench top-ladder meta deck pool",
+  "decks": [
+    {
+      "slug": "royal-hogs",
+      "name": "Royal Hogs",
+      "cards": [
+        "ArcherQueen",
+        "RoyalHogs",
+        "Cannon",
+        "Earthquake",
+        "IceSpirits",
+        "Log",
+        "RoyalDelivery",
+        "Skeletons"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.184504
+    },
+    {
+      "slug": "bridge-spam",
+      "name": "Bridge Spam",
+      "cards": [
+        "BattleRam",
+        "RageBarbarian",
+        "Bowler",
+        "Arrows",
+        "Assassin",
+        "GiantSkeleton",
+        "MiniSparkys",
+        "WitchMother"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.146347
+    },
+    {
+      "slug": "bait",
+      "name": "Bait",
+      "cards": [
+        "GoblinBarrel",
+        "Princess",
+        "Knight",
+        "GoblinGang",
+        "IceSpirits",
+        "InfernoTower",
+        "Log",
+        "Rocket"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.085854
+    },
+    {
+      "slug": "hog-rider",
+      "name": "Hog Rider",
+      "cards": [
+        "Cannon",
+        "Skeletons",
+        "Musketeer",
+        "Fireball",
+        "HogRider",
+        "IceGolemite",
+        "IceSpirits",
+        "Log"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.082364
+    },
+    {
+      "slug": "golem",
+      "name": "Golem",
+      "cards": [
+        "InfernoDragon",
+        "SkeletonArmy",
+        "DarkWitch",
+        "GoblinCurse",
+        "Golem",
+        "Miner",
+        "SkeletonKing",
+        "Zap"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.051419
+    },
+    {
+      "slug": "graveyard",
+      "name": "Graveyard",
+      "cards": [
+        "FirespiritHut",
+        "Knight",
+        "IceWizard",
+        "BarbLog",
+        "GoblinHut",
+        "Graveyard",
+        "Poison",
+        "Skeletons"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.049093
+    },
+    {
+      "slug": "x-bow",
+      "name": "X-Bow",
+      "cards": [
+        "Archer",
+        "Tesla",
+        "Knight",
+        "ElectroSpirit",
+        "Fireball",
+        "Log",
+        "Skeletons",
+        "Xbow"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.046766
+    },
+    {
+      "slug": "minion-giant",
+      "name": "Minion Giant",
+      "cards": [
+        "ArcherQueen",
+        "Cannon",
+        "Knight",
+        "Skeletons",
+        "ElectroSpirit",
+        "MinionGiant",
+        "Lightning",
+        "Log"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.04537
+    },
+    {
+      "slug": "goblin-drill",
+      "name": "Goblin Drill",
+      "cards": [
+        "GoblinDrill",
+        "Snowball",
+        "Knight",
+        "FireSpirits",
+        "GoblinDemolisher",
+        "Poison",
+        "Skeletons",
+        "Tesla"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.038855
+    },
+    {
+      "slug": "elixir-golem",
+      "name": "Elixir Golem",
+      "cards": [
+        "SkeletonArmy",
+        "Witch",
+        "Arrows",
+        "DarkWitch",
+        "ElixirGolem",
+        "GoblinCurse",
+        "Lightning",
+        "SkeletonKing"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.038623
+    },
+    {
+      "slug": "mega-knight",
+      "name": "Mega Knight",
+      "cards": [
+        "ArcherQueen",
+        "MegaKnight",
+        "Arrows",
+        "Assassin",
+        "GoblinGang",
+        "Prince",
+        "Wallbreakers",
+        "Zap"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.037459
+    },
+    {
+      "slug": "mortar",
+      "name": "Mortar",
+      "cards": [
+        "Mortar",
+        "SkeletonBalloon",
+        "IceWizard",
+        "BarbLog",
+        "Fireball",
+        "GoblinGang",
+        "MovingCannon",
+        "Rascals"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.031875
+    },
+    {
+      "slug": "lava-hound",
+      "name": "Lava Hound",
+      "cards": [
+        "BabyDragon",
+        "Zap",
+        "MegaMinion",
+        "Barbarians",
+        "DarkMagic",
+        "DartBarrell",
+        "LavaHound",
+        "Tombstone"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.030945
+    },
+    {
+      "slug": "royal-giant",
+      "name": "Royal Giant",
+      "cards": [
+        "Ghost",
+        "RoyalGiant",
+        "BarbLog",
+        "ElectroSpirit",
+        "Fireball",
+        "Fisherman",
+        "Hunter",
+        "Skeletons"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.029549
+    },
+    {
+      "slug": "electro-giant",
+      "name": "Electro Giant",
+      "cards": [
+        "BabyDragon",
+        "ElectroGiant",
+        "Bowler",
+        "BarbLog",
+        "GoblinHut",
+        "Lightning",
+        "Tornado",
+        "WitchMother"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.029316
+    },
+    {
+      "slug": "balloon",
+      "name": "Balloon",
+      "cards": [
+        "Musketeer",
+        "Skeletons",
+        "Balloon",
+        "BarbLog",
+        "BombTower",
+        "IceGolemite",
+        "Miner",
+        "Snowball"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.022801
+    },
+    {
+      "slug": "goblin-giant",
+      "name": "Goblin Giant",
+      "cards": [
+        "GoblinGiant",
+        "Zap",
+        "MiniPekka",
+        "DarkPrince",
+        "ElectroWizard",
+        "Heal",
+        "Rage",
+        "ZapMachine"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.007678
+    },
+    {
+      "slug": "three-musketeers",
+      "name": "Three Musketeers",
+      "cards": [
+        "Knight",
+        "AngryBarbarians",
+        "Archer",
+        "ThreeMusketeers",
+        "Monk",
+        "Elixir Collector",
+        "Rage",
+        "Heal"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.00698
+    },
+    {
+      "slug": "miner",
+      "name": "Miner",
+      "cards": [
+        "Skeletons",
+        "Tesla",
+        "DarkPrince",
+        "Miner",
+        "ElectroSpirit",
+        "Rocket",
+        "Log",
+        "RoyalDelivery"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.005351
+    },
+    {
+      "slug": "giant",
+      "name": "Giant",
+      "cards": [
+        "Witch",
+        "AngryBarbarians",
+        "Giant",
+        "MiniPekka",
+        "Elixir Collector",
+        "Arrows",
+        "Rage",
+        "Heal"
+      ],
+      "slots": [
+        "evo",
+        "evo",
+        "hero",
+        "normal",
+        "normal",
+        "normal",
+        "normal",
+        "normal"
+      ],
+      "tower": "King_PrincessTowers",
+      "weight": 0.028851
+    }
+  ]
+}
