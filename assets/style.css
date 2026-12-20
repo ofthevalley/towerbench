@@ -1858,6 +1858,14 @@ main .wrap.board-page { max-width: 898px; }
   .deck-pick .deck-banner { display: none; }
   .deck-pick .deck-banner[aria-current="true"], .deck-pick .deck-banner[aria-current="true"]:hover {
     display: flex; height: 64px; padding: 0 56px 10px 14px; font-size: 1.25rem; outline: 0; box-shadow: none; z-index: auto; border-radius: 10px; overflow: hidden;
+    --hero:
+      repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 1px, transparent 1px 11.2px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, transparent 1px 11.2px),
+      linear-gradient(90deg, #3e6cc4 0%, #3e6cc4 48%, #68a2ea 100%);
+    background-color: #3e6cc4;
+    background-size: auto 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: right 48px center, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat;
   }
   .deck-pick .deck-banner::before { border-radius: 10px; }
   /* the menu covers the banner and is see-through: a tap anywhere on it opens the phone's own picker */
@@ -1872,9 +1880,6 @@ main .wrap.board-page { max-width: 898px; }
   .board.cells .details .cr-elixir { padding-left: 14px; }
 }
 @media (max-width: 720px) {
-  /* a deck board where every model plays the same list: the name is already on the banner, so rows show the model only */
-  .board-page .board-card .board.cells.spec.one-name > tbody > tr.spec-row > td.c-main { display: none; }
-  .board-page .board-card .board.cells.spec.one-name > tbody > tr.spec-row > td.c-model { grid-row: 1 / span 2; align-self: center; }
   .board.cells .details .cr-deck > .cr-elixir { padding-left: 28px !important; }   /* the tower art is wider than its column */
 }
 @media (max-width: 340px) {
