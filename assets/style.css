@@ -489,6 +489,25 @@ table.board { width: 100%; border-collapse: collapse; min-width: 880px; }
 }
 .callout.gold { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
 .callout p:last-child { margin-bottom: 0; }
+.callout.eval-promo {
+  margin: 28px 0 8px;
+  max-width: 900px;
+  padding: 15px 20px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+  box-shadow: 0 4px 16px rgba(22, 36, 92, .08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.doc > .callout.eval-promo:first-child { margin: 28px 0 -8px; max-width: none; }
+.callout.eval-promo p { margin: 0; color: var(--text); }
+.callout.eval-promo a { font-weight: 700; white-space: nowrap; }
 
 .placeholder { background: var(--gold-soft); color: var(--gold-ink); border-radius: 6px; padding: 0 6px; font-family: var(--font-mono); font-size: .86em; }
 
@@ -1440,15 +1459,16 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
    frame and a notch pointing at its board, the others are dimmed */
 .deck-banners { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; }
 .deck-banner {
-  position: relative; display: flex; align-items: flex-end; height: 64px; padding: 0 12px 8px; overflow: visible;
+  position: relative; display: flex; align-items: flex-end; height: 64px; padding: 0 9px 8px; overflow: visible;
   background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
-  color: #fff; text-decoration: none; font: 1.15rem/1.1 var(--font-display); letter-spacing: .01em;
+  color: #fff; text-decoration: none; font: 1.13rem/1.1 var(--font-display); letter-spacing: .01em;
   text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .7);
 }
 .deck-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 70%); }
-.deck-banner span { position: relative; }
-.deck-banner:hover { background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat; text-decoration: none; color: #fff; }   /* hovering changes nothing */
-.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover { outline: 3px solid var(--gold); outline-offset: 2px; }
+.deck-banner span { position: relative; white-space: nowrap; }
+.deck-banner.xlong-name { font-size: .84rem; padding-left: 7px; padding-right: 7px; }
+.deck-banner { filter: none; transition: box-shadow .18s ease; }
+.deck-banner:hover { background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat; text-decoration: none; color: #fff; z-index: 1; }
 .deck-banner:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 900px) { .deck-banners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .deck-banners { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-banner { height: 54px; font-size: 1rem; } }
@@ -1585,14 +1605,15 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
 .deck-banner { transition: box-shadow .3s ease, outline-color .3s ease; }
 .deck-banner::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  -webkit-backdrop-filter: grayscale(.7) brightness(.8); backdrop-filter: grayscale(.7) brightness(.8);
-  opacity: 1; transition: opacity .35s ease;
+  -webkit-backdrop-filter: grayscale(.32) brightness(.94); backdrop-filter: grayscale(.32) brightness(.94);
+  opacity: 1; transition: opacity .25s ease;
 }
 .deck-banner span { z-index: 1; }
 .deck-banner:hover::after, .deck-banner:focus-visible::after, .deck-banner[aria-current="true"]::after { opacity: 0; }
 .deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover {
-  outline: 3px solid #ffd23f; outline-offset: 2px;
-  box-shadow: 0 0 12px 3px rgba(255, 196, 0, .45);
+  outline: 3.5px solid #ffd23f; outline-offset: 0;
+  box-shadow: 0 0 18px 4px rgba(255, 196, 0, .68);
+  z-index: 2;
 }
 /* deck names: a thin dark stroke round the white letters, so they read on light art too */
 .deck-banner span { -webkit-text-stroke: 3px rgba(10, 14, 40, .85); paint-order: stroke fill; }
@@ -1674,7 +1695,7 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
   .board.cells th.c-arch, .board.cells td.c-arch { padding-left: 0; padding-right: 0; text-align: center; }
 }
 .deck-banner span { white-space: nowrap; }
-@media (min-width: 901px) { .deck-banner { font-size: 1.06rem; } }   /* "Three Musketeers" on one line in the narrower banners */
+@media (min-width: 901px) { .deck-banner { font-size: 1.03rem; padding-left: 8px; padding-right: 8px; } }   /* keep PEKKA Bridge Spam on one line at uniform size */
 .board-card.curtail, #deck-boards, .deck-banners { margin-left: auto; margin-right: auto; }   /* centred in the page column */
 /* the leaderboard page's column is as wide as its boards, so headings, banners and tables share both edges and the
    whole column sits in the middle of the page */
@@ -1761,8 +1782,9 @@ main .wrap.board-page { max-width: 898px; }
   .lang-btn { padding-left: 5px; padding-right: 4px; }
 }
 .doc a, section.how a, .site-footer a { overflow-wrap: anywhere; }
-/* a banner label too long for its button (some translated names) wraps onto two lines instead of spilling */
-.deck-banner span { white-space: normal; line-height: 1.05; }
+/* keep deck banners on one line on desktop/tablet; allow wrapping only on narrow phones */
+.deck-banner span { white-space: nowrap; line-height: 1.05; }
+@media (max-width: 400px) { .deck-banner span { white-space: normal; } }
 /* details on phones: each fact is its label over its value, two per row, and nothing is cut off */
 @media (max-width: 720px) {
   .board.cells .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
@@ -1815,7 +1837,20 @@ main .wrap.board-page { max-width: 898px; }
    board, with a native menu laid over it, so it is clear what the choice changes. ---- */
 .deck-pick { position: relative; }
 .deck-select { display: none; }
+.deck-banners.collapsible:not(.expanded) > .deck-banner:nth-child(n+11) { display: none; }
+@media (max-width: 900px) and (min-width: 721px) {
+  .deck-banners.collapsible:not(.expanded) > .deck-banner:nth-child(n+7) { display: none; }
+}
+.deck-more-btn {
+  display: block; margin: -12px auto 20px; padding: 6px 15px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface); color: var(--text-2);
+  font: 600 .86rem/1.4 var(--font-body); cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.deck-more-btn:hover { background: var(--row-hover); color: var(--text); border-color: var(--brand); }
 @media (max-width: 720px) {
+  .deck-more-btn { display: none; }
   .deck-pick { margin: 0 0 14px; }
   .deck-pick .deck-banners { display: block; margin: 0; }
   .deck-pick .deck-banner { display: none; }

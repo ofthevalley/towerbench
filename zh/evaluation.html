@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
+<link rel="stylesheet" href="../assets/style.css?v=3bf6e8c7">
 </head>
 <body>
 <a class="skip" href="#main">跳转到正文</a>
@@ -41,7 +41,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="主导航"><a href="./">排行榜</a><a href="mirror.html">镜像</a><a href="about.html">关于</a><a href="evaluation.html" aria-current="page">评测</a><a href="decks.html">卡组</a><a href="getstarted.html">训练</a></nav>
+    <nav class="nav" aria-label="主导航"><a href="./">排行榜</a><a href="../archive.html">存档</a><a href="about.html">关于</a><a href="evaluation.html" aria-current="page">评测</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="语言：简体中文" title="语言"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">简体中文</span><span class="lang-short">中文</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="语言"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="../fr/evaluation.html" hreflang="fr" lang="fr"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Français</span></a></li><li><a href="../ja/evaluation.html" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>日本語</span></a></li><li><a href="evaluation.html" hreflang="zh-CN" lang="zh-CN" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="切换主题">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -52,64 +52,47 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc">
+  <div class="callout eval-promo" role="note">
+    <p>现在你可以在<strong>本地评测自己的私有模型</strong>，与校准参考对手对战！无需提交权重。</p>
+    <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">查看 TowerBench Eval →</a>
+  </div>
+
   <h1 class="page-title">评测</h1>
 
-  <p>以下是我们评测方法的概述。完整的技术细节见这份<a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>技术报告（HTML 版）</strong></a>或 <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>PDF 版</strong></a>。</p>
+  <p>以下是 TowerBench 对局与评分方法的简要说明。完整统计学方法见<a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>技术报告（HTML 版）</strong></a>或 <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>PDF 版</strong></a>；完整环境规格见<a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><strong>评测规格文档</strong></a>。</p>
 
   <h2 id="games">对局</h2>
-  <p>每局对局由两个 AI 进行，双方各使用一套卡组，卡组来自一组固定的环境卡组原型。每个 AI 都要使用每一种卡组原型，因此考验的是它在所有原型上的水平，而不只是它最拿手的那一种。</p>
-  <p>对局成对进行。同一局用相同的随机种子打两次，双方交换座位，因此谁也不能靠运气或所在的一侧占便宜。</p>
-  <p>所有卡牌和防御塔均为 11 级。所有 AI 使用相同的硬件，每次决策的时间限制也相同。超时的那次决策不执行任何动作。</p>
+  <p>每场对局均在 <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 中进行 11 级 1v1 对战，双方各自使用固定环境卡组原型池中的一套卡组。每个 AI 都会测试全部原型，而非只打自己最擅长的卡组。</p>
+  <p>对局成对进行：相同随机种子、双方互换红蓝方（各自保留原定卡组），以消除运气和真红/真蓝方不对称影响。平局计 0.5 胜；出错或中断的对局不计入评分，并逐例复核。</p>
+  <p>标准评测硬件为每个 AI 分配 1 个独立 CPU 核心和 1 张 NVIDIA GPU（V100 及以上），单步决策实时参考目标为 250 ms（每局首步为不计时的预热）。同时也允许在纯 CPU 环境下宽松运行；超时决策不会自动判负，而是逐例审核。</p>
 
-  <h2 id="ratings">评分</h2>
-  <p>只数胜场是不够的，因为战胜强 AI 比战胜弱 AI 更有分量，而且有些卡组本来就克制另一些卡组。因此我们用一个统计模型同时拟合所有对局。它基于 Bradley-Terry 模型，与国际象棋 Elo 评分的思路相同。</p>
-  <p>模型根据对局结果估计三件事：</p>
+  <h2 id="ratings">评分与排行榜</h2>
+  <p>我们使用统一的 Bradley-Terry 模型（与国际象棋 Elo 同源）同时拟合所有对局，分离三个因素：</p>
   <ul>
-    <li>每个 AI 使用每套卡组的水平，</li>
-    <li>每个 AI 对阵每套卡组的水平，</li>
-    <li>各卡组之间的克制关系，与使用者无关。</li>
+    <li>每个 AI 使用各套卡组的水平，</li>
+    <li>每个 AI 对阵各套卡组的水平，</li>
+    <li>卡组原型之间的克制关系（与使用者无关）。</li>
   </ul>
-  <p>把这三者分开，AI 的评分反映的就是它的水平，而不是它恰好分到或遇到了哪些卡组原型。技术报告解释了我们为什么选择这三项。</p>
-  <p>评分只用于比较榜上的 AI。这是我们自己的评分，与皇室战争的天梯奖牌数无关。</p>
+  <p>由此得出<b>总排名</b>（双方均从环境卡组池抽卡时的胜率）和各<b>卡组排名</b>（使用该原型对阵环境卡组池时的胜率）。自适应排赛会将更多对局集中在实力接近的竞争者之间，直至前列名次收敛。评分仅用于本榜模型之间的相对比较，与游戏内奖杯或段位无关。</p>
 
-  <h2 id="leaderboards">排行榜</h2>
-  <p><b>总排名</b>衡量的是：如果一个 AI 和它的对手各从环境中抽取一套卡组，它的胜率有多高。因此更热门的卡组原型出现得更频繁。</p>
-  <p>每个<b>卡组排名</b>衡量的是：一个 AI 使用该卡组原型，对阵从环境中抽取卡组的对手时，胜率有多高。</p>
+  <h2 id="adapters">公平竞技与适配器</h2>
+  <p>TowerBench 在观测空间设计上做出了明确的立场选择，坚持<b>与人类对等的公平竞技原则</b>：AI 仅能获取公开可见的对局状态（绝不暴露对手的隐藏手牌、未亮出卡组、真实圣水或战斗随机数）。虽然评测能读取隐藏信息的全知 AI 在技术上也可行，但一旦允许窥视隐藏信息，作弊便没有明确边界，排行榜也将失去意义。</p>
+  <p>为其他模拟器或旧版本训练的 AI 通过翻译适配器运行，同样仅可使用公开可见的对局状态。旧版本模型按卡牌名称做词表映射，仅在缺少新卡牌或形态时使用近似替代映射。</p>
 
-  <h2 id="sampling">抽样</h2>
-  <p>要分辨两个实力相近的 AI 需要几千局对局，所以我们不会让每组对阵打同样多的局数。</p>
-  <p>每个 AI 先用每套卡组打固定局数，对手强弱不一。之后，对局分小批选取。每一局，我们先选一个前三名仍不确定的排行榜，再从争夺名次的 AI 中选一个，然后选择结果最能说明谁该得到这个名次的卡组和对手。对手的卡组从环境中抽取。</p>
-  <p>一小部分对局完全随机选取，用来检验模型。当模型对前三名有把握时，这个排行榜就算确定；胜率差距极小的 AI 视为并列。</p>
-
-  <h2 id="adapters">适配器</h2>
-  <p>为其他模拟器开发的 AI 通过适配器参赛。适配器只转换 AI 看到的信息和它做出的动作，不会自行添加任何信息或动作。</p>
-
-  <h2 id="spec">参数</h2>
+  <h2 id="spec">当前环境</h2>
   <ul class="spec-list">
-    <li><b>模拟器：</b><a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">main-00739ac</code>，commit <code data-fill="engine-commit">00739ac</code></li>
+    <li><b>模拟器：</b><a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">main-00739ac</code>（commit <code data-fill="engine-commit">00739ac</code>）</li>
     <li><b>游戏数据：</b><span data-fill="data-version">17.456.261213</span></li>
-    <li><b>环境：</b><code>crforge-env 0.1.0</code></li>
-    <li><b>观测：</b>schema 4，每方 7,024 个 int32</li>
-    <li><b>动作空间：</b>2,307 个动作</li>
-    <li><b>模式：</b>1v1 天梯对战</li>
-    <li><b>卡牌等级：</b>11</li>
-    <li><b>防御塔等级：</b>11</li>
-    <li><b>Tick：</b>50 ms</li>
-    <li><b>决策间隔：</b>5 tick</li>
-    <li><b>指令延迟：</b>20 tick</li>
-    <li><b>常规时间：</b>180 秒</li>
-    <li><b>加时：</b>最多 120 秒</li>
-    <li><b>硬件：</b>每个 AI 一个专用 CPU 核心和一块 NVIDIA GPU (V100 或更新型号)</li>
-    <li><b>时间限制：</b>在我们的评测机器上每次决策 250 ms 实际用时，实时运行</li>
-    <li><b>超时上限：</b>决策的 5%</li>
+    <li><b>卡组池：</b>动态更新的高分段环境卡组池</li>
+    <li><b>标准硬件：</b>1 CPU 核心 + 1 张 NVIDIA GPU（V100 及以上），允许纯 CPU 宽松回退</li>
   </ul>
+  <p>完整的观测/动作空间规格、帧率与延迟常量以及硬件/适配器细则见 <a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><code>docs/spec.md</code></a>（位于 <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">towerbench-eval</a>）。</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench 由 <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> 运营。本内容与 Supercell 无关，未经 Supercell 认可、赞助或特别批准，Supercell 对此不承担任何责任。详情请参阅 <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell 粉丝内容政策</a>。</p></div>
 </footer>
-<script src="../assets/app.js?v=dd3d26bf" defer></script>
+<script src="../assets/app.js?v=f6a86816" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-<!--tb-versions--><script src="/towerbench/versions.js" defer></script>

@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=9bcf2dae">
+<link rel="stylesheet" href="../assets/style.css?v=3bf6e8c7">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -41,7 +41,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="Navigation principale"><a href="./">Classement</a><a href="mirror.html">Miroir</a><a href="about.html">À propos</a><a href="evaluation.html" aria-current="page">Évaluation</a><a href="decks.html">Decks</a><a href="getstarted.html">Entraînement</a></nav>
+    <nav class="nav" aria-label="Navigation principale"><a href="./">Classement</a><a href="../archive.html">Archives</a><a href="about.html">À propos</a><a href="evaluation.html" aria-current="page">Évaluation</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="Langue : Français" title="Langue"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">Français</span><span class="lang-short">FR</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="Langue"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="evaluation.html" hreflang="fr" lang="fr" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Français</span></a></li><li><a href="../ja/evaluation.html" hreflang="ja" lang="ja"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>日本語</span></a></li><li><a href="../zh/evaluation.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="Changer de thème">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -52,64 +52,47 @@
 </header>
 <main id="main">
 <div class="wrap narrow doc">
+  <div class="callout eval-promo" role="note">
+    <p>Vous pouvez désormais évaluer vos <strong>propres modèles privés en local</strong> face à des adversaires calibrés ! Aucun envoi de poids requis.</p>
+    <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">Découvrir TowerBench Eval →</a>
+  </div>
+
   <h1 class="page-title">Évaluation</h1>
 
-  <p>Voici un aperçu de notre méthode d’évaluation. Tous les détails techniques sont décrits dans ce <a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>rapport technique en HTML</strong></a> ou <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>en PDF</strong></a>.</p>
+  <p>Un aperçu rapide de la manière dont TowerBench organise et note les parties. Pour la méthodologie statistique complète, voir le <a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>rapport technique (HTML)</strong></a> ou <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>PDF</strong></a> ; pour les spécifications complètes d’environnement, voir la <a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><strong>spécification d’évaluation</strong></a>.</p>
 
   <h2 id="games">Parties</h2>
-  <p>Chaque partie oppose deux bots, qui jouent chacun un deck pris dans une liste fixe d’archétypes méta. Chaque bot joue tous les archétypes : il est donc testé sur tous, et pas seulement sur son préféré.</p>
-  <p>Les parties vont par deux. La même partie est jouée deux fois avec la même graine aléatoire, les bots changeant de côté, pour qu’aucun ne profite de la chance ou du côté où il joue.</p>
-  <p>Toutes les cartes et tours sont au niveau 11. Chaque bot dispose du même matériel et du même temps limite par décision, et un bot qui dépasse le temps limite ne fait aucune action pour cette décision.</p>
+  <p>Chaque partie est un duel 1v1 niveau 11 dans <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a>, où chaque bot joue un deck issu d’une liste fixe d’archétypes méta. Chaque bot est testé sur tous les archétypes, et pas seulement sur son préféré.</p>
+  <p>Les parties sont jouées par paires à graine identique en inversant les camps (chaque bot conserve son deck), afin d’éliminer la chance et l’asymétrie rouge/bleu. Les égalités comptent pour une demi-victoire (0,5), et les parties interrompues ou en erreur sont exclues et examinées au cas par cas.</p>
+  <p>L’évaluation standard utilise un cœur CPU dédié et un GPU NVIDIA (V100 ou plus récent) par bot, avec un objectif temps réel de 250 ms par décision (première décision non chronométrée). L’exécution sur CPU seul est tolérée en repli, et les décisions lentes sont examinées au cas par cas plutôt que sanctionnées automatiquement.</p>
 
-  <h2 id="ratings">Élo</h2>
-  <p>Compter les victoires ne suffit pas : une victoire vaut plus contre un bot fort que contre un bot faible, et certains decks battent tout simplement d’autres decks. Nous ajustons donc un seul modèle statistique sur toutes les parties à la fois. Il repose sur le modèle de Bradley-Terry, la même idée que le classement Elo aux échecs.</p>
-  <p>À partir des résultats, le modèle estime trois choses :</p>
+  <h2 id="ratings">Élo et classements</h2>
+  <p>Nous ajustons un unique modèle de Bradley-Terry (de la même famille que l’Élo aux échecs) sur l’ensemble des parties afin de séparer trois effets :</p>
   <ul>
-    <li>à quel point chaque bot joue bien chaque deck,</li>
-    <li>à quel point chaque bot joue bien contre chaque deck,</li>
-    <li>comment les decks se comportent les uns face aux autres, peu importe qui les joue.</li>
+    <li>la maîtrise de chaque bot avec chaque deck,</li>
+    <li>la performance de chaque bot face à chaque deck,</li>
+    <li>les confrontations entre decks eux-mêmes, quel que soit le joueur.</li>
   </ul>
-  <p>En les séparant, l’Élo d’un bot reflète son niveau de jeu, et non les archétypes qu’il a reçus ou affrontés par hasard. Le rapport technique explique pourquoi nous avons retenu ces trois-là.</p>
-  <p>L’Élo ne sert qu’à comparer entre eux les bots de ce classement. Il nous est propre et n’a rien à voir avec les médailles du mode Classé de Clash Royale.</p>
+  <p>On obtient ainsi le <b>Classement général</b> (taux de victoire lorsque les deux camps tirent dans la méta) et chaque <b>Classement par deck</b> (taux de victoire avec cet archétype face à la méta). Une planification adaptative concentre les parties sur les duels serrés jusqu’à stabiliser le podium. Ces notes ne comparent que les bots de ce classement et n’ont aucun lien avec les trophées ou médailles du jeu.</p>
 
-  <h2 id="leaderboards">Classements</h2>
-  <p>Le <b>Classement général</b> mesure la fréquence à laquelle un bot gagnerait si lui et son adversaire recevaient chacun un deck tiré de la méta : les archétypes les plus populaires sortent donc plus souvent.</p>
-  <p>Chaque <b>classement par deck</b> mesure la fréquence à laquelle un bot gagnerait en jouant cet archétype, face à des adversaires dont les decks sont tirés de la méta.</p>
+  <h2 id="adapters">Fair-play et adaptateurs</h2>
+  <p>TowerBench fait le choix délibéré d’imposer un <b>fair-play équivalent à un joueur humain</b> via la forme même du schéma d’observation : les bots ne reçoivent que l’état public visible (jamais la main cachée, le deck non révélé, l’élixir exact ou l’aléa interne de l’adversaire). Évaluer des bots omniscients serait techniquement possible, mais sans limite claire à la triche, le classement perdrait sa pertinence.</p>
+  <p>Les bots conçus pour d’autres simulateurs ou d’anciennes versions passent par un adaptateur de traduction utilisant uniquement l’état public visible. Les modèles d’anciennes versions bénéficient d’une correspondance de vocabulaire par nom de carte, avec substitution uniquement si une carte ou forme inédite manquerait autrement.</p>
 
-  <h2 id="sampling">Échantillonnage</h2>
-  <p>Départager deux bots de force presque égale demande des milliers de parties : nous ne jouons donc pas tous les matchs aussi souvent.</p>
-  <p>Chaque bot joue d’abord un nombre fixe de parties avec chaque deck, contre des adversaires de forces différentes. Ensuite, les parties sont choisies par petits lots. Pour chaque partie, nous choisissons un classement dont les trois premières places sont encore incertaines, puis l’un des bots en lice pour une place, puis le deck et l’adversaire dont le résultat nous en apprendrait le plus sur celui qui mérite cette place. Le deck de l’adversaire est tiré de la méta.</p>
-  <p>Une petite part des parties est choisie entièrement au hasard, pour contrôler le modèle. Un classement est arrêté dès que le modèle est sûr de ses trois premiers, et les bots dont les taux de victoire ne diffèrent que d’une très faible marge sont considérés comme à égalité.</p>
-
-  <h2 id="adapters">Adaptateurs</h2>
-  <p>Les bots conçus pour d’autres simulateurs jouent via un adaptateur qui se contente de traduire ce que le bot voit et fait ; il n’ajoute jamais d’information ni d’action de son propre chef.</p>
-
-  <h2 id="spec">Fiche technique</h2>
+  <h2 id="spec">Environnement actuel</h2>
   <ul class="spec-list">
-    <li><b>Simulateur :</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">main-00739ac</code>, commit <code data-fill="engine-commit">00739ac</code></li>
+    <li><b>Simulateur :</b> <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">main-00739ac</code> (commit <code data-fill="engine-commit">00739ac</code>)</li>
     <li><b>Données du jeu :</b> <span data-fill="data-version">17.456.261213</span></li>
-    <li><b>Environnement :</b> <code>crforge-env 0.1.0</code></li>
-    <li><b>Observation :</b> schéma 4, 7 024 int32 par joueur</li>
-    <li><b>Actions :</b> 2 307</li>
-    <li><b>Mode :</b> combat 1c1 en ladder</li>
-    <li><b>Niveau des cartes :</b> 11</li>
-    <li><b>Niveau des tours :</b> 11</li>
-    <li><b>Tick :</b> 50 ms</li>
-    <li><b>Intervalle entre décisions :</b> 5 ticks</li>
-    <li><b>Délai d’exécution des commandes :</b> 20 ticks</li>
-    <li><b>Temps réglementaire :</b> 180 s</li>
-    <li><b>Temps extra :</b> jusqu’à 120 s</li>
-    <li><b>Matériel :</b> un cœur de CPU dédié et un GPU NVIDIA (V100 ou plus récent) par bot</li>
-    <li><b>Temps limite :</b> 250 ms de temps d’horloge par décision sur notre machine d’évaluation, en temps réel</li>
-    <li><b>Limite de retard :</b> 5 % des décisions</li>
+    <li><b>Ensemble de decks :</b> pool actif de decks méta haut classement (mis à jour régulièrement)</li>
+    <li><b>Matériel standard :</b> 1 cœur CPU + 1 GPU NVIDIA (V100 ou plus récent), repli CPU toléré</li>
   </ul>
+  <p>Les schémas complets d’observation/action, constantes de timing et règles matériel/adaptateur se trouvent dans <a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><code>docs/spec.md</code></a> (dans <a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">towerbench-eval</a>).</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench est géré par <a href="https://github.com/ofthevalley" rel="noopener">Lily</a>. Ce contenu n’est pas affilié à Supercell, ni approuvé, sponsorisé ou spécifiquement validé par Supercell, et Supercell n’en est pas responsable. Pour en savoir plus, consultez la <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">politique de Supercell relative au contenu créé par les fans</a>.</p></div>
 </footer>
-<script src="../assets/app.js?v=dd3d26bf" defer></script>
+<script src="../assets/app.js?v=f6a86816" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
-<!--tb-versions--><script src="/towerbench/versions.js" defer></script>

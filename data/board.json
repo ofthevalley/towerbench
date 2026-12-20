@@ -4,7 +4,7 @@
   "season": {
     "name": "Leaderboard",
     "status": "First board",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "engine": "crforge",
     "engine_tag": "main-00739ac",
     "engine_commit": "00739ac",
@@ -15,7 +15,7 @@
     "command_delay_ticks": 20,
     "decision_ticks": 5,
     "deck_pool_size": 200,
-    "games_total": 14620,
+    "games_total": 16584,
     "pairings_total": 1279,
     "adapted_tooltip": "This model wasn't trained in this environment. It runs through an adapter and may perform worse than it would natively.",
     "type_tooltips": {

@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "baseline": "sfnet",
-  "games": 14620,
+  "games": 16584,
   "decks": [
     {
       "id": "royal-hogs",
@@ -17,103 +17,25 @@
         "Skeletons"
       ],
       "tower": "Tower Princess",
-      "variant": "Royal Hogs EQ"
+      "variant": "RHogs AQ EQ",
+      "banner": "royal-hogs.webp"
     },
     {
-      "id": "bridge-spam",
-      "name": "Bridge Spam",
+      "id": "ram-rider",
+      "name": "Ram Rider",
+      "banner": "ram-rider.webp",
       "cards": [
-        "Battle Ram (Evo)",
-        "Lumberjack (Evo)",
-        "Bowler (Hero)",
-        "Arrows",
+        "Wizard (Evo)",
+        "Zap (Evo)",
         "Bandit",
-        "Giant Skeleton",
-        "Zappies",
-        "Mother Witch"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Bridge Spam"
-    },
-    {
-      "id": "bait",
-      "name": "Bait",
-      "cards": [
-        "Goblin Barrel (Evo)",
-        "Princess (Evo)",
-        "Knight (Hero)",
-        "Goblin Gang",
-        "Ice Spirit",
-        "Inferno Tower",
-        "The Log",
-        "Rocket"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Log Bait"
-    },
-    {
-      "id": "hog-rider",
-      "name": "Hog Rider",
-      "cards": [
-        "Cannon (Evo)",
-        "Skeletons (Evo)",
-        "Musketeer (Hero)",
-        "Fireball",
-        "Hog Rider",
-        "Ice Golem",
-        "Ice Spirit",
-        "The Log"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Hog 2.6"
-    },
-    {
-      "id": "golem",
-      "name": "Golem",
-      "cards": [
-        "Inferno Dragon (Evo)",
-        "Skeleton Army (Evo)",
-        "Night Witch",
-        "Goblin Curse",
-        "Golem",
-        "Miner",
-        "Skeleton King",
-        "Zap"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Golem Beatdown"
-    },
-    {
-      "id": "graveyard",
-      "name": "Graveyard",
-      "cards": [
-        "Furnace (Evo)",
-        "Knight (Evo)",
-        "Ice Wizard (Hero)",
         "Barbarian Barrel",
-        "Goblin Hut",
-        "Graveyard",
-        "Poison",
-        "Skeletons"
+        "Barbarian King",
+        "Ram Rider",
+        "Royal Ghost",
+        "Void"
       ],
       "tower": "Tower Princess",
-      "variant": "Graveyard"
-    },
-    {
-      "id": "x-bow",
-      "name": "X-Bow",
-      "cards": [
-        "Archers (Evo)",
-        "Tesla (Evo)",
-        "Knight (Hero)",
-        "Electro Spirit",
-        "Fireball",
-        "The Log",
-        "Skeletons",
-        "X-Bow"
-      ],
-      "tower": "Tower Princess",
-      "variant": "X-Bow 3.0"
+      "variant": "BK RamRider Void"
     },
     {
       "id": "minion-giant",
@@ -129,27 +51,29 @@
         "The Log"
       ],
       "tower": "Tower Princess",
-      "variant": "Minion Giant"
+      "variant": "MinionGiant AQ Lightning",
+      "banner": "minion-giant.webp"
     },
     {
-      "id": "goblin-drill",
-      "name": "Goblin Drill",
+      "id": "pekka-bridge-spam",
+      "name": "PEKKA Bridge Spam",
       "cards": [
-        "Goblin Drill (Evo)",
-        "Giant Snowball (Evo)",
-        "Knight (Hero)",
-        "Fire Spirit",
-        "Goblin Demolisher",
-        "Poison",
-        "Skeletons",
-        "Tesla"
+        "Battle Ram (Evo)",
+        "Lumberjack (Evo)",
+        "Bowler (Hero)",
+        "Arrows",
+        "Bandit",
+        "Giant Skeleton",
+        "Zappies",
+        "Mother Witch"
       ],
       "tower": "Tower Princess",
-      "variant": "Goblin Drill"
+      "variant": "EvoPEKKA RamRider",
+      "banner": "pekka-bridge-spam.webp"
     },
     {
-      "id": "elixir-golem",
-      "name": "Elixir Golem",
+      "id": "e-golem",
+      "name": "E-Golem",
       "cards": [
         "Skeleton Army (Evo)",
         "Witch (Evo)",
@@ -161,75 +85,46 @@
         "Skeleton King"
       ],
       "tower": "Tower Princess",
-      "variant": "Elixir Golem"
+      "variant": "EGolem EvoWitch SkeleKing",
+      "banner": "e-golem.webp"
     },
     {
-      "id": "mega-knight",
-      "name": "Mega Knight",
+      "id": "drill",
+      "name": "Drill",
       "cards": [
-        "Archer Queen (Evo)",
-        "Mega Knight (Evo)",
-        "Arrows",
-        "Bandit",
-        "Goblin Gang",
-        "Prince",
-        "Wall Breakers",
-        "Zap"
+        "Goblin Drill (Evo)",
+        "Giant Snowball (Evo)",
+        "Knight (Hero)",
+        "Fire Spirit",
+        "Goblin Demolisher",
+        "Poison",
+        "Skeletons",
+        "Tesla"
       ],
       "tower": "Tower Princess",
-      "variant": "Mega Knight"
+      "variant": "EvoDrill EvoSnowball",
+      "banner": "drill.webp"
     },
     {
-      "id": "mortar",
-      "name": "Mortar",
+      "id": "x-bow",
+      "name": "X-Bow",
       "cards": [
-        "Mortar (Evo)",
-        "Skeleton Barrel (Evo)",
-        "Ice Wizard (Hero)",
-        "Barbarian Barrel",
-        "Fireball",
-        "Goblin Gang",
-        "Cannon Cart",
-        "Rascals"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Mortar Bait"
-    },
-    {
-      "id": "lava-hound",
-      "name": "Lava Hound",
-      "cards": [
-        "Baby Dragon (Evo)",
-        "Zap (Evo)",
-        "Mega Minion (Hero)",
-        "Barbarians",
-        "Void",
-        "Flying Machine",
-        "Lava Hound",
-        "Tombstone"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Lava Hound"
-    },
-    {
-      "id": "royal-giant",
-      "name": "Royal Giant",
-      "cards": [
-        "Royal Ghost (Evo)",
-        "Royal Giant (Evo)",
-        "Barbarian Barrel (Hero)",
+        "Archers (Evo)",
+        "Tesla (Evo)",
+        "Knight (Hero)",
         "Electro Spirit",
         "Fireball",
-        "Fisherman",
-        "Hunter",
-        "Skeletons"
+        "The Log",
+        "Skeletons",
+        "X-Bow"
       ],
       "tower": "Tower Princess",
-      "variant": "RG Fisherman"
+      "variant": "X-Bow 3.0",
+      "banner": "x-bow.webp"
     },
     {
-      "id": "electro-giant",
-      "name": "Electro Giant",
+      "id": "e-giant",
+      "name": "E-Giant",
       "cards": [
         "Baby Dragon (Evo)",
         "Electro Giant (Evo)",
@@ -241,7 +136,93 @@
         "Mother Witch"
       ],
       "tower": "Tower Princess",
-      "variant": "Electro Giant"
+      "variant": "EGiant Bowler Lightning",
+      "banner": "e-giant.webp"
+    },
+    {
+      "id": "log-bait",
+      "name": "Log Bait",
+      "cards": [
+        "Goblin Barrel (Evo)",
+        "Princess (Evo)",
+        "Knight (Hero)",
+        "Goblin Gang",
+        "Ice Spirit",
+        "Inferno Tower",
+        "The Log",
+        "Rocket"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoBarrel EvoPrincess Bait",
+      "banner": "log-bait.webp"
+    },
+    {
+      "id": "golem",
+      "name": "Golem",
+      "cards": [
+        "Inferno Dragon (Evo)",
+        "Skeleton Army (Evo)",
+        "Night Witch",
+        "Goblin Curse",
+        "Golem",
+        "Miner",
+        "Skeleton King",
+        "Zap"
+      ],
+      "tower": "Tower Princess",
+      "variant": "Golem NW SkeleKing",
+      "banner": "golem.webp"
+    },
+    {
+      "id": "graveyard",
+      "name": "Graveyard",
+      "cards": [
+        "Furnace (Evo)",
+        "Knight (Evo)",
+        "Ice Wizard (Hero)",
+        "Barbarian Barrel",
+        "Goblin Hut",
+        "Graveyard",
+        "Poison",
+        "Skeletons"
+      ],
+      "tower": "Tower Princess",
+      "variant": "GY EvoFurnace",
+      "banner": "graveyard.webp"
+    },
+    {
+      "id": "recruits",
+      "name": "Recruits",
+      "banner": "recruits.webp",
+      "cards": [
+        "Goblin Cage (Evo)",
+        "Royal Recruits (Evo)",
+        "Barbarian Barrel",
+        "Fireball",
+        "Flying Machine",
+        "Golden Knight",
+        "Royal Hogs",
+        "Zappies"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoRecruits RHogs"
+    },
+    {
+      "id": "lava",
+      "name": "Lava",
+      "cards": [
+        "Baby Dragon (Evo)",
+        "Zap (Evo)",
+        "Mega Minion (Hero)",
+        "Barbarians",
+        "Void",
+        "Flying Machine",
+        "Lava Hound",
+        "Tombstone"
+      ],
+      "tower": "Tower Princess",
+      "variant": "Lava EvoBabyDrag MegaMinion",
+      "banner": "lava.webp"
     },
     {
       "id": "balloon",
@@ -257,55 +238,127 @@
         "Giant Snowball"
       ],
       "tower": "Tower Princess",
-      "variant": "Balloon Cycle"
+      "variant": "MinerLoon 2.9",
+      "banner": "balloon.webp"
     },
     {
-      "id": "goblin-giant",
-      "name": "Goblin Giant",
+      "id": "royal-giant",
+      "name": "Royal Giant",
       "cards": [
-        "Goblin Giant (Evo)",
-        "Zap (Evo)",
-        "Mini P.E.K.K.A (Hero)",
-        "Dark Prince",
-        "Electro Wizard",
-        "Heal Spirit",
-        "Rage",
-        "Sparky"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Goblin Giant Sparky"
-    },
-    {
-      "id": "three-musketeers",
-      "name": "Three Musketeers",
-      "cards": [
-        "Knight (Evo)",
-        "Elite Barbarians (Evo)",
-        "Archers",
-        "Three Musketeers",
-        "Monk",
-        "Elixir Collector",
-        "Rage",
-        "Heal Spirit"
-      ],
-      "tower": "Tower Princess",
-      "variant": "Three Musketeers"
-    },
-    {
-      "id": "miner",
-      "name": "Miner",
-      "cards": [
-        "Skeletons (Evo)",
-        "Tesla (Evo)",
-        "Dark Prince (Hero)",
-        "Miner",
+        "Royal Ghost (Evo)",
+        "Royal Giant (Evo)",
+        "Barbarian Barrel (Hero)",
         "Electro Spirit",
-        "Rocket",
-        "The Log",
-        "Royal Delivery"
+        "Fireball",
+        "Fisherman",
+        "Hunter",
+        "Skeletons"
       ],
       "tower": "Tower Princess",
-      "variant": "Miner"
+      "variant": "RG Fisherman Hunter",
+      "banner": "royal-giant.webp"
+    },
+    {
+      "id": "hyperbait",
+      "name": "Hyperbait",
+      "banner": "hyperbait.webp",
+      "cards": [
+        "Goblin Barrel (Evo)",
+        "Skeleton Army (Evo)",
+        "Valkyrie (Hero)",
+        "Berserker",
+        "Cannon",
+        "Dart Goblin",
+        "Ice Spirit",
+        "Princess"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoBarrel EvoSkarmy Valk Bait"
+    },
+    {
+      "id": "hog-26",
+      "name": "Hog 2.6",
+      "cards": [
+        "Cannon (Evo)",
+        "Skeletons (Evo)",
+        "Musketeer (Hero)",
+        "Fireball",
+        "Hog Rider",
+        "Ice Golem",
+        "Ice Spirit",
+        "The Log"
+      ],
+      "tower": "Tower Princess",
+      "variant": "Hog 2.6",
+      "banner": "hog-26.webp"
+    },
+    {
+      "id": "mortar",
+      "name": "Mortar",
+      "cards": [
+        "Mortar (Evo)",
+        "Skeleton Barrel (Evo)",
+        "Ice Wizard (Hero)",
+        "Barbarian Barrel",
+        "Fireball",
+        "Goblin Gang",
+        "Cannon Cart",
+        "Rascals"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoMortar EvoSkeleBarrel",
+      "banner": "mortar.webp"
+    },
+    {
+      "id": "hog-eq",
+      "name": "Hog EQ",
+      "banner": "hog-eq.webp",
+      "cards": [
+        "Cannon (Evo)",
+        "Firecracker (Evo)",
+        "Earthquake",
+        "Hog Rider",
+        "Knight",
+        "Mighty Miner",
+        "Skeletons",
+        "The Log"
+      ],
+      "tower": "Tower Princess",
+      "variant": "Hog EQ Firecracker"
+    },
+    {
+      "id": "mk-prince",
+      "name": "MK Prince",
+      "cards": [
+        "Archer Queen (Evo)",
+        "Mega Knight (Evo)",
+        "Arrows",
+        "Bandit",
+        "Goblin Gang",
+        "Prince",
+        "Wall Breakers",
+        "Zap"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoMK Prince WB",
+      "banner": "mk-prince.webp"
+    },
+    {
+      "id": "giant",
+      "name": "Giant",
+      "banner": "giant.webp",
+      "cards": [
+        "Giant (Evo)",
+        "P.E.K.K.A (Evo)",
+        "Arrows",
+        "Barbarian King",
+        "Fisherman",
+        "Skeletons",
+        "Void",
+        "Zap"
+      ],
+      "tower": "Tower Princess",
+      "variant": "EvoGiant EvoPEKKA"
     }
   ],
   "models": [
@@ -319,15 +372,15 @@
       },
       "released": "2026-12-11",
       "adapted": false,
-      "overall": 1537,
+      "overall": 1542,
       "main_deck": "golem",
-      "games": 3646,
-      "wins": 3098,
+      "games": 3940,
+      "wins": 3344,
       "license": "MIT",
       "env": "crforge 17.456",
       "params": 8925857,
       "main_list": {
-        "variant": "Golem Beatdown",
+        "variant": "Golem EBarbs Phoenix",
         "cards": [
           "Elite Barbarians (Evo)",
           "Zap (Evo)",
@@ -352,15 +405,15 @@
       },
       "released": "2026-12-09",
       "adapted": true,
-      "overall": 1519,
+      "overall": 1506,
       "main_deck": "golem",
-      "games": 3654,
-      "wins": 2991,
+      "games": 3944,
+      "wins": 3237,
       "license": "MIT",
       "env": "crforge 16.635.8",
       "params": 8527023,
       "main_list": {
-        "variant": "Golem Beatdown",
+        "variant": "Golem EBarbs Phoenix",
         "cards": [
           "Elite Barbarians (Evo)",
           "Zap (Evo)",
@@ -385,15 +438,15 @@
       },
       "released": "2026-10-31",
       "adapted": true,
-      "overall": 1307,
+      "overall": 1319,
       "main_deck": "graveyard",
-      "games": 3984,
-      "wins": 2448,
+      "games": 4266,
+      "wins": 2648,
       "license": "MIT",
       "env": "Author's own engine",
       "params": 35386366,
       "main_list": {
-        "variant": "Splashyard",
+        "variant": "GY IceWiz Tombstone",
         "cards": [
           "Baby Dragon (Evo)",
           "Knight (Evo)",
@@ -409,22 +462,22 @@
       }
     },
     {
-      "id": "sfnet",
-      "name": "SF-Net",
-      "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
+      "id": "royalefish-v275",
+      "name": "RoyaleFish v275",
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
       "author": {
-        "name": null,
-        "url": null
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
       },
-      "released": "2026-11-29",
+      "released": "2026-11-26",
       "adapted": true,
-      "overall": 1200,
+      "overall": 1233,
       "main_deck": null,
-      "games": 440,
-      "wins": 227,
-      "license": null,
-      "env": null,
-      "params": 25995538
+      "games": 982,
+      "wins": 504,
+      "license": "Apache-2.0",
+      "env": "RoyaleSim",
+      "params": 17506419
     },
     {
       "id": "firstlight-everlight",
@@ -436,17 +489,17 @@
       },
       "released": "2026-10-31",
       "adapted": true,
-      "overall": 1191,
+      "overall": 1210,
       "main_deck": null,
-      "games": 658,
-      "wins": 329,
+      "games": 934,
+      "wins": 480,
       "license": "Apache-2.0",
       "env": "FirstLight engine",
       "params": 17516531
     },
     {
-      "id": "royalefish-v275",
-      "name": "RoyaleFish v275",
+      "id": "royalefish-v3634",
+      "name": "RoyaleFish v3634",
       "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
       "author": {
         "name": "Sen_normal",
@@ -454,13 +507,61 @@
       },
       "released": "2026-11-26",
       "adapted": true,
-      "overall": 1186,
-      "main_deck": null,
-      "games": 702,
-      "wins": 330,
+      "overall": 1195,
+      "main_deck": "minion-giant",
+      "games": 3740,
+      "wins": 1549,
       "license": "Apache-2.0",
       "env": "RoyaleSim",
-      "params": 17506419
+      "params": 12817272,
+      "main_list": {
+        "variant": "MinionGiant Lightning",
+        "cards": [
+          "Bats (Evo)",
+          "Cannon (Evo)",
+          "Ice Wizard (Hero)",
+          "Barbarian Barrel",
+          "Knight",
+          "Lightning",
+          "Minion Giant",
+          "Skeletons"
+        ],
+        "tower": "Tower Princess",
+        "source": "minion-giant-bats-lightning"
+      }
+    },
+    {
+      "id": "lightprobe-v7",
+      "name": "Light Probe v7",
+      "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale",
+      "author": {
+        "name": "axiomgitt",
+        "url": "https://github.com/axiomgitt"
+      },
+      "released": "2026-12-07",
+      "adapted": true,
+      "overall": 1146,
+      "main_deck": "graveyard",
+      "games": 856,
+      "wins": 360,
+      "license": "MIT",
+      "env": "RoyaleSim",
+      "params": 17508787,
+      "main_list": {
+        "variant": "GY EvoFurnace",
+        "cards": [
+          "Furnace (Evo)",
+          "Knight (Evo)",
+          "Ice Wizard (Hero)",
+          "Barbarian Barrel",
+          "Goblin Hut",
+          "Graveyard",
+          "Poison",
+          "Skeletons"
+        ],
+        "tower": "Tower Princess",
+        "source": "graveyard-furnace-hut"
+      }
     },
     {
       "id": "royalefish-v1881",
@@ -472,10 +573,10 @@
       },
       "released": "2026-11-16",
       "adapted": true,
-      "overall": 1153,
-      "main_deck": "hog-rider",
-      "games": 572,
-      "wins": 271,
+      "overall": 1142,
+      "main_deck": "hog-26",
+      "games": 856,
+      "wins": 379,
       "license": "Apache-2.0",
       "env": "RoyaleSim",
       "params": 17506419,
@@ -496,39 +597,6 @@
       }
     },
     {
-      "id": "royalefish-v3634",
-      "name": "RoyaleFish v3634",
-      "url": "https://github.com/fabiospalla9-tech/RoyaleFish",
-      "author": {
-        "name": "Sen_normal",
-        "url": "https://github.com/fabiospalla9-tech"
-      },
-      "released": "2026-11-26",
-      "adapted": true,
-      "overall": 1146,
-      "main_deck": "minion-giant",
-      "games": 3472,
-      "wins": 1400,
-      "license": "Apache-2.0",
-      "env": "RoyaleSim",
-      "params": 12817272,
-      "main_list": {
-        "variant": "Minion Giant",
-        "cards": [
-          "Bats (Evo)",
-          "Cannon (Evo)",
-          "Ice Wizard (Hero)",
-          "Barbarian Barrel",
-          "Knight",
-          "Lightning",
-          "Minion Giant",
-          "Skeletons"
-        ],
-        "tower": "Tower Princess",
-        "source": "minion-giant-bats-lightning"
-      }
-    },
-    {
       "id": "buttercup",
       "name": "Buttercup",
       "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model",
@@ -538,15 +606,15 @@
       },
       "released": "2026-12-05",
       "adapted": true,
-      "overall": 1134,
-      "main_deck": "bridge-spam",
-      "games": 3496,
-      "wins": 1354,
+      "overall": 1142,
+      "main_deck": "pekka-bridge-spam",
+      "games": 3774,
+      "wins": 1471,
       "license": "Other",
       "env": "Author's own engine",
       "params": 32601131,
       "main_list": {
-        "variant": "Giant Skeleton",
+        "variant": "GiantSkeleton BattleRam",
         "cards": [
           "Battle Ram (Evo)",
           "Elite Barbarians (Evo)",
@@ -562,37 +630,22 @@
       }
     },
     {
-      "id": "lightprobe-v7",
-      "name": "Light Probe v7",
-      "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale",
+      "id": "sfnet",
+      "name": "SF-Net",
+      "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked",
       "author": {
-        "name": "axiomgitt",
-        "url": "https://github.com/axiomgitt"
+        "name": null,
+        "url": null
       },
-      "released": "2026-12-07",
+      "released": "2026-11-29",
       "adapted": true,
-      "overall": 1124,
-      "main_deck": "graveyard",
-      "games": 578,
-      "wins": 237,
-      "license": "MIT",
-      "env": "RoyaleSim",
-      "params": 17508787,
-      "main_list": {
-        "variant": "Graveyard",
-        "cards": [
-          "Furnace (Evo)",
-          "Knight (Evo)",
-          "Ice Wizard (Hero)",
-          "Barbarian Barrel",
-          "Goblin Hut",
-          "Graveyard",
-          "Poison",
-          "Skeletons"
-        ],
-        "tower": "Tower Princess",
-        "source": "graveyard-furnace-hut"
-      }
+      "overall": 1140,
+      "main_deck": null,
+      "games": 716,
+      "wins": 325,
+      "license": null,
+      "env": null,
+      "params": 25995538
     },
     {
       "id": "royalefish-general",
@@ -604,10 +657,10 @@
       },
       "released": "2026-11-24",
       "adapted": true,
-      "overall": 1096,
+      "overall": 1109,
       "main_deck": null,
-      "games": 3452,
-      "wins": 1144,
+      "games": 3736,
+      "wins": 1264,
       "license": "Apache-2.0",
       "env": "RoyaleSim",
       "params": 12817272
@@ -622,10 +675,10 @@
       },
       "released": "2026-09-07",
       "adapted": true,
-      "overall": 1050,
+      "overall": 1074,
       "main_deck": null,
-      "games": 606,
-      "wins": 226,
+      "games": 894,
+      "wins": 344,
       "license": "Apache-2.0",
       "env": "FirstLight engine",
       "params": 13210990
@@ -640,10 +693,10 @@
       },
       "released": "2026-12-08",
       "adapted": true,
-      "overall": 910,
+      "overall": 950,
       "main_deck": null,
-      "games": 3464,
-      "wins": 519,
+      "games": 3752,
+      "wins": 595,
       "license": "Apache-2.0",
       "env": "crforge 17.456",
       "params": 26751368
@@ -662,1873 +715,2461 @@
       "license": "GPL-3.0-only",
       "env": "crcore (crforge 16.635.8)",
       "params": 39092830,
-      "overall": 787,
-      "games": 516,
-      "wins": 47
+      "overall": 844,
+      "games": 778,
+      "wins": 84
     }
   ],
   "cells": [
     {
       "model": "golemsmash-v2",
       "deck": "royal-hogs",
-      "rating": 1619,
-      "games": 20,
-      "wins": 20
+      "rating": 1647,
+      "games": 22,
+      "wins": 22
     },
     {
       "model": "golemsmash-v2",
-      "deck": "bridge-spam",
-      "rating": 1602,
-      "games": 644,
-      "wins": 583
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "bait",
-      "rating": 1529,
-      "games": 636,
-      "wins": 527
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "hog-rider",
-      "rating": 1489,
-      "games": 654,
-      "wins": 532
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "golem",
-      "rating": 1595,
-      "games": 622,
-      "wins": 573
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "graveyard",
-      "rating": 1604,
+      "deck": "ram-rider",
+      "rating": 1516,
       "games": 28,
       "wins": 25
     },
     {
       "model": "golemsmash-v2",
-      "deck": "x-bow",
-      "rating": 1447,
-      "games": 624,
-      "wins": 505
-    },
-    {
-      "model": "golemsmash-v2",
       "deck": "minion-giant",
-      "rating": 1585,
-      "games": 18,
-      "wins": 17
+      "rating": 1649,
+      "games": 32,
+      "wins": 31
     },
     {
       "model": "golemsmash-v2",
-      "deck": "goblin-drill",
-      "rating": 1504,
-      "games": 72,
-      "wins": 56
+      "deck": "pekka-bridge-spam",
+      "rating": 1627,
+      "games": 652,
+      "wins": 590,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
     },
     {
       "model": "golemsmash-v2",
-      "deck": "elixir-golem",
-      "rating": 1493,
-      "games": 34,
-      "wins": 26
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "mega-knight",
-      "rating": 1638,
-      "games": 6,
-      "wins": 6
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "mortar",
-      "rating": 1611,
-      "games": 48,
-      "wins": 44
-    },
-    {
-      "model": "golemsmash-v2",
-      "deck": "lava-hound",
-      "rating": 1421,
-      "games": 46,
+      "deck": "e-golem",
+      "rating": 1529,
+      "games": 38,
       "wins": 30
     },
     {
       "model": "golemsmash-v2",
-      "deck": "royal-giant",
-      "rating": 1420,
-      "games": 26,
-      "wins": 18
+      "deck": "drill",
+      "rating": 1555,
+      "games": 78,
+      "wins": 62
     },
     {
       "model": "golemsmash-v2",
-      "deck": "electro-giant",
-      "rating": 1480,
-      "games": 36,
+      "deck": "x-bow",
+      "rating": 1487,
+      "games": 628,
+      "wins": 509
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "e-giant",
+      "rating": 1543,
+      "games": 42,
+      "wins": 35
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "log-bait",
+      "rating": 1549,
+      "games": 642,
+      "wins": 530
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "golem",
+      "rating": 1636,
+      "games": 628,
+      "wins": 579
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "graveyard",
+      "rating": 1599,
+      "games": 34,
       "wins": 29
     },
     {
       "model": "golemsmash-v2",
+      "deck": "recruits",
+      "rating": 1465,
+      "games": 34,
+      "wins": 27
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "lava",
+      "rating": 1489,
+      "games": 54,
+      "wins": 38
+    },
+    {
+      "model": "golemsmash-v2",
       "deck": "balloon",
-      "rating": 1367,
-      "games": 26,
-      "wins": 17
+      "rating": 1403,
+      "games": 32,
+      "wins": 22
     },
     {
       "model": "golemsmash-v2",
-      "deck": "goblin-giant",
-      "rating": 1628,
-      "games": 26,
-      "wins": 25
+      "deck": "royal-giant",
+      "rating": 1405,
+      "games": 34,
+      "wins": 21
     },
     {
       "model": "golemsmash-v2",
-      "deck": "three-musketeers",
-      "rating": 1484,
+      "deck": "hyperbait",
+      "rating": 1485,
+      "games": 26,
+      "wins": 21
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "hog-26",
+      "rating": 1520,
+      "games": 662,
+      "wins": 538
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "mortar",
+      "rating": 1644,
+      "games": 52,
+      "wins": 48
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "hog-eq",
+      "rating": 1587,
+      "games": 38,
+      "wins": 34
+    },
+    {
+      "model": "golemsmash-v2",
+      "deck": "mk-prince",
+      "rating": 1689,
       "games": 12,
-      "wins": 11
+      "wins": 12
     },
     {
       "model": "golemsmash-v2",
-      "deck": "miner",
-      "rating": 1384,
-      "games": 24,
-      "wins": 19
+      "deck": "giant",
+      "rating": 1526,
+      "games": 52,
+      "wins": 42,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
     },
     {
       "model": "golemsmash",
       "deck": "royal-hogs",
-      "rating": 1571,
-      "games": 24,
-      "wins": 22
+      "rating": 1544,
+      "games": 38,
+      "wins": 34
     },
     {
       "model": "golemsmash",
-      "deck": "bridge-spam",
-      "rating": 1597,
-      "games": 650,
-      "wins": 581
+      "deck": "ram-rider",
+      "rating": 1399,
+      "games": 28,
+      "wins": 21
     },
     {
       "model": "golemsmash",
-      "deck": "bait",
-      "rating": 1520,
-      "games": 628,
-      "wins": 512
+      "deck": "minion-giant",
+      "rating": 1572,
+      "games": 18,
+      "wins": 17
     },
     {
       "model": "golemsmash",
-      "deck": "hog-rider",
-      "rating": 1451,
-      "games": 646,
-      "wins": 494
+      "deck": "pekka-bridge-spam",
+      "rating": 1619,
+      "games": 656,
+      "wins": 587,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
     },
     {
       "model": "golemsmash",
-      "deck": "golem",
-      "rating": 1500,
-      "games": 628,
-      "wins": 535
+      "deck": "e-golem",
+      "rating": 1461,
+      "games": 46,
+      "wins": 36
     },
     {
       "model": "golemsmash",
-      "deck": "graveyard",
-      "rating": 1452,
-      "games": 52,
-      "wins": 39
+      "deck": "drill",
+      "rating": 1563,
+      "games": 74,
+      "wins": 62
     },
     {
       "model": "golemsmash",
       "deck": "x-bow",
-      "rating": 1417,
+      "rating": 1450,
       "games": 626,
       "wins": 479
     },
     {
       "model": "golemsmash",
-      "deck": "minion-giant",
-      "rating": 1574,
-      "games": 8,
-      "wins": 8
+      "deck": "e-giant",
+      "rating": 1683,
+      "games": 36,
+      "wins": 33
     },
     {
       "model": "golemsmash",
-      "deck": "goblin-drill",
-      "rating": 1516,
-      "games": 66,
-      "wins": 55
+      "deck": "log-bait",
+      "rating": 1539,
+      "games": 636,
+      "wins": 519
     },
     {
       "model": "golemsmash",
-      "deck": "elixir-golem",
-      "rating": 1423,
-      "games": 40,
-      "wins": 30
+      "deck": "golem",
+      "rating": 1532,
+      "games": 636,
+      "wins": 543
     },
     {
       "model": "golemsmash",
-      "deck": "mega-knight",
-      "rating": 1473,
-      "games": 8,
-      "wins": 7
+      "deck": "graveyard",
+      "rating": 1478,
+      "games": 56,
+      "wins": 42
     },
     {
       "model": "golemsmash",
-      "deck": "mortar",
-      "rating": 1549,
-      "games": 44,
-      "wins": 38
+      "deck": "recruits",
+      "rating": 1489,
+      "games": 32,
+      "wins": 27
     },
     {
       "model": "golemsmash",
-      "deck": "lava-hound",
-      "rating": 1530,
+      "deck": "lava",
+      "rating": 1601,
+      "games": 38,
+      "wins": 33
+    },
+    {
+      "model": "golemsmash",
+      "deck": "balloon",
+      "rating": 1650,
       "games": 32,
       "wins": 27
     },
     {
       "model": "golemsmash",
       "deck": "royal-giant",
-      "rating": 1489,
-      "games": 40,
-      "wins": 32
+      "rating": 1473,
+      "games": 48,
+      "wins": 38
     },
     {
       "model": "golemsmash",
-      "deck": "electro-giant",
-      "rating": 1626,
-      "games": 30,
-      "wins": 27
+      "deck": "hyperbait",
+      "rating": 1455,
+      "games": 32,
+      "wins": 26
     },
     {
       "model": "golemsmash",
-      "deck": "balloon",
-      "rating": 1607,
+      "deck": "hog-26",
+      "rating": 1477,
+      "games": 648,
+      "wins": 496
+    },
+    {
+      "model": "golemsmash",
+      "deck": "mortar",
+      "rating": 1562,
+      "games": 46,
+      "wins": 40
+    },
+    {
+      "model": "golemsmash",
+      "deck": "hog-eq",
+      "rating": 1524,
       "games": 28,
-      "wins": 23
+      "wins": 24
     },
     {
       "model": "golemsmash",
-      "deck": "goblin-giant",
-      "rating": 1654,
-      "games": 12,
-      "wins": 12
+      "deck": "mk-prince",
+      "rating": 1499,
+      "games": 10,
+      "wins": 9
     },
     {
       "model": "golemsmash",
-      "deck": "three-musketeers",
-      "rating": 1426,
-      "games": 22,
-      "wins": 14
-    },
-    {
-      "model": "golemsmash",
-      "deck": "miner",
-      "rating": 1356,
-      "games": 16,
-      "wins": 11
+      "deck": "giant",
+      "rating": 1556,
+      "games": 68,
+      "wins": 58,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
     },
     {
       "model": "crrl-ppo-724m",
       "deck": "royal-hogs",
-      "rating": 1333,
-      "games": 24,
-      "wins": 19
+      "rating": 1313,
+      "games": 30,
+      "wins": 23
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "bridge-spam",
-      "rating": 1358,
-      "games": 788,
-      "wins": 555
+      "deck": "ram-rider",
+      "rating": 1264,
+      "games": 36,
+      "wins": 22
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "bait",
-      "rating": 1318,
-      "games": 670,
-      "wins": 398
+      "deck": "minion-giant",
+      "rating": 1294,
+      "games": 16,
+      "wins": 9
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "hog-rider",
-      "rating": 1247,
+      "deck": "pekka-bridge-spam",
+      "rating": 1437,
+      "games": 30,
+      "wins": 26,
+      "list": {
+        "cards": [
+          "P.E.K.K.A (Evo)",
+          "Zap (Evo)",
+          "Bandit",
+          "Barbarian Barrel",
+          "Barbarian King",
+          "Mother Witch",
+          "Ram Rider",
+          "Royal Ghost"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoPEKKA RamRider"
+      }
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "e-golem",
+      "rating": 1337,
+      "games": 86,
+      "wins": 52
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "drill",
+      "rating": 1360,
+      "games": 58,
+      "wins": 35
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "x-bow",
+      "rating": 1273,
+      "games": 648,
+      "wins": 359
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "e-giant",
+      "rating": 1335,
+      "games": 34,
+      "wins": 20
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "log-bait",
+      "rating": 1337,
+      "games": 676,
+      "wins": 402
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "golem",
+      "rating": 1340,
+      "games": 644,
+      "wins": 415
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "graveyard",
+      "rating": 1334,
+      "games": 82,
+      "wins": 54
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "recruits",
+      "rating": 1306,
+      "games": 34,
+      "wins": 23
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "lava",
+      "rating": 1311,
+      "games": 38,
+      "wins": 25
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "balloon",
+      "rating": 1331,
+      "games": 46,
+      "wins": 32
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "royal-giant",
+      "rating": 1337,
+      "games": 58,
+      "wins": 40
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "hyperbait",
+      "rating": 1328,
+      "games": 28,
+      "wins": 20
+    },
+    {
+      "model": "crrl-ppo-724m",
+      "deck": "hog-26",
+      "rating": 1282,
       "games": 636,
       "wins": 334
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "golem",
-      "rating": 1302,
-      "games": 640,
-      "wins": 411
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "graveyard",
-      "rating": 1313,
+      "deck": "mortar",
+      "rating": 1378,
       "games": 78,
-      "wins": 52
+      "wins": 58
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "x-bow",
-      "rating": 1243,
-      "games": 642,
-      "wins": 355
+      "deck": "hog-eq",
+      "rating": 1270,
+      "games": 32,
+      "wins": 20
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "minion-giant",
-      "rating": 1260,
-      "games": 14,
-      "wins": 7
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "goblin-drill",
-      "rating": 1318,
-      "games": 56,
-      "wins": 33
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "elixir-golem",
-      "rating": 1302,
-      "games": 76,
-      "wins": 43
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "mega-knight",
-      "rating": 1269,
-      "games": 14,
+      "deck": "mk-prince",
+      "rating": 1279,
+      "games": 16,
       "wins": 10
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "mortar",
-      "rating": 1339,
-      "games": 70,
-      "wins": 50
+      "deck": "giant",
+      "rating": 1370,
+      "games": 56,
+      "wins": 43,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
     },
     {
-      "model": "crrl-ppo-724m",
-      "deck": "lava-hound",
-      "rating": 1230,
+      "model": "sfnet",
+      "deck": "royal-hogs",
+      "rating": 1137,
+      "games": 32,
+      "wins": 16
+    },
+    {
+      "model": "sfnet",
+      "deck": "ram-rider",
+      "rating": 1021,
+      "games": 34,
+      "wins": 7
+    },
+    {
+      "model": "sfnet",
+      "deck": "minion-giant",
+      "rating": 1123,
+      "games": 26,
+      "wins": 11
+    },
+    {
+      "model": "sfnet",
+      "deck": "pekka-bridge-spam",
+      "rating": 1329,
+      "games": 30,
+      "wins": 23,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "sfnet",
+      "deck": "e-golem",
+      "rating": 1214,
+      "games": 26,
+      "wins": 16
+    },
+    {
+      "model": "sfnet",
+      "deck": "drill",
+      "rating": 1060,
+      "games": 36,
+      "wins": 11
+    },
+    {
+      "model": "sfnet",
+      "deck": "x-bow",
+      "rating": 1097,
+      "games": 36,
+      "wins": 17
+    },
+    {
+      "model": "sfnet",
+      "deck": "e-giant",
+      "rating": 1121,
+      "games": 26,
+      "wins": 10
+    },
+    {
+      "model": "sfnet",
+      "deck": "log-bait",
+      "rating": 1136,
+      "games": 30,
+      "wins": 13
+    },
+    {
+      "model": "sfnet",
+      "deck": "golem",
+      "rating": 1321,
+      "games": 22,
+      "wins": 17
+    },
+    {
+      "model": "sfnet",
+      "deck": "graveyard",
+      "rating": 1141,
+      "games": 22,
+      "wins": 7
+    },
+    {
+      "model": "sfnet",
+      "deck": "recruits",
+      "rating": 1163,
+      "games": 38,
+      "wins": 18
+    },
+    {
+      "model": "sfnet",
+      "deck": "lava",
+      "rating": 1178,
+      "games": 26,
+      "wins": 11
+    },
+    {
+      "model": "sfnet",
+      "deck": "balloon",
+      "rating": 1204,
+      "games": 24,
+      "wins": 13
+    },
+    {
+      "model": "sfnet",
+      "deck": "royal-giant",
+      "rating": 1084,
+      "games": 26,
+      "wins": 9
+    },
+    {
+      "model": "sfnet",
+      "deck": "hyperbait",
+      "rating": 1204,
+      "games": 26,
+      "wins": 16
+    },
+    {
+      "model": "sfnet",
+      "deck": "hog-26",
+      "rating": 1114,
+      "games": 30,
+      "wins": 14
+    },
+    {
+      "model": "sfnet",
+      "deck": "mortar",
+      "rating": 1204,
+      "games": 26,
+      "wins": 11
+    },
+    {
+      "model": "sfnet",
+      "deck": "hog-eq",
+      "rating": 1106,
+      "games": 30,
+      "wins": 11
+    },
+    {
+      "model": "sfnet",
+      "deck": "mk-prince",
+      "rating": 1281,
+      "games": 32,
+      "wins": 20
+    },
+    {
+      "model": "sfnet",
+      "deck": "giant",
+      "rating": 1255,
+      "games": 24,
+      "wins": 16,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "royal-hogs",
+      "rating": 1114,
+      "games": 26,
+      "wins": 12
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "ram-rider",
+      "rating": 1282,
+      "games": 32,
+      "wins": 21
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "minion-giant",
+      "rating": 1217,
+      "games": 22,
+      "wins": 12
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "pekka-bridge-spam",
+      "rating": 1363,
+      "games": 144,
+      "wins": 92,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "e-golem",
+      "rating": 1284,
+      "games": 38,
+      "wins": 20
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "drill",
+      "rating": 1094,
+      "games": 32,
+      "wins": 8
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "x-bow",
+      "rating": 1072,
+      "games": 34,
+      "wins": 11
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "e-giant",
+      "rating": 1234,
+      "games": 30,
+      "wins": 12
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "log-bait",
+      "rating": 1240,
+      "games": 102,
+      "wins": 54
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "golem",
+      "rating": 1269,
+      "games": 28,
+      "wins": 18
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "graveyard",
+      "rating": 1125,
+      "games": 32,
+      "wins": 11
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "recruits",
+      "rating": 1249,
+      "games": 22,
+      "wins": 11
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "lava",
+      "rating": 1292,
+      "games": 30,
+      "wins": 18
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "balloon",
+      "rating": 1160,
+      "games": 20,
+      "wins": 10
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "royal-giant",
+      "rating": 1206,
+      "games": 42,
+      "wins": 19
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "hyperbait",
+      "rating": 1266,
+      "games": 30,
+      "wins": 22
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "hog-26",
+      "rating": 1093,
+      "games": 42,
+      "wins": 11
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "mortar",
+      "rating": 1289,
+      "games": 22,
+      "wins": 16
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "hog-eq",
+      "rating": 1166,
+      "games": 34,
+      "wins": 17
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "mk-prince",
+      "rating": 1274,
+      "games": 18,
+      "wins": 13
+    },
+    {
+      "model": "firstlight-everlight",
+      "deck": "giant",
+      "rating": 1178,
+      "games": 28,
+      "wins": 11,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "royal-hogs",
+      "rating": 1202,
+      "games": 36,
+      "wins": 23
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "ram-rider",
+      "rating": 1274,
+      "games": 24,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "minion-giant",
+      "rating": 1233,
+      "games": 16,
+      "wins": 8
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "pekka-bridge-spam",
+      "rating": 1363,
+      "games": 174,
+      "wins": 109,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "e-golem",
+      "rating": 1208,
+      "games": 32,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "drill",
+      "rating": 1127,
+      "games": 28,
+      "wins": 10
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "x-bow",
+      "rating": 1208,
+      "games": 74,
+      "wins": 37
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "e-giant",
+      "rating": 1240,
+      "games": 26,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "log-bait",
+      "rating": 1250,
+      "games": 54,
+      "wins": 19
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "golem",
+      "rating": 1328,
+      "games": 58,
+      "wins": 39
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "graveyard",
+      "rating": 1173,
+      "games": 40,
+      "wins": 13
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "recruits",
+      "rating": 1354,
+      "games": 30,
+      "wins": 24
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "lava",
+      "rating": 1194,
+      "games": 30,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "balloon",
+      "rating": 1187,
+      "games": 34,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "royal-giant",
+      "rating": 1164,
+      "games": 30,
+      "wins": 13
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "hyperbait",
+      "rating": 1258,
+      "games": 24,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "hog-26",
+      "rating": 1201,
+      "games": 60,
+      "wins": 20
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "mortar",
+      "rating": 1301,
+      "games": 28,
+      "wins": 12
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "hog-eq",
+      "rating": 1104,
+      "games": 24,
+      "wins": 8
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "mk-prince",
+      "rating": 1126,
+      "games": 10,
+      "wins": 3
+    },
+    {
+      "model": "royalefish-v275",
+      "deck": "giant",
+      "rating": 1276,
+      "games": 26,
+      "wins": 15,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "royal-hogs",
+      "rating": 1157,
+      "games": 28,
+      "wins": 16
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "ram-rider",
+      "rating": 1129,
+      "games": 30,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "minion-giant",
+      "rating": 1182,
+      "games": 24,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "pekka-bridge-spam",
+      "rating": 1338,
+      "games": 64,
+      "wins": 42,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "e-golem",
+      "rating": 1148,
+      "games": 44,
+      "wins": 17
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "drill",
+      "rating": 1069,
+      "games": 44,
+      "wins": 18
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "x-bow",
+      "rating": 1089,
+      "games": 38,
+      "wins": 12
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "e-giant",
+      "rating": 1032,
+      "games": 30,
+      "wins": 8
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "log-bait",
+      "rating": 1146,
+      "games": 50,
+      "wins": 25
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "golem",
+      "rating": 1162,
+      "games": 36,
+      "wins": 18
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "graveyard",
+      "rating": 1138,
+      "games": 40,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "recruits",
+      "rating": 1185,
+      "games": 28,
+      "wins": 15
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "lava",
+      "rating": 1209,
+      "games": 30,
+      "wins": 11
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "balloon",
+      "rating": 1221,
+      "games": 34,
+      "wins": 22
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "royal-giant",
+      "rating": 1032,
+      "games": 32,
+      "wins": 10
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "hyperbait",
+      "rating": 1090,
+      "games": 30,
+      "wins": 10
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "hog-26",
+      "rating": 1042,
+      "games": 48,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-v1881",
+      "deck": "mortar",
+      "rating": 1191,
       "games": 32,
       "wins": 19
     },
     {
-      "model": "crrl-ppo-724m",
-      "deck": "royal-giant",
-      "rating": 1341,
-      "games": 50,
-      "wins": 35
+      "model": "royalefish-v1881",
+      "deck": "hog-eq",
+      "rating": 1095,
+      "games": 38,
+      "wins": 12
     },
     {
-      "model": "crrl-ppo-724m",
-      "deck": "electro-giant",
-      "rating": 1314,
-      "games": 28,
-      "wins": 18
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "balloon",
-      "rating": 1285,
-      "games": 40,
-      "wins": 27
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "goblin-giant",
-      "rating": 1395,
-      "games": 26,
-      "wins": 21
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "three-musketeers",
-      "rating": 1322,
-      "games": 36,
-      "wins": 23
-    },
-    {
-      "model": "crrl-ppo-724m",
-      "deck": "miner",
-      "rating": 1142,
-      "games": 20,
+      "model": "royalefish-v1881",
+      "deck": "mk-prince",
+      "rating": 1071,
+      "games": 14,
       "wins": 6
     },
     {
-      "model": "sfnet",
-      "deck": "royal-hogs",
-      "rating": 1201,
-      "games": 26,
-      "wins": 16
-    },
-    {
-      "model": "sfnet",
-      "deck": "bridge-spam",
-      "rating": 1388,
-      "games": 26,
-      "wins": 23
-    },
-    {
-      "model": "sfnet",
-      "deck": "bait",
-      "rating": 1135,
-      "games": 26,
-      "wins": 11
-    },
-    {
-      "model": "sfnet",
-      "deck": "hog-rider",
+      "model": "royalefish-v1881",
+      "deck": "giant",
       "rating": 1142,
+      "games": 24,
+      "wins": 10,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "royal-hogs",
+      "rating": 1145,
       "games": 22,
       "wins": 12
     },
     {
-      "model": "sfnet",
-      "deck": "golem",
-      "rating": 1316,
-      "games": 20,
+      "model": "royalefish-v3634",
+      "deck": "ram-rider",
+      "rating": 1268,
+      "games": 26,
       "wins": 15
     },
     {
-      "model": "sfnet",
-      "deck": "graveyard",
-      "rating": 1150,
-      "games": 20,
-      "wins": 7
-    },
-    {
-      "model": "sfnet",
-      "deck": "x-bow",
-      "rating": 1064,
-      "games": 26,
-      "wins": 12
-    },
-    {
-      "model": "sfnet",
+      "model": "royalefish-v3634",
       "deck": "minion-giant",
-      "rating": 1138,
-      "games": 22,
-      "wins": 11
+      "rating": 1176,
+      "games": 14,
+      "wins": 6
     },
     {
-      "model": "sfnet",
-      "deck": "goblin-drill",
-      "rating": 1138,
-      "games": 22,
-      "wins": 9
+      "model": "royalefish-v3634",
+      "deck": "pekka-bridge-spam",
+      "rating": 1277,
+      "games": 660,
+      "wins": 353,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
     },
     {
-      "model": "sfnet",
-      "deck": "elixir-golem",
-      "rating": 1199,
-      "games": 22,
-      "wins": 14
-    },
-    {
-      "model": "sfnet",
-      "deck": "mega-knight",
-      "rating": 1246,
-      "games": 24,
-      "wins": 14
-    },
-    {
-      "model": "sfnet",
-      "deck": "mortar",
-      "rating": 1206,
-      "games": 20,
-      "wins": 10
-    },
-    {
-      "model": "sfnet",
-      "deck": "lava-hound",
-      "rating": 1146,
-      "games": 20,
-      "wins": 7
-    },
-    {
-      "model": "sfnet",
-      "deck": "royal-giant",
-      "rating": 1099,
+      "model": "royalefish-v3634",
+      "deck": "e-golem",
+      "rating": 1197,
       "games": 22,
       "wins": 8
     },
     {
-      "model": "sfnet",
-      "deck": "electro-giant",
-      "rating": 1149,
-      "games": 22,
-      "wins": 10
+      "model": "royalefish-v3634",
+      "deck": "drill",
+      "rating": 1153,
+      "games": 34,
+      "wins": 15
     },
     {
-      "model": "sfnet",
+      "model": "royalefish-v3634",
+      "deck": "x-bow",
+      "rating": 1120,
+      "games": 626,
+      "wins": 220
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "e-giant",
+      "rating": 1192,
+      "games": 20,
+      "wins": 8
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "log-bait",
+      "rating": 1169,
+      "games": 630,
+      "wins": 230
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "golem",
+      "rating": 1222,
+      "games": 630,
+      "wins": 294
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "graveyard",
+      "rating": 1248,
+      "games": 54,
+      "wins": 30
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "recruits",
+      "rating": 1249,
+      "games": 32,
+      "wins": 21
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "lava",
+      "rating": 1200,
+      "games": 30,
+      "wins": 9
+    },
+    {
+      "model": "royalefish-v3634",
       "deck": "balloon",
-      "rating": 1172,
-      "games": 20,
-      "wins": 10
-    },
-    {
-      "model": "sfnet",
-      "deck": "goblin-giant",
-      "rating": 1215,
-      "games": 20,
-      "wins": 10
-    },
-    {
-      "model": "sfnet",
-      "deck": "three-musketeers",
-      "rating": 1286,
-      "games": 20,
+      "rating": 1149,
+      "games": 32,
       "wins": 14
     },
     {
-      "model": "sfnet",
-      "deck": "miner",
-      "rating": 940,
-      "games": 20,
-      "wins": 2
+      "model": "royalefish-v3634",
+      "deck": "royal-giant",
+      "rating": 1005,
+      "games": 28,
+      "wins": 7
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "hyperbait",
+      "rating": 1243,
+      "games": 30,
+      "wins": 17
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "hog-26",
+      "rating": 1094,
+      "games": 634,
+      "wins": 173
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "mortar",
+      "rating": 1253,
+      "games": 34,
+      "wins": 18
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "hog-eq",
+      "rating": 1235,
+      "games": 26,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "mk-prince",
+      "rating": 1197,
+      "games": 16,
+      "wins": 9
+    },
+    {
+      "model": "royalefish-v3634",
+      "deck": "giant",
+      "rating": 1250,
+      "games": 22,
+      "wins": 16,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
     },
     {
       "model": "buttercup",
       "deck": "royal-hogs",
-      "rating": 1067,
-      "games": 20,
+      "rating": 1035,
+      "games": 26,
       "wins": 10
     },
     {
       "model": "buttercup",
-      "deck": "bridge-spam",
-      "rating": 1232,
-      "games": 666,
-      "wins": 342
-    },
-    {
-      "model": "buttercup",
-      "deck": "bait",
+      "deck": "ram-rider",
       "rating": 1140,
-      "games": 632,
-      "wins": 220
+      "games": 32,
+      "wins": 13
     },
     {
       "model": "buttercup",
-      "deck": "hog-rider",
-      "rating": 995,
+      "deck": "minion-giant",
+      "rating": 1027,
+      "games": 12,
+      "wins": 3
+    },
+    {
+      "model": "buttercup",
+      "deck": "pekka-bridge-spam",
+      "rating": 1249,
+      "games": 682,
+      "wins": 352,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "buttercup",
+      "deck": "e-golem",
+      "rating": 1231,
+      "games": 34,
+      "wins": 17
+    },
+    {
+      "model": "buttercup",
+      "deck": "drill",
+      "rating": 1145,
+      "games": 24,
+      "wins": 10
+    },
+    {
+      "model": "buttercup",
+      "deck": "x-bow",
+      "rating": 1036,
+      "games": 630,
+      "wins": 173
+    },
+    {
+      "model": "buttercup",
+      "deck": "e-giant",
+      "rating": 1246,
+      "games": 28,
+      "wins": 13
+    },
+    {
+      "model": "buttercup",
+      "deck": "log-bait",
+      "rating": 1142,
       "games": 634,
+      "wins": 222
+    },
+    {
+      "model": "buttercup",
+      "deck": "golem",
+      "rating": 1267,
+      "games": 634,
+      "wins": 348
+    },
+    {
+      "model": "buttercup",
+      "deck": "graveyard",
+      "rating": 1227,
+      "games": 22,
+      "wins": 11
+    },
+    {
+      "model": "buttercup",
+      "deck": "recruits",
+      "rating": 1203,
+      "games": 24,
+      "wins": 14
+    },
+    {
+      "model": "buttercup",
+      "deck": "lava",
+      "rating": 1289,
+      "games": 48,
+      "wins": 24
+    },
+    {
+      "model": "buttercup",
+      "deck": "balloon",
+      "rating": 1177,
+      "games": 22,
+      "wins": 12
+    },
+    {
+      "model": "buttercup",
+      "deck": "royal-giant",
+      "rating": 1083,
+      "games": 32,
+      "wins": 14
+    },
+    {
+      "model": "buttercup",
+      "deck": "hyperbait",
+      "rating": 1204,
+      "games": 28,
+      "wins": 17
+    },
+    {
+      "model": "buttercup",
+      "deck": "hog-26",
+      "rating": 1017,
+      "games": 638,
       "wins": 133
     },
     {
       "model": "buttercup",
-      "deck": "golem",
-      "rating": 1237,
-      "games": 626,
-      "wins": 343
+      "deck": "mortar",
+      "rating": 1253,
+      "games": 28,
+      "wins": 14
     },
     {
       "model": "buttercup",
-      "deck": "graveyard",
-      "rating": 1195,
-      "games": 18,
-      "wins": 9
-    },
-    {
-      "model": "buttercup",
-      "deck": "x-bow",
-      "rating": 1029,
-      "games": 622,
-      "wins": 171
-    },
-    {
-      "model": "buttercup",
-      "deck": "minion-giant",
-      "rating": 1020,
-      "games": 8,
-      "wins": 2
-    },
-    {
-      "model": "buttercup",
-      "deck": "goblin-drill",
-      "rating": 1129,
-      "games": 16,
+      "deck": "hog-eq",
+      "rating": 997,
+      "games": 36,
       "wins": 6
     },
     {
       "model": "buttercup",
-      "deck": "elixir-golem",
-      "rating": 1219,
-      "games": 22,
-      "wins": 11
+      "deck": "mk-prince",
+      "rating": 1194,
+      "games": 14,
+      "wins": 7
     },
     {
       "model": "buttercup",
-      "deck": "mega-knight",
-      "rating": 1078,
-      "games": 10,
+      "deck": "giant",
+      "rating": 1150,
+      "games": 28,
+      "wins": 10,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "royal-hogs",
+      "rating": 1137,
+      "games": 32,
+      "wins": 18
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "ram-rider",
+      "rating": 1172,
+      "games": 26,
+      "wins": 12
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "minion-giant",
+      "rating": 1184,
+      "games": 16,
+      "wins": 6
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "pekka-bridge-spam",
+      "rating": 1367,
+      "games": 30,
+      "wins": 23,
+      "list": {
+        "cards": [
+          "P.E.K.K.A (Evo)",
+          "Zap (Evo)",
+          "Bandit",
+          "Barbarian Barrel",
+          "Barbarian King",
+          "Mother Witch",
+          "Ram Rider",
+          "Royal Ghost"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoPEKKA RamRider"
+      }
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "e-golem",
+      "rating": 1161,
+      "games": 32,
+      "wins": 14
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "drill",
+      "rating": 1044,
+      "games": 22,
       "wins": 4
     },
     {
-      "model": "buttercup",
-      "deck": "mortar",
-      "rating": 1215,
-      "games": 24,
+      "model": "lightprobe-v7",
+      "deck": "x-bow",
+      "rating": 948,
+      "games": 34,
+      "wins": 6
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "e-giant",
+      "rating": 1134,
+      "games": 32,
+      "wins": 16
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "log-bait",
+      "rating": 1118,
+      "games": 30,
+      "wins": 9
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "golem",
+      "rating": 1038,
+      "games": 34,
       "wins": 10
     },
     {
-      "model": "buttercup",
-      "deck": "lava-hound",
-      "rating": 1253,
-      "games": 46,
-      "wins": 23
+      "model": "lightprobe-v7",
+      "deck": "graveyard",
+      "rating": 1148,
+      "games": 34,
+      "wins": 14
     },
     {
-      "model": "buttercup",
-      "deck": "royal-giant",
-      "rating": 1105,
-      "games": 24,
-      "wins": 12
+      "model": "lightprobe-v7",
+      "deck": "recruits",
+      "rating": 1185,
+      "games": 32,
+      "wins": 18
     },
     {
-      "model": "buttercup",
-      "deck": "electro-giant",
-      "rating": 1217,
-      "games": 26,
-      "wins": 13
+      "model": "lightprobe-v7",
+      "deck": "lava",
+      "rating": 1067,
+      "games": 32,
+      "wins": 10
     },
     {
-      "model": "buttercup",
+      "model": "lightprobe-v7",
       "deck": "balloon",
-      "rating": 1193,
-      "games": 20,
+      "rating": 1137,
+      "games": 30,
       "wins": 12
     },
     {
-      "model": "buttercup",
-      "deck": "goblin-giant",
-      "rating": 1143,
-      "games": 20,
-      "wins": 12
-    },
-    {
-      "model": "buttercup",
-      "deck": "three-musketeers",
-      "rating": 1017,
-      "games": 24,
+      "model": "lightprobe-v7",
+      "deck": "royal-giant",
+      "rating": 973,
+      "games": 22,
       "wins": 5
     },
     {
-      "model": "buttercup",
-      "deck": "miner",
-      "rating": 1091,
-      "games": 14,
-      "wins": 5
-    },
-    {
-      "model": "royalefish-general",
-      "deck": "royal-hogs",
-      "rating": 1009,
+      "model": "lightprobe-v7",
+      "deck": "hyperbait",
+      "rating": 1122,
       "games": 28,
       "wins": 12
     },
     {
-      "model": "royalefish-general",
-      "deck": "bridge-spam",
-      "rating": 1213,
-      "games": 674,
-      "wins": 324
+      "model": "lightprobe-v7",
+      "deck": "hog-26",
+      "rating": 1061,
+      "games": 54,
+      "wins": 11
     },
     {
-      "model": "royalefish-general",
-      "deck": "bait",
-      "rating": 1101,
-      "games": 608,
-      "wins": 177
-    },
-    {
-      "model": "royalefish-general",
-      "deck": "hog-rider",
-      "rating": 916,
-      "games": 618,
-      "wins": 84
-    },
-    {
-      "model": "royalefish-general",
-      "deck": "golem",
-      "rating": 1163,
-      "games": 614,
-      "wins": 266
-    },
-    {
-      "model": "royalefish-general",
-      "deck": "graveyard",
-      "rating": 1182,
-      "games": 22,
+      "model": "lightprobe-v7",
+      "deck": "mortar",
+      "rating": 1187,
+      "games": 32,
       "wins": 15
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "hog-eq",
+      "rating": 1091,
+      "games": 26,
+      "wins": 10
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "mk-prince",
+      "rating": 1264,
+      "games": 26,
+      "wins": 13
+    },
+    {
+      "model": "lightprobe-v7",
+      "deck": "giant",
+      "rating": 1122,
+      "games": 28,
+      "wins": 14,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "royal-hogs",
+      "rating": 1005,
+      "games": 40,
+      "wins": 14
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "ram-rider",
+      "rating": 1159,
+      "games": 30,
+      "wins": 12
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "minion-giant",
+      "rating": 923,
+      "games": 18,
+      "wins": 2
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "pekka-bridge-spam",
+      "rating": 1228,
+      "games": 684,
+      "wins": 328,
+      "list": {
+        "cards": [
+          "Battle Ram (Evo)",
+          "Lumberjack (Evo)",
+          "Bowler (Hero)",
+          "Arrows",
+          "Bandit",
+          "Giant Skeleton",
+          "Zappies",
+          "Mother Witch"
+        ],
+        "tower": "Tower Princess",
+        "variant": "BattleRam GiantSkeleton"
+      }
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "e-golem",
+      "rating": 1173,
+      "games": 28,
+      "wins": 13
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "drill",
+      "rating": 1133,
+      "games": 34,
+      "wins": 14
     },
     {
       "model": "royalefish-general",
       "deck": "x-bow",
-      "rating": 1004,
-      "games": 620,
+      "rating": 1006,
+      "games": 626,
       "wins": 147
     },
     {
       "model": "royalefish-general",
-      "deck": "minion-giant",
-      "rating": 970,
-      "games": 8,
-      "wins": 0
+      "deck": "e-giant",
+      "rating": 1113,
+      "games": 22,
+      "wins": 7
     },
     {
       "model": "royalefish-general",
-      "deck": "goblin-drill",
-      "rating": 1110,
-      "games": 30,
-      "wins": 14
+      "deck": "log-bait",
+      "rating": 1097,
+      "games": 614,
+      "wins": 177
     },
     {
       "model": "royalefish-general",
-      "deck": "elixir-golem",
-      "rating": 1165,
-      "games": 28,
-      "wins": 13
+      "deck": "golem",
+      "rating": 1189,
+      "games": 622,
+      "wins": 272
     },
     {
       "model": "royalefish-general",
-      "deck": "mega-knight",
-      "rating": 1116,
-      "games": 10,
-      "wins": 4
-    },
-    {
-      "model": "royalefish-general",
-      "deck": "mortar",
+      "deck": "graveyard",
       "rating": 1179,
+      "games": 32,
+      "wins": 19
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "recruits",
+      "rating": 1231,
       "games": 26,
       "wins": 16
     },
     {
       "model": "royalefish-general",
-      "deck": "lava-hound",
-      "rating": 1174,
-      "games": 22,
-      "wins": 9
+      "deck": "lava",
+      "rating": 1239,
+      "games": 26,
+      "wins": 13
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "balloon",
+      "rating": 1050,
+      "games": 26,
+      "wins": 12
     },
     {
       "model": "royalefish-general",
       "deck": "royal-giant",
-      "rating": 1066,
+      "rating": 1064,
       "games": 28,
       "wins": 11
     },
     {
       "model": "royalefish-general",
-      "deck": "electro-giant",
-      "rating": 1112,
-      "games": 12,
-      "wins": 4
+      "deck": "hyperbait",
+      "rating": 1144,
+      "games": 30,
+      "wins": 15
     },
     {
       "model": "royalefish-general",
-      "deck": "balloon",
-      "rating": 1042,
-      "games": 20,
+      "deck": "hog-26",
+      "rating": 936,
+      "games": 624,
+      "wins": 85
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "mortar",
+      "rating": 1174,
+      "games": 34,
+      "wins": 19
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "hog-eq",
+      "rating": 1064,
+      "games": 30,
+      "wins": 11
+    },
+    {
+      "model": "royalefish-general",
+      "deck": "mk-prince",
+      "rating": 1165,
+      "games": 18,
       "wins": 8
     },
     {
       "model": "royalefish-general",
-      "deck": "goblin-giant",
-      "rating": 1205,
-      "games": 18,
+      "deck": "giant",
+      "rating": 1198,
+      "games": 28,
+      "wins": 14,
+      "list": {
+        "cards": [
+          "Witch (Evo)",
+          "Elite Barbarians (Evo)",
+          "Giant (Hero)",
+          "Mini P.E.K.K.A",
+          "Elixir Collector",
+          "Arrows",
+          "Rage",
+          "Heal Spirit"
+        ],
+        "tower": "Tower Princess",
+        "variant": "Giant Pump EBarbs"
+      }
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "royal-hogs",
+      "rating": 906,
+      "games": 26,
+      "wins": 8
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "ram-rider",
+      "rating": 1123,
+      "games": 24,
       "wins": 10
     },
     {
-      "model": "royalefish-general",
-      "deck": "three-musketeers",
-      "rating": 1095,
-      "games": 20,
-      "wins": 9
+      "model": "firstlight-general",
+      "deck": "minion-giant",
+      "rating": 1010,
+      "games": 12,
+      "wins": 2
     },
     {
-      "model": "royalefish-general",
-      "deck": "miner",
-      "rating": 1070,
-      "games": 20,
-      "wins": 7
+      "model": "firstlight-general",
+      "deck": "pekka-bridge-spam",
+      "rating": 1223,
+      "games": 30,
+      "wins": 16,
+      "list": {
+        "cards": [
+          "P.E.K.K.A (Evo)",
+          "Zap (Evo)",
+          "Bandit",
+          "Barbarian Barrel",
+          "Barbarian King",
+          "Mother Witch",
+          "Ram Rider",
+          "Royal Ghost"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoPEKKA RamRider"
+      }
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "e-golem",
+      "rating": 1181,
+      "games": 38,
+      "wins": 17
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "drill",
+      "rating": 905,
+      "games": 36,
+      "wins": 4
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "x-bow",
+      "rating": 889,
+      "games": 36,
+      "wins": 5
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "e-giant",
+      "rating": 1081,
+      "games": 32,
+      "wins": 8
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "log-bait",
+      "rating": 1135,
+      "games": 68,
+      "wins": 32
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "golem",
+      "rating": 1185,
+      "games": 64,
+      "wins": 36
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "graveyard",
+      "rating": 1132,
+      "games": 38,
+      "wins": 14
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "recruits",
+      "rating": 1230,
+      "games": 38,
+      "wins": 19
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "lava",
+      "rating": 1047,
+      "games": 38,
+      "wins": 17
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "balloon",
+      "rating": 1034,
+      "games": 32,
+      "wins": 12
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "royal-giant",
+      "rating": 1041,
+      "games": 24,
+      "wins": 6
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "hyperbait",
+      "rating": 1163,
+      "games": 36,
+      "wins": 19
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "hog-26",
+      "rating": 955,
+      "games": 58,
+      "wins": 17
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "mortar",
+      "rating": 1172,
+      "games": 26,
+      "wins": 14
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "hog-eq",
+      "rating": 1118,
+      "games": 24,
+      "wins": 8
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "mk-prince",
+      "rating": 1122,
+      "games": 16,
+      "wins": 6
+    },
+    {
+      "model": "firstlight-general",
+      "deck": "giant",
+      "rating": 1099,
+      "games": 26,
+      "wins": 12,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
     },
     {
       "model": "clashformer-v4",
       "deck": "royal-hogs",
-      "rating": 796,
-      "games": 24,
+      "rating": 784,
+      "games": 30,
       "wins": 4
     },
     {
       "model": "clashformer-v4",
-      "deck": "bridge-spam",
-      "rating": 1043,
-      "games": 656,
-      "wins": 174
+      "deck": "ram-rider",
+      "rating": 974,
+      "games": 26,
+      "wins": 6
     },
     {
       "model": "clashformer-v4",
-      "deck": "bait",
-      "rating": 954,
-      "games": 622,
+      "deck": "minion-giant",
+      "rating": 845,
+      "games": 22,
+      "wins": 4
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "pekka-bridge-spam",
+      "rating": 1107,
+      "games": 32,
+      "wins": 13,
+      "list": {
+        "cards": [
+          "P.E.K.K.A (Evo)",
+          "Zap (Evo)",
+          "Bandit",
+          "Barbarian Barrel",
+          "Barbarian King",
+          "Mother Witch",
+          "Ram Rider",
+          "Royal Ghost"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoPEKKA RamRider"
+      }
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "e-golem",
+      "rating": 1026,
+      "games": 32,
+      "wins": 10
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "drill",
+      "rating": 894,
+      "games": 42,
+      "wins": 6
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "x-bow",
+      "rating": 849,
+      "games": 614,
+      "wins": 55
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "e-giant",
+      "rating": 1151,
+      "games": 36,
+      "wins": 18
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "log-bait",
+      "rating": 962,
+      "games": 626,
       "wins": 87
     },
     {
       "model": "clashformer-v4",
-      "deck": "hog-rider",
-      "rating": 738,
+      "deck": "golem",
+      "rating": 996,
       "games": 616,
-      "wins": 22
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "golem",
-      "rating": 952,
-      "games": 614,
-      "wins": 102
+      "wins": 104
     },
     {
       "model": "clashformer-v4",
       "deck": "graveyard",
-      "rating": 892,
-      "games": 26,
-      "wins": 7
+      "rating": 883,
+      "games": 38,
+      "wins": 10
     },
     {
       "model": "clashformer-v4",
-      "deck": "x-bow",
-      "rating": 833,
-      "games": 608,
-      "wins": 54
+      "deck": "recruits",
+      "rating": 987,
+      "games": 34,
+      "wins": 14
     },
     {
       "model": "clashformer-v4",
-      "deck": "minion-giant",
-      "rating": 866,
-      "games": 12,
-      "wins": 4
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "goblin-drill",
-      "rating": 863,
+      "deck": "lava",
+      "rating": 938,
       "games": 32,
       "wins": 5
     },
     {
       "model": "clashformer-v4",
-      "deck": "elixir-golem",
-      "rating": 966,
-      "games": 28,
-      "wins": 8
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "mega-knight",
-      "rating": 797,
-      "games": 14,
-      "wins": 2
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "mortar",
-      "rating": 1042,
-      "games": 28,
-      "wins": 12
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "lava-hound",
-      "rating": 868,
-      "games": 22,
-      "wins": 2
+      "deck": "balloon",
+      "rating": 831,
+      "games": 24,
+      "wins": 6
     },
     {
       "model": "clashformer-v4",
       "deck": "royal-giant",
-      "rating": 847,
-      "games": 24,
-      "wins": 3
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "electro-giant",
-      "rating": 1115,
-      "games": 26,
-      "wins": 16
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "balloon",
-      "rating": 790,
-      "games": 20,
+      "rating": 861,
+      "games": 34,
       "wins": 4
     },
     {
       "model": "clashformer-v4",
-      "deck": "goblin-giant",
-      "rating": 1019,
-      "games": 22,
+      "deck": "hyperbait",
+      "rating": 1040,
+      "games": 28,
       "wins": 10
     },
     {
       "model": "clashformer-v4",
-      "deck": "three-musketeers",
-      "rating": 715,
-      "games": 20,
-      "wins": 0
-    },
-    {
-      "model": "clashformer-v4",
-      "deck": "miner",
-      "rating": 726,
-      "games": 22,
-      "wins": 0
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "royal-hogs",
-      "rating": 1078,
-      "games": 14,
-      "wins": 8
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "bridge-spam",
-      "rating": 1245,
-      "games": 652,
-      "wins": 346
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "bait",
-      "rating": 1153,
-      "games": 626,
-      "wins": 228
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "hog-rider",
-      "rating": 1056,
-      "games": 628,
-      "wins": 169
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "golem",
-      "rating": 1182,
+      "deck": "hog-26",
+      "rating": 796,
       "games": 622,
-      "wins": 289
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "graveyard",
-      "rating": 1220,
-      "games": 50,
-      "wins": 28
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "x-bow",
-      "rating": 1095,
-      "games": 618,
-      "wins": 216
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "minion-giant",
-      "rating": 1110,
-      "games": 10,
-      "wins": 4
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "goblin-drill",
-      "rating": 1119,
-      "games": 34,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "elixir-golem",
-      "rating": 1158,
-      "games": 20,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "mega-knight",
-      "rating": 1201,
-      "games": 10,
-      "wins": 7
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "mortar",
-      "rating": 1273,
-      "games": 26,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "lava-hound",
-      "rating": 1116,
-      "games": 26,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "royal-giant",
-      "rating": 994,
-      "games": 22,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "electro-giant",
-      "rating": 1181,
-      "games": 16,
-      "wins": 8
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "balloon",
-      "rating": 1109,
-      "games": 28,
-      "wins": 12
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "goblin-giant",
-      "rating": 1228,
-      "games": 20,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "three-musketeers",
-      "rating": 1165,
-      "games": 16,
-      "wins": 9
-    },
-    {
-      "model": "royalefish-v3634",
-      "deck": "miner",
-      "rating": 979,
-      "games": 20,
-      "wins": 4
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "royal-hogs",
-      "rating": 952,
-      "games": 18,
-      "wins": 8
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "bridge-spam",
-      "rating": 1109,
-      "games": 72,
-      "wins": 23
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "bait",
-      "rating": 1132,
-      "games": 64,
-      "wins": 29
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "hog-rider",
-      "rating": 965,
-      "games": 52,
-      "wins": 17
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "golem",
-      "rating": 1147,
-      "games": 52,
       "wins": 26
     },
     {
-      "model": "firstlight-general",
-      "deck": "graveyard",
-      "rating": 1149,
-      "games": 30,
-      "wins": 14
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "x-bow",
-      "rating": 920,
-      "games": 26,
-      "wins": 5
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "minion-giant",
-      "rating": 957,
-      "games": 8,
-      "wins": 1
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "goblin-drill",
-      "rating": 877,
-      "games": 26,
-      "wins": 2
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "elixir-golem",
-      "rating": 1181,
-      "games": 32,
-      "wins": 14
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "mega-knight",
-      "rating": 1148,
-      "games": 10,
-      "wins": 4
-    },
-    {
-      "model": "firstlight-general",
+      "model": "clashformer-v4",
       "deck": "mortar",
-      "rating": 1154,
-      "games": 24,
-      "wins": 13
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "lava-hound",
-      "rating": 1027,
-      "games": 36,
-      "wins": 17
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "royal-giant",
-      "rating": 1044,
-      "games": 22,
-      "wins": 6
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "electro-giant",
-      "rating": 981,
-      "games": 22,
-      "wins": 3
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "balloon",
-      "rating": 1011,
-      "games": 24,
-      "wins": 10
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "goblin-giant",
-      "rating": 1171,
-      "games": 22,
-      "wins": 13
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "three-musketeers",
-      "rating": 1070,
-      "games": 18,
-      "wins": 7
-    },
-    {
-      "model": "firstlight-general",
-      "deck": "miner",
-      "rating": 964,
-      "games": 18,
-      "wins": 1
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "royal-hogs",
-      "rating": 1140,
-      "games": 22,
-      "wins": 11
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "bridge-spam",
-      "rating": 1338,
-      "games": 132,
-      "wins": 84
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "bait",
-      "rating": 1244,
-      "games": 96,
-      "wins": 53
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "hog-rider",
-      "rating": 1069,
-      "games": 36,
-      "wins": 8
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "golem",
-      "rating": 1294,
-      "games": 20,
-      "wins": 14
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "graveyard",
-      "rating": 1116,
-      "games": 32,
-      "wins": 11
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "x-bow",
-      "rating": 1081,
-      "games": 28,
-      "wins": 10
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "minion-giant",
-      "rating": 1222,
-      "games": 12,
-      "wins": 8
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "goblin-drill",
-      "rating": 1088,
-      "games": 26,
-      "wins": 7
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "elixir-golem",
-      "rating": 1255,
-      "games": 34,
-      "wins": 17
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "mega-knight",
-      "rating": 1224,
-      "games": 12,
-      "wins": 9
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "mortar",
-      "rating": 1217,
-      "games": 18,
-      "wins": 12
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "lava-hound",
-      "rating": 1236,
-      "games": 24,
-      "wins": 13
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "royal-giant",
-      "rating": 1208,
-      "games": 34,
-      "wins": 16
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "electro-giant",
-      "rating": 1202,
-      "games": 24,
-      "wins": 10
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "balloon",
-      "rating": 1141,
-      "games": 20,
-      "wins": 10
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "goblin-giant",
-      "rating": 1224,
-      "games": 22,
-      "wins": 17
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "three-musketeers",
-      "rating": 1020,
-      "games": 14,
-      "wins": 3
-    },
-    {
-      "model": "firstlight-everlight",
-      "deck": "miner",
-      "rating": 1014,
-      "games": 22,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "royal-hogs",
-      "rating": 1115,
-      "games": 22,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "bridge-spam",
-      "rating": 1328,
-      "games": 170,
-      "wins": 105
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "bait",
-      "rating": 1232,
-      "games": 50,
-      "wins": 18
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "hog-rider",
-      "rating": 1163,
-      "games": 52,
-      "wins": 13
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "golem",
-      "rating": 1288,
-      "games": 50,
-      "wins": 32
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "graveyard",
-      "rating": 1169,
-      "games": 34,
-      "wins": 11
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "x-bow",
-      "rating": 1158,
-      "games": 58,
-      "wins": 26
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "minion-giant",
-      "rating": 1178,
-      "games": 10,
-      "wins": 4
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "goblin-drill",
-      "rating": 1088,
-      "games": 24,
-      "wins": 9
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "elixir-golem",
-      "rating": 1198,
-      "games": 20,
-      "wins": 8
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "mega-knight",
-      "rating": 1092,
-      "games": 8,
-      "wins": 2
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "mortar",
-      "rating": 1245,
-      "games": 22,
-      "wins": 8
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "lava-hound",
-      "rating": 1140,
-      "games": 24,
-      "wins": 11
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "royal-giant",
-      "rating": 1132,
-      "games": 26,
-      "wins": 10
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "electro-giant",
-      "rating": 1190,
-      "games": 22,
-      "wins": 13
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "balloon",
-      "rating": 1168,
-      "games": 24,
-      "wins": 9
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "goblin-giant",
-      "rating": 1201,
-      "games": 18,
-      "wins": 11
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "three-musketeers",
-      "rating": 1168,
-      "games": 24,
-      "wins": 10
-    },
-    {
-      "model": "royalefish-v275",
-      "deck": "miner",
-      "rating": 1027,
-      "games": 20,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "royal-hogs",
-      "rating": 1154,
-      "games": 22,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "bridge-spam",
-      "rating": 1310,
-      "games": 64,
-      "wins": 42
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "bait",
-      "rating": 1132,
-      "games": 44,
-      "wins": 23
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "hog-rider",
-      "rating": 1039,
-      "games": 44,
-      "wins": 13
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "golem",
-      "rating": 1159,
-      "games": 30,
-      "wins": 15
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "graveyard",
-      "rating": 1124,
-      "games": 38,
-      "wins": 14
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "x-bow",
-      "rating": 1162,
-      "games": 26,
-      "wins": 10
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "minion-giant",
-      "rating": 1158,
-      "games": 14,
-      "wins": 8
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "goblin-drill",
-      "rating": 1060,
-      "games": 38,
-      "wins": 16
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "elixir-golem",
-      "rating": 1163,
-      "games": 34,
-      "wins": 14
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "mega-knight",
-      "rating": 1103,
-      "games": 8,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "mortar",
-      "rating": 1197,
-      "games": 26,
-      "wins": 16
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "lava-hound",
-      "rating": 1167,
-      "games": 26,
-      "wins": 9
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "royal-giant",
-      "rating": 1073,
-      "games": 26,
-      "wins": 10
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "electro-giant",
-      "rating": 986,
-      "games": 24,
-      "wins": 6
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "balloon",
-      "rating": 1206,
-      "games": 28,
-      "wins": 17
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "goblin-giant",
-      "rating": 1232,
-      "games": 20,
-      "wins": 14
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "three-musketeers",
-      "rating": 1089,
-      "games": 24,
-      "wins": 7
-    },
-    {
-      "model": "royalefish-v1881",
-      "deck": "miner",
-      "rating": 1081,
-      "games": 18,
-      "wins": 9
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "royal-hogs",
-      "rating": 1140,
-      "games": 26,
-      "wins": 15
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "bridge-spam",
-      "rating": 1288,
-      "games": 98,
-      "wins": 58
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "bait",
-      "rating": 1092,
-      "games": 26,
-      "wins": 8
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "hog-rider",
-      "rating": 1045,
-      "games": 50,
-      "wins": 11
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "golem",
-      "rating": 1044,
-      "games": 28,
-      "wins": 8
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "graveyard",
-      "rating": 1123,
+      "rating": 1057,
       "games": 30,
       "wins": 12
     },
     {
-      "model": "lightprobe-v7",
-      "deck": "x-bow",
-      "rating": 982,
-      "games": 24,
-      "wins": 6
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "minion-giant",
-      "rating": 1076,
-      "games": 10,
-      "wins": 2
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "goblin-drill",
-      "rating": 1056,
-      "games": 18,
-      "wins": 4
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "elixir-golem",
-      "rating": 1162,
-      "games": 28,
-      "wins": 13
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "mega-knight",
-      "rating": 1222,
-      "games": 18,
-      "wins": 9
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "mortar",
-      "rating": 1196,
-      "games": 20,
-      "wins": 10
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "lava-hound",
-      "rating": 1053,
-      "games": 22,
-      "wins": 7
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "royal-giant",
-      "rating": 939,
-      "games": 18,
-      "wins": 3
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "electro-giant",
-      "rating": 1066,
-      "games": 28,
-      "wins": 12
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "balloon",
-      "rating": 1113,
-      "games": 18,
-      "wins": 6
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "goblin-giant",
-      "rating": 1234,
-      "games": 44,
-      "wins": 22
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "three-musketeers",
-      "rating": 1021,
-      "games": 24,
-      "wins": 12
-    },
-    {
-      "model": "lightprobe-v7",
-      "deck": "miner",
-      "rating": 970,
-      "games": 24,
-      "wins": 7
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "royal-hogs",
-      "rating": 588,
-      "games": 90,
-      "wins": 2
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "bridge-spam",
-      "rating": 594,
-      "games": 88,
-      "wins": 2
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "bait",
-      "rating": 993,
-      "games": 34,
-      "wins": 10
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "hog-rider",
-      "rating": 630,
-      "games": 64,
-      "wins": 2
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "golem",
-      "rating": 856,
-      "games": 12,
-      "wins": 3
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "graveyard",
-      "rating": 826,
-      "games": 12,
-      "wins": 1
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "x-bow",
-      "rating": 735,
-      "games": 20,
-      "wins": 1
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "minion-giant",
-      "rating": 780,
-      "games": 26,
-      "wins": 3
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "goblin-drill",
+      "model": "clashformer-v4",
+      "deck": "hog-eq",
       "rating": 749,
-      "games": 14,
-      "wins": 1
+      "games": 30,
+      "wins": 2
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "mk-prince",
+      "rating": 853,
+      "games": 18,
+      "wins": 3
+    },
+    {
+      "model": "clashformer-v4",
+      "deck": "giant",
+      "rating": 958,
+      "games": 26,
+      "wins": 4,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
     },
     {
       "model": "q7-xl-ppo",
-      "deck": "elixir-golem",
-      "rating": 816,
-      "games": 24,
+      "deck": "royal-hogs",
+      "rating": 592,
+      "games": 96,
       "wins": 2
     },
     {
       "model": "q7-xl-ppo",
-      "deck": "mega-knight",
-      "rating": 737,
+      "deck": "ram-rider",
+      "rating": 877,
+      "games": 28,
+      "wins": 4
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "minion-giant",
+      "rating": 815,
+      "games": 28,
+      "wins": 3
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "pekka-bridge-spam",
+      "rating": 1043,
+      "games": 30,
+      "wins": 10,
+      "list": {
+        "cards": [
+          "P.E.K.K.A (Evo)",
+          "Zap (Evo)",
+          "Bandit",
+          "Barbarian Barrel",
+          "Barbarian King",
+          "Mother Witch",
+          "Ram Rider",
+          "Royal Ghost"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoPEKKA RamRider"
+      }
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "e-golem",
+      "rating": 877,
+      "games": 30,
+      "wins": 4
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "drill",
+      "rating": 760,
+      "games": 22,
+      "wins": 2
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "x-bow",
+      "rating": 702,
+      "games": 28,
+      "wins": 1
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "e-giant",
+      "rating": 783,
+      "games": 22,
+      "wins": 1
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "log-bait",
+      "rating": 999,
+      "games": 36,
+      "wins": 10
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "golem",
+      "rating": 916,
+      "games": 18,
+      "wins": 5
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "graveyard",
+      "rating": 809,
+      "games": 16,
+      "wins": 1
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "recruits",
+      "rating": 906,
+      "games": 28,
+      "wins": 6
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "lava",
+      "rating": 805,
+      "games": 18,
+      "wins": 2
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "balloon",
+      "rating": 746,
+      "games": 18,
+      "wins": 1
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "royal-giant",
+      "rating": 980,
+      "games": 24,
+      "wins": 5
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "hyperbait",
+      "rating": 882,
+      "games": 22,
+      "wins": 2
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "hog-26",
+      "rating": 635,
+      "games": 74,
+      "wins": 2
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "mortar",
+      "rating": 898,
+      "games": 34,
+      "wins": 7
+    },
+    {
+      "model": "q7-xl-ppo",
+      "deck": "hog-eq",
+      "rating": 709,
       "games": 26,
       "wins": 1
     },
     {
       "model": "q7-xl-ppo",
-      "deck": "mortar",
-      "rating": 918,
-      "games": 18,
-      "wins": 5
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "lava-hound",
-      "rating": 778,
-      "games": 18,
+      "deck": "mk-prince",
+      "rating": 802,
+      "games": 32,
       "wins": 2
     },
     {
       "model": "q7-xl-ppo",
-      "deck": "royal-giant",
-      "rating": 1004,
-      "games": 20,
-      "wins": 5
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "electro-giant",
-      "rating": 817,
-      "games": 14,
-      "wins": 1
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "balloon",
-      "rating": 690,
-      "games": 12,
-      "wins": 0
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "goblin-giant",
-      "rating": 806,
-      "games": 0,
-      "wins": 0
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "three-musketeers",
-      "rating": 1038,
-      "games": 4,
-      "wins": 3
-    },
-    {
-      "model": "q7-xl-ppo",
-      "deck": "miner",
-      "rating": 826,
-      "games": 0,
-      "wins": 0
+      "deck": "giant",
+      "rating": 906,
+      "games": 22,
+      "wins": 4,
+      "list": {
+        "cards": [
+          "Giant (Evo)",
+          "P.E.K.K.A (Evo)",
+          "Arrows",
+          "Barbarian King",
+          "Fisherman",
+          "Skeletons",
+          "Void",
+          "Zap"
+        ],
+        "tower": "Tower Princess",
+        "variant": "EvoGiant EvoPEKKA"
+      }
     }
   ]
 }

@@ -420,6 +420,19 @@
       var saved = null; try { saved = localStorage.getItem("tb-deck-sort"); } catch (e) {}
       if (saved === "alpha") order("alpha");
     }
+
+    /* 2-row collapsible deck banner bar */
+    var mbtn = document.querySelector(".deck-more-btn");
+    if (mbtn && nav) {
+      var setExp = function (on) {
+        nav.classList.toggle("expanded", on);
+        mbtn.setAttribute("aria-expanded", on ? "true" : "false");
+        mbtn.textContent = on ? mbtn.getAttribute("data-less") : mbtn.getAttribute("data-more");
+      };
+      mbtn.addEventListener("click", function () { setExp(!nav.classList.contains("expanded")); });
+      var curTab = nav.querySelector('.deck-banner[aria-current="true"]');
+      if (curTab && [].indexOf.call(nav.children, curTab) >= 10) setExp(true);
+    }
   })();
 
   /* long boards show their first 10 entries, the 11th greyed out under them, and a Show more button that
