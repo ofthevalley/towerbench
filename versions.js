@@ -1,5 +1,5 @@
 (() => {
-  const B = '/towerbench/', p0 = location.pathname, p = p0.startsWith(B) ? p0.slice(B.length - 1) : p0;
+  const B = location.pathname.startsWith('/towerbench/') ? '/towerbench/' : '/', p0 = location.pathname, p = p0.startsWith(B) ? p0.slice(B.length - 1) : p0;
   const m = p.match(/^\/(v\d[^/]*)\/(.*)$/);
   const dir = m ? m[1] : null, rest = (m ? m[2] : p.slice(1)) || 'index.html';
   fetch(B + 'versions.json', {cache: 'no-store'}).then(r => r.json()).then(vs => {
