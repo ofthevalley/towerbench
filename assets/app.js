@@ -759,7 +759,7 @@
   }
   window.__tbRerender = function () { var c = $("#history-chart"); if (c) render(); };
 
-  if (document.querySelector("#board-body, #model-root, [data-preview]")) {
+  if (document.querySelector("#board-body, #model-root")) {
     fetch(BASE + "data/board.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (b) { BOARD = b; render(); })
