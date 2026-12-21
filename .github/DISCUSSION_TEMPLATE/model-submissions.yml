@@ -1,0 +1,95 @@
+# Drop this file into ofthevalley/towerbench at:
+#   .github/DISCUSSION_TEMPLATE/model-submission.yml
+# after creating the "Model Submissions" Discussion category.
+title: "[Model] "
+labels: ["triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a Clash Royale AI model for official TowerBench evaluation.
+        After a quick license & safety check, the maintainer will add the `add-to-eval-queue` label and automated status updates will be posted here.
+
+  - type: input
+    id: model_id
+    attributes:
+      label: Model ID
+      description: Lowercase canonical slug (e.g. `mybot-ppo-v2`).
+      placeholder: mybot-ppo-v2
+    validations:
+      required: true
+
+  - type: input
+    id: display_name
+    attributes:
+      label: Display Name
+      description: Human-readable leaderboard name.
+      placeholder: MyBot PPO v2
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Source URL
+      description: GitHub repo + commit SHA, release URL, or HuggingFace repo containing code & weights.
+      placeholder: https://github.com/org/repo (commit abc1234)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Evaluation Mode
+      options:
+        - Generalist (20 meta decks)
+        - Specialist (fixed single deck)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Adapter Interface
+      description: Bots implementing `towerbench-eval` (`pkg:factory`) enter evaluation immediately; custom repos require an adapter.
+      options:
+        - towerbench-eval (pkg:factory)
+        - custom-repo (needs adapter)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: Hardware
+      options:
+        - GPU (CUDA / PyTorch / ONNX-GPU)
+        - CPU only
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Open-source license (e.g. MIT, Apache-2.0, BSD-3-Clause).
+      placeholder: MIT
+    validations:
+      required: true
+
+  - type: input
+    id: expected_tier
+    attributes:
+      label: Expected Elo / Tier
+      description: Optional local `towerbench eval` estimate or rough expected Elo (helps catch adapter bugs automatically).
+      placeholder: "~1350 Elo (towerbench eval --budget fast)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Specialist deck JSON/share link (if specialist), model architecture summary, or special runtime dependencies.
+    validations:
+      required: false
