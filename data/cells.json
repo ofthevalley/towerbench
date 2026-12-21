@@ -55,8 +55,8 @@
       "banner": "minion-giant.webp"
     },
     {
-      "id": "pekka-bridge-spam",
-      "name": "PEKKA Bridge Spam",
+      "id": "bridge-spam",
+      "name": "Bridge Spam",
       "cards": [
         "Battle Ram (Evo)",
         "Lumberjack (Evo)",
@@ -68,8 +68,8 @@
         "Mother Witch"
       ],
       "tower": "Tower Princess",
-      "variant": "EvoPEKKA RamRider",
-      "banner": "pekka-bridge-spam.webp"
+      "variant": "BattleRam GiantSkele",
+      "banner": "bridge-spam.webp"
     },
     {
       "id": "e-golem",
@@ -607,14 +607,14 @@
       "released": "2026-12-05",
       "adapted": true,
       "overall": 1142,
-      "main_deck": "pekka-bridge-spam",
+      "main_deck": "bridge-spam",
       "games": 3774,
       "wins": 1471,
       "license": "Other",
       "env": "Author's own engine",
       "params": 32601131,
       "main_list": {
-        "variant": "GiantSkeleton BattleRam",
+        "variant": "GiantSkele BattleRam",
         "cards": [
           "Battle Ram (Evo)",
           "Elite Barbarians (Evo)",
@@ -744,7 +744,7 @@
     },
     {
       "model": "golemsmash-v2",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1627,
       "games": 652,
       "wins": 590,
@@ -760,7 +760,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -919,7 +919,7 @@
     },
     {
       "model": "golemsmash",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1619,
       "games": 656,
       "wins": 587,
@@ -935,7 +935,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -1094,7 +1094,7 @@
     },
     {
       "model": "crrl-ppo-724m",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1437,
       "games": 30,
       "wins": 26,
@@ -1269,7 +1269,7 @@
     },
     {
       "model": "sfnet",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1329,
       "games": 30,
       "wins": 23,
@@ -1285,7 +1285,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -1444,7 +1444,7 @@
     },
     {
       "model": "firstlight-everlight",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1363,
       "games": 144,
       "wins": 92,
@@ -1460,7 +1460,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -1619,7 +1619,7 @@
     },
     {
       "model": "royalefish-v275",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1363,
       "games": 174,
       "wins": 109,
@@ -1635,7 +1635,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -1794,7 +1794,7 @@
     },
     {
       "model": "royalefish-v1881",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1338,
       "games": 64,
       "wins": 42,
@@ -1810,7 +1810,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -1969,7 +1969,7 @@
     },
     {
       "model": "royalefish-v3634",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1277,
       "games": 660,
       "wins": 353,
@@ -1985,7 +1985,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -2144,7 +2144,7 @@
     },
     {
       "model": "buttercup",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1249,
       "games": 682,
       "wins": 352,
@@ -2160,7 +2160,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -2319,7 +2319,7 @@
     },
     {
       "model": "lightprobe-v7",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1367,
       "games": 30,
       "wins": 23,
@@ -2494,7 +2494,7 @@
     },
     {
       "model": "royalefish-general",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1228,
       "games": 684,
       "wins": 328,
@@ -2510,7 +2510,7 @@
           "Mother Witch"
         ],
         "tower": "Tower Princess",
-        "variant": "BattleRam GiantSkeleton"
+        "variant": "BattleRam GiantSkele"
       }
     },
     {
@@ -2669,7 +2669,7 @@
     },
     {
       "model": "firstlight-general",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1223,
       "games": 30,
       "wins": 16,
@@ -2844,7 +2844,7 @@
     },
     {
       "model": "clashformer-v4",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1107,
       "games": 32,
       "wins": 13,
@@ -3019,7 +3019,7 @@
     },
     {
       "model": "q7-xl-ppo",
-      "deck": "pekka-bridge-spam",
+      "deck": "bridge-spam",
       "rating": 1043,
       "games": 30,
       "wins": 10,

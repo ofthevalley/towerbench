@@ -1695,7 +1695,7 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
   .board.cells th.c-arch, .board.cells td.c-arch { padding-left: 0; padding-right: 0; text-align: center; }
 }
 .deck-banner span { white-space: nowrap; }
-@media (min-width: 901px) { .deck-banner { font-size: 1.03rem; padding-left: 8px; padding-right: 8px; } }   /* keep PEKKA Bridge Spam on one line at uniform size */
+@media (min-width: 901px) { .deck-banner { font-size: 1.03rem; padding-left: 8px; padding-right: 8px; } }   /* keep long deck names on one line at uniform size */
 .board-card.curtail, #deck-boards, .deck-banners { margin-left: auto; margin-right: auto; }   /* centred in the page column */
 /* the leaderboard page's column is as wide as its boards, so headings, banners and tables share both edges and the
    whole column sits in the middle of the page */
