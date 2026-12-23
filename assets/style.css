@@ -1680,6 +1680,8 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
 }
 /* the sliding item must have no padding of its own, or the slide stops at the padding's height and jumps the rest */
 .board.cells .details-clip > .details-in { min-height: 0; overflow: hidden; padding: 0; border: 0; }
+/* on phones/tablets tr.deck-row is a block: remove its own vertical padding so .details-clip collapses all the way to 0 */
+.board.cells > tbody > tr.deck-row, .board.cells > tbody > tr.deck-row:nth-child(n) { padding: 0; }
 /* Show more / Show less slide the board open and shut (asked for by name, so it also runs under reduced motion) */
 .curtail .table-scroll.sliding { overflow-y: hidden; transition: max-height .3s ease !important; }
 

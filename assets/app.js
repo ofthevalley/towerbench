@@ -438,6 +438,13 @@
   /* long boards show their first 10 entries, the 11th greyed out under them, and a Show more button that
      opens the whole board (and Show less, which closes it again); a sort keeps the cut at 10 */
   var CUT = 9;   // entries shown before the greyed one
+  function syncCut(card) {
+    if (!card || card._sliding || card.classList.contains("expanded")) return;
+    var sc = card.querySelector(".table-scroll"), last = card.querySelectorAll("tr.spec-row")[CUT + 1];
+    if (!sc || !last || !last.offsetHeight) return;
+    var mh = (last.offsetTop + 1) + "px";
+    if (sc.style.maxHeight !== mh) sc.style.maxHeight = mh;
+  }
   function curtail(card) {
     if (!card || card._sliding) return;   // a running Show more / Show less slide owns the height
     var rows = [].slice.call(card.querySelectorAll("tr.spec-row")), open = card.classList.contains("expanded");
@@ -447,13 +454,26 @@
       if (d && d.classList.contains("deck-row")) d.classList.toggle("cut", peek || cut);
     });
     var b = card.querySelector(".show-more"), sc = card.querySelector(".table-scroll"), last = rows[CUT + 1];
-    if (sc) sc.style.maxHeight = "";
     if (sc && last && !open && last.offsetHeight) {   // Show more sits on the line between rows 10 and 11
-      var r10 = rows[CUT];   // the board ends cleanly under row 10; Show more floats below it
-      sc.style.maxHeight = (last.offsetTop + 1) + "px";   // under row 10 and its details, when open
-      card.style.setProperty("--peek-h", last.offsetHeight + "px");
-    } else if (rows[CUT] && !open && rows[CUT].offsetHeight) card.style.setProperty("--peek-h", rows[CUT].offsetHeight * 2 + "px");
-    if (b) { b.hidden = rows.length <= CUT; b.textContent = open ? T("Show less", "收起") : T("Show more", "显示更多"); b.setAttribute("aria-expanded", open ? "true" : "false"); }
+      var mh = (last.offsetTop + 1) + "px";   // under row 10 and its details, when open
+      if (sc.style.maxHeight !== mh) sc.style.maxHeight = mh;
+      var ph = last.offsetHeight + "px";
+      if (card.style.getPropertyValue("--peek-h") !== ph) card.style.setProperty("--peek-h", ph);
+    } else {
+      if (sc && sc.style.maxHeight) sc.style.maxHeight = "";
+      if (rows[CUT] && !open && rows[CUT].offsetHeight) {
+        var ph2 = rows[CUT].offsetHeight * 2 + "px";
+        if (card.style.getPropertyValue("--peek-h") !== ph2) card.style.setProperty("--peek-h", ph2);
+      }
+    }
+    if (b) {
+      var hideBtn = rows.length <= CUT;
+      if (b.hidden !== hideBtn) b.hidden = hideBtn;
+      var label = open ? T("Show less", "收起") : T("Show more", "显示更多");
+      if (b.textContent !== label) b.textContent = label;
+      var exp = open ? "true" : "false";
+      if (b.getAttribute("aria-expanded") !== exp) b.setAttribute("aria-expanded", exp);
+    }
   }
   function curtailAll() { document.querySelectorAll(".curtail").forEach(curtail); }
   window.tbCurtailAll = curtailAll;
@@ -512,26 +532,33 @@
     if (clip) {
       /* the panel slides open and shut: the row stays in the table while its clip animates. Fast repeated clicks
          only ever leave one pending hide per row and one cut-line loop per board. */
-      clearTimeout(row._t); row._t = 0;
+      if (row._cancelClose) row._cancelClose();
       var card = b.closest(".curtail");
-      if (card) {   // the collapsed board's cut line follows the moving panel, this board only
-        card._until = performance.now() + 320;
+      if (card && !card.classList.contains("expanded")) {   // the collapsed board's cut line follows the moving panel, this board only
+        card._until = performance.now() + 340;
         if (!card._raf) card._raf = requestAnimationFrame(function follow() {
-          curtail(card);
+          syncCut(card);
           card._raf = performance.now() < card._until ? requestAnimationFrame(follow) : 0;
         });
       }
       if (open) { if (row.hidden) { row.hidden = false; void clip.offsetHeight; } row.classList.add("shown"); }
       else {
         row.classList.remove("shown");
-        row._t = setTimeout(function () { row._t = 0; if (!row.classList.contains("shown")) { row.hidden = true; if (card) curtail(card); } }, 260);
+        var finish = function () {
+          if (row._cancelClose) row._cancelClose();
+          if (!row.classList.contains("shown")) { row.hidden = true; if (card) syncCut(card); }
+        };
+        var onEnd = function (ev) { if (ev.target === clip && ev.propertyName === "grid-template-rows") finish(); };
+        clip.addEventListener("transitionend", onEnd);
+        var timer = setTimeout(finish, 360);
+        row._cancelClose = function () { clip.removeEventListener("transitionend", onEnd); clearTimeout(timer); row._cancelClose = null; };
       }
     } else { row.hidden = !open; row.classList.toggle("shown", open); }
     b.setAttribute("aria-expanded", open ? "true" : "false");
     b.closest("tr").classList.toggle("open", open);
     b.title = open ? T("Hide deck", "隐藏卡组") : T("Show deck", "显示卡组");
     if (b.closest(".cells")) { b.setAttribute("aria-label", open ? T("Hide details", "隐藏详情") : T("Show details", "显示详情")); b.removeAttribute("title"); }
-    var cc = b.closest(".curtail"); if (cc) curtail(cc);   // the cut line moves with the open row
+    var cc = b.closest(".curtail"); if (cc) { if (clip) syncCut(cc); else curtail(cc); }   // the cut line moves with the open row
   });
 
   /* scale labels above the bars: as many as fit with at least 44 px between them, else just the two ends */
