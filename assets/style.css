@@ -1933,9 +1933,9 @@ main .wrap.board-page { max-width: 898px; }
 /* the sort control reads as a text link: three lines and the current order, no box */
 .deck-sort-btn {
   width: auto; height: auto; gap: 6px; padding: 0; background: none; border: 0; border-radius: 4px;
-  color: var(--muted); font: inherit; font-size: .9rem; font-weight: 500;
+  color: var(--brand); font: inherit; font-size: .9rem; font-weight: 600;
 }
-.deck-sort-btn:hover, .deck-sort-btn[aria-expanded="true"] { color: var(--text-2); }
+.deck-sort-btn:hover, .deck-sort-btn[aria-expanded="true"] { color: var(--text); }
 @media (max-width: 720px) {   /* the sort link sits at the left on phones, so its menu opens from the left edge */
   .head-tools { justify-content: flex-start; }
   .deck-sort-menu { left: 0; right: auto; max-width: calc(100vw - 24px); }
@@ -1958,3 +1958,45 @@ html { scrollbar-gutter: stable; }
    the four menu links spread over the header's full width instead of bunching at the left */
 @media (max-width: 720px) { .board-page .board-card .board.cells.spec { --cols: 56px minmax(0, 1fr) 60px 32px; } }
 @media (max-width: 400px) { .nav { justify-content: space-between; margin: 0; } }
+
+/* Model status pills: identical 14px circular badges beside the model name */
+.upstream-mark, .broken-mark {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 14px; height: 14px; margin-left: 6px; vertical-align: -2px;
+  border-radius: 50%; color: #ffffff; cursor: help;
+}
+.upstream-mark { background: #7a8298; }
+.broken-mark { background: #9e1c2b; }
+:root[data-theme="dark"] .upstream-mark { background: #646d84; }
+:root[data-theme="dark"] .broken-mark { background: #941b29; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .upstream-mark { background: #646d84; }
+  :root:not([data-theme="light"]) .broken-mark { background: #941b29; }
+}
+.upstream-mark svg, .broken-mark svg { width: 14px; height: 14px; display: block; }
+.upstream-mark:focus-visible, .broken-mark:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 721px) {
+  .board.cells > tbody > tr.spec-row > td.c-model .name-wrap {
+    display: inline-flex; align-items: center; max-width: 100%;
+  }
+  .board.cells > tbody > tr.spec-row > td.c-model .upstream-mark,
+  .board.cells > tbody > tr.spec-row > td.c-model .broken-mark { vertical-align: 0; }
+  .board.cells .facts {
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+    gap: 6px 10px;
+  }
+  .board.cells .facts > div {
+    display: grid;
+    grid-template-columns: subgrid;
+    gap: 0 10px;
+    align-items: baseline;
+  }
+  .board.cells .facts .fact-c1 { grid-column: 1 / span 2; }
+  .board.cells .facts .fact-c2 { grid-column: 3 / span 2; }
+  .board.cells .facts .fact-upstream { grid-column: 5 / span 2; }
+  .board.cells .facts .fact-c1 dd,
+  .board.cells .facts .fact-c2 dd { padding-right: 18px; }
+}
+@media (max-width: 720px) {
+  .board.cells .facts .fact-upstream { grid-column: 1 / -1; }
+}
