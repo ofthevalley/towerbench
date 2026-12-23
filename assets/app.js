@@ -897,7 +897,7 @@ document.querySelectorAll("details.lang-menu").forEach(function (det, n) {
   document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(false); });
 });
 
-/* Cookieless, first-party aggregate outbound click counter (respects DNT/GPC; never rewrites links). */
+/* Cookieless, first-party aggregate outbound click counter (respects DNT/GPC; links untouched). */
 (function () {
   if (location.hostname !== "ofthevalley.cc") return;
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
