@@ -3,6 +3,27 @@
   "game_data": "17.456.261213",
   "dates": [
     {
+      "date": "2026-12-22",
+      "file": "2026-12-22.json",
+      "published_at": "2026-12-23T04:02:34Z",
+      "games": 26709,
+      "baseline_rating": 1200.0,
+      "dispersion": 0.9395,
+      "anomaly_ok": true,
+      "top3": [
+        {
+          "model": "golemsmash",
+          "rating": 1542,
+          "pct": 83.495
+        },
+        {
+          "model": "golemsmash-v2",
+          "rating": 1539,
+          "pct": 83.221
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "file": "2026-12-21.json",
       "published_at": "2026-12-22T03:14:18Z",
@@ -21,36 +42,9 @@
           "rating": 1532,
           "pct": 82.96
         }
-      ],
-      "top5": [
-        {
-          "model": "golemsmash",
-          "rating": 1536,
-          "pct": 83.285
-        },
-        {
-          "model": "golemsmash-v2",
-          "rating": 1532,
-          "pct": 82.96
-        },
-        {
-          "model": "kylmaro-u280",
-          "rating": 1411,
-          "pct": 70.77
-        },
-        {
-          "model": "kylmaro-entityv2",
-          "rating": 1391,
-          "pct": 68.383
-        },
-        {
-          "model": "crrl-ppo-724m",
-          "rating": 1324,
-          "pct": 59.528
-        }
       ]
     }
   ],
-  "updated_at": "2026-12-22T03:14:18Z",
-  "latest_date": "2026-12-21"
+  "updated_at": "2026-12-23T04:02:34Z",
+  "latest_date": "2026-12-22"
 }
