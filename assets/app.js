@@ -896,3 +896,73 @@ document.querySelectorAll("details.lang-menu").forEach(function (det, n) {
   });
   document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) close(false); });
 });
+
+/* Cookieless, first-party aggregate outbound click counter (respects DNT/GPC; never rewrites links). */
+(function () {
+  if (location.hostname !== "ofthevalley.cc") return;
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+
+  function boardContext(a) {
+    var mb = a.closest && a.closest(".mirror-board[data-deck]");
+    if (mb) {
+      var deck = mb.getAttribute("data-deck") || "";
+      var prefix = /mirror(\.html)?$/.test(location.pathname) ? "mirror:" : "deck:";
+      return prefix + deck;
+    }
+    var bd = a.closest && a.closest("[data-board]");
+    if (bd) return bd.getAttribute("data-board") || "board";
+    var seg = location.pathname
+      .replace(/^\/towerbench\/?/, "")
+      .replace(/^(fr|ja|zh)\//, "")
+      .replace(/\.html$/, "")
+      .replace(/\/+$/, "");
+    return seg || "index";
+  }
+
+  function rankOf(a) {
+    var tr = a.closest && a.closest("tr");
+    if (!tr) return 0;
+    var dr = parseInt(tr.getAttribute("data-rank") || "", 10);
+    if (dr > 0) return dr;
+    var cell = tr.querySelector(".c-rank");
+    var n = cell ? parseInt((cell.textContent || "").trim(), 10) : 0;
+    return n > 0 ? n : 0;
+  }
+
+  function sendEv(ev, target, dest, board, rank) {
+    var qs = new URLSearchParams({
+      e: ev,
+      t: String(target || "").trim().slice(0, 100),
+      u: String(dest || "").trim().slice(0, 120),
+      b: String(board || "index").slice(0, 60),
+      l: String(document.documentElement.lang || "en").slice(0, 2).toLowerCase()
+    });
+    if (rank > 0) qs.set("r", String(rank));
+    var ep = "/towerbench/_ev?" + qs.toString();
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(ep);
+    } else if (window.fetch) {
+      fetch(ep, { method: "POST", keepalive: true }).catch(function () {});
+    }
+  }
+
+  function onLinkClick(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.origin === location.origin) return;
+    var dest = (url.host + url.pathname).replace(/\/$/, "");
+    if (a.classList.contains("mname") || (a.closest && a.closest("td.c-model"))) {
+      sendEv("model_repo", a.getAttribute("title") || a.textContent || dest, dest, boardContext(a), rankOf(a));
+    } else if (a.closest && a.closest("td.c-author")) {
+      sendEv("author", a.getAttribute("title") || a.textContent || dest, dest, boardContext(a), rankOf(a));
+    } else {
+      sendEv("outbound", (a.textContent || "").trim() || dest, dest, boardContext(a), 0);
+    }
+  }
+
+  document.addEventListener("click", onLinkClick);
+  document.addEventListener("auxclick", onLinkClick);
+})();
