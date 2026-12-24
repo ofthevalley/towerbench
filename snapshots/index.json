@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T12:30:48Z",
+  "updated_at": "2026-12-24T12:06:50Z",
   "active_game_data": "17.456.261213",
   "editions": {
     "17.456.261213": {
       "status": "active",
       "engine_tag": "crforge 17.456",
-      "latest_snapshot_id": "17.456.261213-20261223",
+      "latest_snapshot_id": "17.456.261213-20261224",
       "latest_url": "17.456.261213/latest.json",
       "meta_pool_url": "17.456.261213/meta_pool.json",
       "rankings_index_url": "17.456.261213/rankings/index.json",
@@ -14,7 +14,8 @@
       "snapshots": [
         "17.456.261213-20261221",
         "17.456.261213-20261222",
-        "17.456.261213-20261223"
+        "17.456.261213-20261223",
+        "17.456.261213-20261224"
       ]
     }
   }

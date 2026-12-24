@@ -3,6 +3,27 @@
   "game_data": "17.456.261213",
   "dates": [
     {
+      "date": "2026-12-24",
+      "file": "2026-12-24.json",
+      "published_at": "2026-12-24T12:06:48Z",
+      "games": 28761,
+      "baseline_rating": 1200.0,
+      "dispersion": 0.9587,
+      "anomaly_ok": true,
+      "top3": [
+        {
+          "model": "golemsmash",
+          "rating": 1542,
+          "pct": 83.733
+        },
+        {
+          "model": "golemsmash-v2",
+          "rating": 1541,
+          "pct": 83.722
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "file": "2026-12-23.json",
       "published_at": "2026-12-23T12:30:46Z",
@@ -66,6 +87,6 @@
       ]
     }
   ],
-  "updated_at": "2026-12-23T12:30:46Z",
-  "latest_date": "2026-12-23"
+  "updated_at": "2026-12-24T12:06:48Z",
+  "latest_date": "2026-12-24"
 }
