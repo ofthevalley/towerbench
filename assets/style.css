@@ -1936,6 +1936,8 @@ main .wrap.board-page { max-width: 898px; }
   color: var(--brand); font: inherit; font-size: .9rem; font-weight: 600;
 }
 .deck-sort-btn:hover, .deck-sort-btn[aria-expanded="true"] { color: var(--text); }
+.deck-sort-row { display: flex; align-items: center; margin: -8px 0 14px; }
+.deck-sort-row .deck-sort-menu { left: 0; right: auto; max-width: calc(100vw - 24px); }
 @media (max-width: 720px) {   /* the sort link sits at the left on phones, so its menu opens from the left edge */
   .head-tools { justify-content: flex-start; }
   .deck-sort-menu { left: 0; right: auto; max-width: calc(100vw - 24px); }

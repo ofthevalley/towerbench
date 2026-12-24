@@ -831,7 +831,7 @@
 document.querySelectorAll("a.mail[data-u]").forEach(function (a) {
   var addr = a.getAttribute("data-u") + "@" + a.getAttribute("data-d");
   a.href = "mailto:" + addr;
-  a.textContent = addr;
+  if (!a.hasAttribute("data-keep-text")) a.textContent = addr;
 });
 
 /* Language menu. The page ships a <details> menu of plain links, which works without JS;

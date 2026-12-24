@@ -27,7 +27,7 @@
 <script>try{var t=localStorage.getItem("tb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preload" href="../assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/lilita-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=ee8c6720">
+<link rel="stylesheet" href="../assets/style.css?v=8d6dae1f">
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -41,7 +41,7 @@
   <rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
   <rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/>
 </svg><span class="brand-name">Tower<b>Bench</b></span></a>
-    <nav class="nav" aria-label="メインナビゲーション"><a href="./">ランキング</a><a href="../archive.html">アーカイブ</a><a href="about.html">概要</a><a href="evaluation.html" aria-current="page">評価方法</a></nav>
+    <nav class="nav" aria-label="メインナビゲーション"><a href="./">ランキング</a><a href="../archive.html">アーカイブ</a><a href="evaluation.html" aria-current="page">評価方法</a><a href="faq.html">FAQ</a></nav>
     <details class="lang-menu"><summary class="lang-btn" aria-label="言語：日本語" title="言語"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z"/></svg><span class="lang-name">日本語</span><span class="lang-short">日本語</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ul class="lang-list" aria-label="言語"><li><a href="../evaluation.html" hreflang="en" lang="en"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>English</span></a></li><li><a href="../fr/evaluation.html" hreflang="fr" lang="fr"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>Français</span></a></li><li><a href="evaluation.html" hreflang="ja" lang="ja" aria-current="true"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>日本語</span></a></li><li><a href="../zh/evaluation.html" hreflang="zh-CN" lang="zh-CN"><svg class="check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>简体中文</span></a></li></ul></details>
     <button class="theme-btn" type="button" aria-label="テーマを切り替え">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -59,40 +59,34 @@
 
   <h1 class="page-title">評価方法</h1>
 
-  <p>TowerBench の対戦とレート計算の概要です。統計モデルの詳細な定式化は<a href="https://ofthevalley.cc/blog/towerbench-eval/"><strong>テクニカルレポート（HTML 版）</strong></a>または <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf"><strong>PDF 版</strong></a>を、詳細な環境仕様は<a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><strong>評価仕様書</strong></a>をご覧ください。</p>
+  <p>TowerBench の対戦とレート計算の概要です。統計モデルの詳細な定式化は<a href="https://ofthevalley.cc/blog/towerbench-eval/">テクニカルレポート（HTML 版）</a>または <a href="https://ofthevalley.cc/assets/papers/towerbench-eval.pdf">PDF 版</a>を、詳細な環境仕様は<a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener">評価仕様書</a>をご覧ください。</p>
 
-  <h2 id="games">試合</h2>
-  <p>試合はすべて <a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> 上のレベル 11・1v1 ルールで行い、各ボットは固定された環境デッキタイプ群からデッキを使用します。得意なデッキだけでなく、すべてのデッキタイプで実力が試されます。</p>
-  <p>対戦は同じシード値で赤青サイドを入れ替えた 2 試合ペアで行い（各ボットの担当デッキは維持）、運やサイドの非対称性を排除します。引き分けは 0.5 勝扱いとし、エラーや中断が発生した試合は集計から除外して個別に確認します。</p>
-  <p>標準評価環境はボットごとに専用 CPU 1 コア＋NVIDIA GPU（V100 以上）1 基で、1 手あたり 250 ms をリアルタイム基準としています（初回のみウォームアップとして計測外）。CPU のみでの緩和実行も認めており、遅延による自動不戦敗は行わず個別に判断します。</p>
+  <h2 id="philosophy">方針</h2>
+  <p>評価結果を可能な限り実際のゲームに近づけるため、<a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> シミュレーターを使用しています。私たちの知る限り、物理演算の正確さにおいて crforge は最高の高速 Clash Royale シミュレーターであり、最新バージョンへの追従更新も多くの場合 1 日以内に行われます。カードのバランスデータは毎日再取得して最新の調整に追従し、メタデッキプールも毎日算出して上位ラダーで遭遇するデッキ構成を反映しています。大規模なエンジン更新があった場合は、最新バージョンでの実力を反映するため、できる限り速やかに全評価を再実行します。それでも誤りは起こり得ますので、モデルのレートが実戦の強さを反映していないと思われる場合は<a href="https://github.com/ofthevalley/towerbench/issues" rel="noopener">こちらから Issue を起票</a>してください。</p>
 
-  <h2 id="ratings">レートとランキング</h2>
-  <p>全試合の結果に 1 つの Bradley-Terry モデル（チェスのイロレートと同系統）を当てはめ、次の 3 つを分離して推定します：</p>
-  <ul>
-    <li>各ボットが各デッキをどれだけうまく扱えるか、</li>
-    <li>各ボットが各デッキ相手に対してどれだけ強いか、</li>
-    <li>使うボットによらないデッキ同士の相性。</li>
-  </ul>
-  <p>これにより、<b>総合ランキング</b>（互いに環境デッキを使ったときの勝率）と各<b>デッキ別ランキング</b>（そのデッキタイプで環境相手に戦ったときの勝率）を算出します。適応的スケジューリングにより実力が拮抗する対戦へ試合を集中させ、上位が確定するまで計測します。レートはこのランキング内での相対比較であり、ゲーム内のトロフィーやメダルとは無関係です。</p>
+  <h2 id="rules">ルール</h2>
+  <p>各モデルにはランダムなメタデッキが割り当てられ、他のすべてのモデルと総当たり形式で対戦します。対戦は赤青サイドを入れ替えたペアで行い、サイドの非対称性による有利不利を排除します。</p>
+  <p>インターフェース層で<b>フェアプレー原則</b>を徹底しており、モデルには公開状態（人間のプレイヤーが見える範囲すべて、それ以上は一切なし）のみを渡します。学習時に「チート」情報（試合開始時点で相手の全デッキが見える等）を使っていたモデルもありますが、不公平な優位を防ぐためこれらの情報は隠しており、本来の強さより低下する場合があります。</p>
+  <p>異なる環境（C++ シミュレーターなど）や旧バージョンで学習されたモデルは変換アダプター経由で動作し、未知の新カード（例：限界突破アーチャークイーン）をモデルが認識できる代替（例：アーチャークイーン＋アーチャー 2 体）に置き換えます。これは互換性のための回避策であるため、元の学習環境よりパフォーマンスが低下する場合があります。</p>
 
-  <h2 id="adapters">フェアプレーとアダプター</h2>
-  <p>TowerBench は観測スキーマにおいて意図的に<b>人間と同等のフェアプレー</b>を徹底しています。ボットが参照できるのは公開されている盤面状態のみであり、相手の非公開手札・未公開デッキ・正確なエリクサー・乱数は一切渡しません。非公開情報を見られるボットを評価すること自体は技術的に可能ですが、一度それを許すと不正の境界線が曖昧になりランキングの公平性が損なわれるためです。</p>
-  <p>別シミュレーターや旧バージョン向けに学習されたボットも、公開ゲーム状態のみを用いた変換アダプター経由で動作させます。旧データ版モデルにはカード名ベースの語彙変換を行い、未学習のカードや形態がある場合のみ代理マッピングを用います。</p>
+  <h2 id="hardware">ハードウェア</h2>
+  <p>標準評価環境はボットごとに専用 CPU 1 コア＋NVIDIA GPU（V100）1 基で、モデルがオフラインの木探索ではなくリアルタイムにプレイできることを確認するため、1 手あたり 250 ms を参考目標としています。ただし、時間超過だけで失格にしたくはないため、遅すぎるモデルは自動除外せず手動で確認します。</p>
 
-  <h2 id="spec">現在の環境</h2>
+  <h2 id="ratings">レート</h2>
+  <p>全試合の結果に 1 つの Bradley-Terry モデル（ELO システムとしても知られる）を当てはめています。1）妥当な時間内で評価を終えられること、2）実力が近いモデル同士がより多く対戦すること、3）各ランキングの上位勢を高い信頼度で識別できること、を実現するための工夫を取り入れています。詳しくは<a href="https://ofthevalley.cc/blog/towerbench-eval/">統計的手法</a>をご覧ください。</p>
+
+  <h2 id="spec">現在の環境（<span data-fill="updated-date">2026年12月23日</span>）</h2>
   <ul class="spec-list">
     <li><b>シミュレーター：</b><a href="https://github.com/voonhous/crforge" rel="noopener">crforge</a> <code data-fill="engine-tag">main-00739ac</code>（commit <code data-fill="engine-commit">00739ac</code>）</li>
     <li><b>ゲームデータ：</b><span data-fill="data-version">17.456.261213</span></li>
-    <li><b>デッキプール：</b>上位ラダーの最新メタデッキプール（定期更新）</li>
-    <li><b>標準ハードウェア：</b>CPU 1 コア + NVIDIA GPU（V100 以上）、CPU フォールバック可</li>
   </ul>
-  <p>観測・行動スキーマ、ティック／遅延定数、ハードウェアおよびアダプター規定の詳細は <a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener"><code>docs/spec.md</code></a>（<a href="https://github.com/ofthevalley/towerbench-eval" rel="noopener">towerbench-eval</a> 内）にまとめています。</p>
+  <p>詳細な技術仕様は <a href="https://github.com/ofthevalley/towerbench-eval/blob/main/docs/spec.md" rel="noopener">towerbench-eval ドキュメント</a>をご覧ください。</p>
 </div>
 </main>
 <footer class="site-footer">
   <div class="wrap"><p>TowerBench は <a href="https://github.com/ofthevalley" rel="noopener">Lily</a> が運営しています。このコンテンツは Supercell とは無関係であり、Supercell による承認、後援、許可を受けたものではありません。詳しくは <a href="https://supercell.com/en/fan-content-policy/" rel="noopener">Supercell ファンコンテンツポリシー</a>をご覧ください。</p></div>
 </footer>
-<script src="../assets/app.js?v=a583a9b6" defer></script>
+<script src="../assets/app.js?v=976c0850" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0e9c82df10984c32871655f4f92341c9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

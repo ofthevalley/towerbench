@@ -24,30 +24,6 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/"/>
   </url>
-  <url><loc>https://ofthevalley.cc/towerbench/about.html</loc><lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/about.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/about.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/about.html"/>
-  </url>
-  <url><loc>https://ofthevalley.cc/towerbench/fr/about.html</loc><lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/about.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/about.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/about.html"/>
-  </url>
-  <url><loc>https://ofthevalley.cc/towerbench/ja/about.html</loc><lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/about.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/about.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/about.html"/>
-  </url>
-  <url><loc>https://ofthevalley.cc/towerbench/zh/about.html</loc><lastmod>2026-12-23</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/about.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/about.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/about.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/about.html"/>
-  </url>
   <url><loc>https://ofthevalley.cc/towerbench/evaluation.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/evaluation.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/evaluation.html"/>
@@ -71,5 +47,29 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/evaluation.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/evaluation.html"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/evaluation.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/faq.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/faq.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/fr/faq.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/faq.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/ja/faq.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/faq.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/zh/faq.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/faq.html"/>
   </url>
 </urlset>
