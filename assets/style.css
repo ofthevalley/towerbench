@@ -1274,8 +1274,8 @@ details.deck-group[open] .arch-chev { transform: rotate(45deg) translate(-2px, -
   border: 1px solid var(--table-edge); background: var(--surface); color: var(--text-2);
   font-weight: 600; text-decoration: none;
 }
-.mirror-tab:hover, .lb-tab:hover { background: var(--row-hover); color: var(--text); text-decoration: none; }
-.mirror-tab[aria-current="true"], .lb-tab[aria-current="page"] { position: relative; background: var(--thead-bg); border-color: var(--thead-bg); color: var(--thead-strong); }
+.mirror-tab:not(.deck-banner):hover, .lb-tab:hover { background: var(--row-hover); color: var(--text); text-decoration: none; }
+.mirror-tab:not(.deck-banner)[aria-current="true"], .lb-tab[aria-current="page"] { position: relative; background: var(--thead-bg); border-color: var(--thead-bg); color: var(--thead-strong); }
 .mirror-board[hidden], [data-board][hidden] { display: none; }
 .mirror-board { margin-bottom: 28px; }   /* every board alike, so switching decks never moves the page */
 
@@ -1459,16 +1459,16 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
    frame and a notch pointing at its board, the others are dimmed */
 .deck-banners { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 22px; }
 .deck-banner {
-  position: relative; display: flex; align-items: flex-end; height: 64px; padding: 0 9px 8px; overflow: visible;
-  background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
+  position: relative; isolation: isolate; display: flex; align-items: flex-end; height: 64px; padding: 0 9px 8px; overflow: visible;
+  background-color: transparent; background-image: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
   color: #fff; text-decoration: none; font: 1.13rem/1.1 var(--font-display); letter-spacing: .01em;
   text-shadow: 0 1px 0 #000, 0 0 6px rgba(0, 0, 0, .7);
 }
-.deck-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 70%); }
+.deck-banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 70%); pointer-events: none; }
 .deck-banner span { position: relative; white-space: nowrap; }
 .deck-banner.xlong-name { font-size: .84rem; padding-left: 7px; padding-right: 7px; }
 .deck-banner { filter: none; transition: box-shadow .18s ease; }
-.deck-banner:hover { background: var(--hero); background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat; text-decoration: none; color: #fff; z-index: 1; }
+.deck-banner:hover { text-decoration: none; color: #fff; }
 .deck-banner:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 900px) { .deck-banners { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .deck-banners { grid-template-columns: repeat(2, minmax(0, 1fr)); } .deck-banner { height: 54px; font-size: 1rem; } }
@@ -1486,10 +1486,6 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
 .board.cells .deck-label { margin: 0 0 6px; color: var(--muted); font-size: .82rem; font-weight: 600; }
 .board.cells .details .deck-mini-wrap { margin: 0; }
 .board.cells th.c-arch { padding: 10px 14px; vertical-align: middle; }   /* not sortable: same padding as the sort buttons */
-/* the old tab styles reset the background on the selected tab; the chosen banner keeps its art exactly as the others */
-.deck-banner[aria-current="true"], .deck-banner[aria-current="true"]:hover, .deck-banner:hover {
-  background-color: transparent; background-position: var(--pos, center), center; background-size: cover; background-repeat: no-repeat;
-}
 .board.cells .facts dd { color: var(--muted); font-weight: 600; }   /* the whole facts line is grey */
 /* evener columns (desktop): Rank 9 | Model 32 | Rating 13 | Details 18 | Author 28 (%) */
 @media (min-width: 641px) {
@@ -1599,14 +1595,14 @@ table.board tr.spec-row[hidden], table.board tr.deck-row[hidden] { display: none
 .curtail:not(.expanded) .show-more { position: static; transform: none; width: auto; height: auto; padding: 10px 6px; margin: 6px auto 0; background: none; }
 .board.cells > tbody > tr.peek > td { border-bottom-color: var(--line); }
 .curtail table.board.cells { background: var(--surface); }   /* white rows in both states (the card itself is transparent) */
-/* 13 Dec (f): the chosen deck stands out. The others' art is 70% desaturated and a little dimmed (a layer over the
-   art, so the deck names stay white); hovering fades the colour back in; the chosen one is in full colour with a bright
-   gold ring and a soft glow */
+/* 13 Dec (f): the chosen deck stands out. The others sit under a soft cool tint (above the art, under the white text);
+   hovering fades the tint away without backdrop-filter or stacking-context flips (avoiding first-hover art flicker);
+   the chosen one is in full colour with a bright gold ring and a soft glow */
 .deck-banner { transition: box-shadow .3s ease, outline-color .3s ease; }
 .deck-banner::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  -webkit-backdrop-filter: grayscale(.32) brightness(.94); backdrop-filter: grayscale(.32) brightness(.94);
-  opacity: 1; transition: opacity .25s ease;
+  background: rgba(16, 24, 48, .22);
+  opacity: 1; transition: opacity .22s ease;
 }
 .deck-banner span { z-index: 1; }
 .deck-banner:hover::after, .deck-banner:focus-visible::after, .deck-banner[aria-current="true"]::after { opacity: 0; }
