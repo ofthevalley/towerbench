@@ -5,7 +5,7 @@
   "engine_tag": "crforge 17.456",
   "status": "active",
   "cutoff_at": null,
-  "published_at": "2026-12-26T15:51:33Z",
+  "published_at": "2026-12-27T13:07:05Z",
   "decks": [
     {
       "slug": "royal-hogs",
@@ -530,7 +530,28 @@
   ],
   "reference_opponents": [
     {
-      "default": true,
+      "runtime": "onnxruntime",
+      "adapter": "towerbench.bots.refs.crforge_onnx:make",
+      "adapter_kwargs": {
+        "scale_mode": "king_ratio",
+        "delay_decisions": 1
+      },
+      "license": "CC BY-NC 4.0",
+      "params": 8924179,
+      "native_vocabulary": null,
+      "needs_tables": false,
+      "needs_fields": false,
+      "weights_url": "https://github.com/Ssbban/CR-General-Model/raw/main/Ss-babaaini.onnx",
+      "weights_sha256": "c545d0c6fb5d08e10051ecbdcfb325e9b84e9ea7c7058e7e5e791c48c453010b",
+      "id": "cr-general-model",
+      "snapshot_elo": 1671.0,
+      "snapshot_elo_se": 15.3,
+      "status": "active",
+      "weights_http_status": 206,
+      "weights_checked_at": "2026-12-27T13:07:03Z",
+      "default": true
+    },
+    {
       "runtime": "onnxruntime",
       "adapter": "towerbench.bots.refs.golemsmash_v3:make",
       "license": "MIT",
@@ -545,10 +566,10 @@
       "snapshot_elo_se": 12.54,
       "status": "active",
       "weights_http_status": 206,
-      "weights_checked_at": "2026-12-26T15:51:31Z"
+      "weights_checked_at": "2026-12-27T13:07:03Z",
+      "default": false
     },
     {
-      "default": true,
       "runtime": "onnxruntime",
       "adapter": "towerbench.bots.refs.golemsmash_v1:make",
       "license": "MIT",
@@ -563,10 +584,10 @@
       "snapshot_elo_se": 12.36,
       "status": "active",
       "weights_http_status": 206,
-      "weights_checked_at": "2026-12-26T15:51:32Z"
+      "weights_checked_at": "2026-12-27T13:07:04Z",
+      "default": true
     },
     {
-      "default": false,
       "runtime": "torch",
       "adapter": "towerbench.bots.refs.planc_entity:make_u280",
       "license": "MIT",
@@ -581,10 +602,10 @@
       "snapshot_elo_se": 14.62,
       "status": "active",
       "weights_http_status": 206,
-      "weights_checked_at": "2026-12-26T15:51:32Z"
+      "weights_checked_at": "2026-12-27T13:07:04Z",
+      "default": true
     },
     {
-      "default": true,
       "runtime": "torch",
       "adapter": "towerbench.bots.refs.planc_entity:make_entityv2",
       "license": "MIT",
@@ -599,10 +620,10 @@
       "snapshot_elo_se": 13.7,
       "status": "active",
       "weights_http_status": 206,
-      "weights_checked_at": "2026-12-26T15:51:32Z"
+      "weights_checked_at": "2026-12-27T13:07:04Z",
+      "default": false
     },
     {
-      "default": false,
       "runtime": "torch",
       "adapter": "towerbench.bots.refs.crrl_ppo_724m:make",
       "license": "MIT",
@@ -618,10 +639,10 @@
       "snapshot_elo_se": 12.93,
       "status": "withdrawn",
       "weights_http_status": 404,
-      "weights_checked_at": "2026-12-26T15:51:32Z"
+      "weights_checked_at": "2026-12-27T13:07:04Z",
+      "default": false
     },
     {
-      "default": false,
       "runtime": "torch",
       "adapter": "towerbench.bots.refs.royalefish_12m:make",
       "license": "Apache-2.0",
@@ -643,7 +664,8 @@
       "snapshot_elo_se": 13.39,
       "status": "active",
       "weights_http_status": 206,
-      "weights_checked_at": "2026-12-26T15:51:32Z"
+      "weights_checked_at": "2026-12-27T13:07:05Z",
+      "default": false
     }
   ],
   "withdrawn_references": [
@@ -652,7 +674,7 @@
       "board_model_id": "crrl-ppo-724m",
       "weights_url": "https://github.com/Superbaaaaber/Attention-is-all-you-in-ClashRoyale-need/releases/download/weights-2026-10-31/ppo_step724051358.pt",
       "http_status": 404,
-      "checked_at": "2026-12-26T15:51:32Z"
+      "checked_at": "2026-12-27T13:07:04Z"
     }
   ],
   "posterior": {
@@ -1123,6 +1145,28 @@
       ]
     ],
     "ref_theta": {
+      "cr-general-model": [
+        3.1096,
+        3.07852,
+        3.3659,
+        3.88508,
+        2.70834,
+        3.02099,
+        2.59528,
+        3.22362,
+        3.15289,
+        3.27334,
+        4.03929,
+        3.7501,
+        3.16628,
+        2.56828,
+        3.37935,
+        3.29132,
+        2.26832,
+        3.07088,
+        3.17915,
+        1.91535
+      ],
       "golemsmash-v3": [
         2.63695,
         3.07564,
@@ -1257,6 +1301,28 @@
       ]
     },
     "ref_v": {
+      "cr-general-model": [
+        0.03154,
+        0.19391,
+        0.06319,
+        0.15885,
+        -0.08922,
+        -0.38994,
+        0.06532,
+        -0.08367,
+        -0.44569,
+        0.00049,
+        0.05906,
+        0.04854,
+        -0.13343,
+        -0.13626,
+        -0.25903,
+        -0.04291,
+        -0.06635,
+        0.00171,
+        0.10981,
+        0.08819
+      ],
       "golemsmash-v3": [
         -0.12913,
         -0.18826,
@@ -1391,6 +1457,7 @@
       ]
     },
     "ref_elo_cov_order": [
+      "cr-general-model",
       "golemsmash-v3",
       "golemsmash-v1",
       "kylmaro-u280",
@@ -1399,6 +1466,13 @@
       "royalefish-general-12m-v424k-r2"
     ],
     "ref_elo_cov_packed": [
+      234.1221,
+      104.9992,
+      100.9156,
+      82.7847,
+      81.2739,
+      93.1322,
+      79.9227,
       157.2932,
       115.7324,
       92.56,
@@ -2180,42 +2254,56 @@
       "golemsmash-v1": 22,
       "royalefish-general-12m-v424k-r2": 88,
       "kylmaro-u280": 29,
-      "kylmaro-entityv2": 37
+      "kylmaro-entityv2": 37,
+      "cr-general-model": 13
     },
     "golemsmash-v3": {
       "crrl-ppo-724m-v1": 90,
       "golemsmash-v1": 59,
       "royalefish-general-12m-v424k-r2": 97,
       "kylmaro-u280": 75,
-      "kylmaro-entityv2": 77
+      "kylmaro-entityv2": 77,
+      "cr-general-model": 40
     },
     "golemsmash-v1": {
       "golemsmash-v3": 41,
       "crrl-ppo-724m-v1": 78,
       "royalefish-general-12m-v424k-r2": 84,
       "kylmaro-u280": 68,
-      "kylmaro-entityv2": 70
+      "kylmaro-entityv2": 70,
+      "cr-general-model": 29
     },
     "royalefish-general-12m-v424k-r2": {
       "golemsmash-v3": 3,
       "golemsmash-v1": 16,
       "crrl-ppo-724m-v1": 12,
       "kylmaro-u280": 14,
-      "kylmaro-entityv2": 12
+      "kylmaro-entityv2": 12,
+      "cr-general-model": 4
     },
     "kylmaro-u280": {
       "royalefish-general-12m-v424k-r2": 86,
       "crrl-ppo-724m-v1": 71,
       "golemsmash-v1": 32,
       "kylmaro-entityv2": 54,
-      "golemsmash-v3": 25
+      "golemsmash-v3": 25,
+      "cr-general-model": 18
     },
     "kylmaro-entityv2": {
       "royalefish-general-12m-v424k-r2": 88,
       "crrl-ppo-724m-v1": 63,
       "golemsmash-v1": 30,
       "kylmaro-u280": 46,
-      "golemsmash-v3": 23
+      "golemsmash-v3": 23,
+      "cr-general-model": 17
+    },
+    "cr-general-model": {
+      "golemsmash-v3": 60,
+      "golemsmash-v1": 71,
+      "kylmaro-u280": 82,
+      "kylmaro-entityv2": 83,
+      "crrl-ppo-724m-v1": 87,
+      "royalefish-general-12m-v424k-r2": 96
     }
   }
 }
