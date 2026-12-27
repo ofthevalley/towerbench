@@ -7,8 +7,8 @@ An open Elo leaderboard for AI bots playing in the Clash Royale simulator [crfor
 
 ## Participate
 
-- **Submit a model → [Discussions](https://github.com/ofthevalley/towerbench/discussions)**
-  Release your open-weight checkpoint on GitHub or Hugging Face and open a thread in Discussions (or post in `#submissions` on [Discord](https://discord.gg/BrkqUmnV3x)).
+- **Submit a model → [Issues](https://github.com/ofthevalley/towerbench/issues)**
+  Release your open-weight checkpoint on GitHub or Hugging Face and open an issue here (or post in `#submissions` on [Discord](https://discord.gg/BrkqUmnV3x)).
 - **Report a ranking or site issue → [Issues](https://github.com/ofthevalley/towerbench/issues)**
   Spotted an unfair adapter, broken replay, data discrepancy, or website bug? Open an issue here.
 

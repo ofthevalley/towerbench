@@ -66,7 +66,7 @@
 
   <h2 id="rules">Rules</h2>
   <p>Models are assigned random meta decks and play against all other models, round-robin style. Games run in seat-swapped pairs so neither side benefits from true-red/true-blue asymmetry.</p>
-  <p>We enforce the <b>fair-play principle</b> at the interface level: models are only fed the public state (that is, everything a human player could see, but nothing more). While some models are trained with "cheats" (e.g. being able to see the opponent's full deck at game start), we hide this information from the models to prevent unfair advantages, which may impair their strength.</p>
+  <p>We enforce the <b>fair-play principle</b> at the interface level: models are only fed the public state (that is, everything a human player could see, and nothing more). While some models are trained with "cheats" (e.g. being able to see the opponent's full deck at game start, or being able to see the troops the opponent placed before they appear), we hide this information from the models to prevent unfair advantages. This may lead to poorer performances than when cheats are enabled.</p>
   <p>Models trained in different environments (e.g. C++ simulators) or on older game versions are run through a translation adapter, which aliases new cards that the model doesn't know (e.g. Evo Archer Queen) as something the model can see (e.g. an Archer Queen plus a pair of Archers). But since this is a workaround, the bots might perform weaker than they normally would in their original training environment.</p>
 
   <h2 id="hardware">Hardware</h2>

@@ -25,6 +25,28 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/"/>
   </url>
   <url><loc>https://ofthevalley.cc/towerbench/archive.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/archive.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/fr/archive.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/archive.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/ja/archive.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/archive.html"/>
+  </url>
+  <url><loc>https://ofthevalley.cc/towerbench/zh/archive.html</loc><lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://ofthevalley.cc/towerbench/fr/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofthevalley.cc/towerbench/ja/archive.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://ofthevalley.cc/towerbench/zh/archive.html"/>
   </url>
   <url><loc>https://ofthevalley.cc/towerbench/evaluation.html</loc><lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofthevalley.cc/towerbench/evaluation.html"/>
