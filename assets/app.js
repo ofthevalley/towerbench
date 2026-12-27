@@ -354,6 +354,40 @@
     window.addEventListener("popstate", function () { show(fromPath()); });
   })();
 
+  /* overall track switcher (Generalists | Specialists) */
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll(".track-tab"));
+    if (!tabs.length) return;
+    var panels = [].slice.call(document.querySelectorAll("[data-track-panel]"));
+    function show(id, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute("data-track") === id;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) {
+        var on = p.getAttribute("data-track-panel") === id;
+        p.hidden = !on;
+        if (on) {
+          var card = p.querySelector(".curtail");
+          if (card) curtail(card);
+        }
+      });
+      markOverflow();
+    }
+    tabs.forEach(function (t, idx) {
+      t.addEventListener("click", function () { show(t.getAttribute("data-track")); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = tabs[(idx + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+          show(next.getAttribute("data-track"), true);
+        }
+      });
+    });
+  })();
+
   /* mirror page: one board per deck; the deck buttons switch boards and the URL's #deck keeps the choice */
   (function () {
     var tabs = [].slice.call(document.querySelectorAll(".mirror-tab"));
@@ -752,7 +786,7 @@
           var fine = deck.fine;
           var sub = fine && fine !== deck.group ? ' title="' + esc(AN[fine] || fine) + '"' : "";
           return '<li class="deck-item"><ul class="cr-deck"' + sub + ">" + cs.map(tile).join("") +
-            '<li class="cr-card art tower' + (Math.max.apply(null, towerName(deck.tower).split(/\s+/).map(function (w) { return w.length; })) >= 9 ? " long" : "") + '" title="' + esc(towerName(deck.tower)) + " (" + TOWER + ')">' + art(deck.tower, "", towerName(deck.tower) + " (" + TOWER + ")") + '<span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul>" + (deck.share != null ? '<span class="deck-share" title="' + T("Chance this deck is drawn", "被抽到的概率") + '">' + pct(deck.share) + "</span>" : "") + "</li>";
+            '<li class="cr-card art tower' + (Math.max.apply(null, towerName(deck.tower).split(/\s+/).map(function (w) { return w.length; })) >= 9 ? " long" : "") + '" title="' + esc(towerName(deck.tower)) + " (" + TOWER + ')">' + art(deck.tower, "", towerName(deck.tower) + " (" + TOWER + ")") + '<span class="cr-name">' + esc(towerName(deck.tower)) + '</span><span class="sr-only"> (' + TOWER + ")</span></li>" + elixir(deck.cards) + "</ul></li>";
         }
         /* each deck's draw chance: under 1% with two decimals */
         function pct(x) { var v = 100 * x; return (v < 1 ? v.toFixed(2) : v.toFixed(1)) + "%"; }
