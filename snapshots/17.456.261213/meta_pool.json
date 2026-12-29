@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "game_data": "17.456.261213",
-  "updated_at": "2026-12-29T01:59:06Z",
+  "updated_at": "2026-12-29T04:51:37Z",
   "source": "Smoothed (EMA) Top-300 UC 7-day meta weights on active season basis",
   "smoothing": null,
   "weights": {

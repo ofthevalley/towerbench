@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sha256": {
+    "8d2cb3658615f3edbee77e044957ae5ea7029a9363f58a1c6c3f6623f2b5f44a": {
+      "id": "cryptonite-v0-5",
+      "name": "CRYPtonite v0.5",
+      "author": {
+        "name": "crip-torium",
+        "url": "https://huggingface.co/crip-torium"
+      },
+      "url": "https://huggingface.co/crip-torium/CRYPtonite"
+    },
     "b6cdfdbeb722ad5202749f63187d874ef12c1113d7c7d38af689fc4946186514": {
       "id": "mastermind-v1",
       "name": "Mastermind v1",
@@ -56,6 +65,24 @@
       },
       "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
     },
+    "517176ed7949297c798b8bb8fd4b786d5758f0609899f2a92ce978139b77b500": {
+      "id": "sfnet",
+      "name": "SF-Net",
+      "author": {
+        "name": null,
+        "url": null
+      },
+      "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+    },
+    "3051f84c9159094472ede45688b642f1222be2c8c6855e1694d2475ec72e30e7": {
+      "id": "royalefish-v3634",
+      "name": "RoyaleFish v3634",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
+    },
     "39e3a6e9929227aea0ad9841c5aa050ac10fa0061b8aa969708331a0f73adf12": {
       "id": "firstlight-everlight",
       "name": "FirstLight Everlight",
@@ -73,24 +100,6 @@
         "url": "https://github.com/Jaasssoooonnnnn"
       },
       "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR/tree/yes-delay"
-    },
-    "3051f84c9159094472ede45688b642f1222be2c8c6855e1694d2475ec72e30e7": {
-      "id": "royalefish-v3634",
-      "name": "RoyaleFish v3634",
-      "author": {
-        "name": "Sen_normal",
-        "url": "https://github.com/fabiospalla9-tech"
-      },
-      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
-    },
-    "517176ed7949297c798b8bb8fd4b786d5758f0609899f2a92ce978139b77b500": {
-      "id": "sfnet",
-      "name": "SF-Net",
-      "author": {
-        "name": null,
-        "url": null
-      },
-      "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
     },
     "59d9221f90a27f2e9ba860c8e954569c8e239b1f844aafd80478416a292de770": {
       "id": "buttercup",
