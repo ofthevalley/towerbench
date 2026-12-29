@@ -1,35 +1,30 @@
 {
   "schema_version": 1,
   "game_data": "17.456.261213",
-  "updated_at": "2026-12-26T12:00:01.660414+00:00",
+  "updated_at": "2026-12-29T01:59:06Z",
   "source": "Smoothed (EMA) Top-300 UC 7-day meta weights on active season basis",
-  "smoothing": {
-    "method": "ema",
-    "alpha": 0.35,
-    "days": 8,
-    "decimals": 4
-  },
+  "smoothing": null,
   "weights": {
-    "royal-hogs": 0.1378,
-    "ram-rider": 0.1969,
-    "minion-giant": 0.1569,
-    "bridge-spam": 0.0045,
-    "x-bow": 0.0911,
-    "elixir-golem": 0.0394,
-    "goblin-drill": 0.0532,
-    "lava-hound": 0.0422,
-    "electro-giant": 0.0428,
-    "hyperbait": 0.026,
-    "graveyard": 0.0167,
-    "recruits": 0.0196,
-    "royal-giant": 0.043,
-    "golem": 0.0308,
-    "bait": 0.0067,
-    "balloon": 0.0136,
-    "hog-rider": 0.0351,
-    "hog-eq": 0.0211,
-    "mortar": 0.0032,
-    "giant": 0.0194
+    "royal-hogs": 0.1409,
+    "ram-rider": 0.123,
+    "minion-giant": 0.1203,
+    "bridge-spam": 0.1041,
+    "x-bow": 0.049,
+    "elixir-golem": 0.048,
+    "goblin-drill": 0.0444,
+    "lava-hound": 0.0439,
+    "electro-giant": 0.0392,
+    "hyperbait": 0.0388,
+    "graveyard": 0.0377,
+    "recruits": 0.0358,
+    "royal-giant": 0.0319,
+    "golem": 0.0315,
+    "bait": 0.0278,
+    "balloon": 0.0228,
+    "hog-rider": 0.0214,
+    "hog-eq": 0.0143,
+    "mortar": 0.0143,
+    "giant": 0.0108
   },
   "decks": [
     {
@@ -56,7 +51,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.1378
+      "weight": 0.140897
     },
     {
       "slug": "ram-rider",
@@ -82,7 +77,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.1969
+      "weight": 0.123009
     },
     {
       "slug": "minion-giant",
@@ -108,7 +103,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.1569
+      "weight": 0.120314
     },
     {
       "slug": "bridge-spam",
@@ -134,7 +129,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0045
+      "weight": 0.104141
     },
     {
       "slug": "x-bow",
@@ -160,7 +155,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0911
+      "weight": 0.049008
     },
     {
       "slug": "elixir-golem",
@@ -186,7 +181,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0394
+      "weight": 0.048027
     },
     {
       "slug": "goblin-drill",
@@ -212,7 +207,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0532
+      "weight": 0.044352
     },
     {
       "slug": "lava-hound",
@@ -238,7 +233,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0422
+      "weight": 0.043862
     },
     {
       "slug": "electro-giant",
@@ -264,7 +259,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0428
+      "weight": 0.039206
     },
     {
       "slug": "hyperbait",
@@ -290,7 +285,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.026
+      "weight": 0.038839
     },
     {
       "slug": "graveyard",
@@ -316,7 +311,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0167
+      "weight": 0.037736
     },
     {
       "slug": "recruits",
@@ -342,7 +337,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0196
+      "weight": 0.035776
     },
     {
       "slug": "royal-giant",
@@ -368,7 +363,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.043
+      "weight": 0.031855
     },
     {
       "slug": "golem",
@@ -394,7 +389,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0308
+      "weight": 0.031487
     },
     {
       "slug": "bait",
@@ -420,7 +415,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0067
+      "weight": 0.027812
     },
     {
       "slug": "balloon",
@@ -446,7 +441,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0136
+      "weight": 0.022789
     },
     {
       "slug": "hog-rider",
@@ -472,7 +467,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0351
+      "weight": 0.021441
     },
     {
       "slug": "hog-eq",
@@ -498,7 +493,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0211
+      "weight": 0.014335
     },
     {
       "slug": "mortar",
@@ -524,7 +519,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0032
+      "weight": 0.014335
     },
     {
       "slug": "giant",
@@ -550,7 +545,7 @@
         "normal"
       ],
       "tower": "King_PrincessTowers",
-      "weight": 0.0194
+      "weight": 0.010782
     }
   ]
 }

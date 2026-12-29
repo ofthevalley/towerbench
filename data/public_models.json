@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-28",
+  "sha256": {
+    "b6cdfdbeb722ad5202749f63187d874ef12c1113d7c7d38af689fc4946186514": {
+      "id": "mastermind-v1",
+      "name": "Mastermind v1",
+      "author": {
+        "name": "Mr-Badass2",
+        "url": "https://github.com/Mr-Badass2"
+      },
+      "url": "https://github.com/Mr-Badass2/mastermind-v1"
+    },
+    "c545d0c6fb5d08e10051ecbdcfb325e9b84e9ea7c7058e7e5e791c48c453010b": {
+      "id": "cr-general-model",
+      "name": "Ss-babaaini",
+      "author": {
+        "name": "Ssbban",
+        "url": "https://github.com/Ssbban"
+      },
+      "url": "https://github.com/Ssbban/CR-General-Model"
+    },
+    "bae7ce0d1844835ef3d23a3d1c50fb1904f0fe83687a3a8293a01549ec49d676": {
+      "id": "kylmaro-u280",
+      "name": "Kylmaro (Plan C u280)",
+      "author": {
+        "name": "kylmaroclash",
+        "url": "https://github.com/kylmaroclash/kylmaro-ai"
+      },
+      "url": "https://github.com/kylmaroclash/kylmaro-ai"
+    },
+    "a0d98905dcdb51c50def569b33c96351b5f7ce6d17078ef439e19d7ac75ac0b3": {
+      "id": "kylmaro-entityv2",
+      "name": "Plan C EntityV2",
+      "author": {
+        "name": "Superbaaaaber",
+        "url": "https://github.com/Superbaaaaber/Attention-is-all-you-in-ClashRoyale-need"
+      },
+      "url": "https://github.com/Superbaaaaber/Attention-is-all-you-in-ClashRoyale-need"
+    },
+    "eb93bd3b44cefc18a059682aff80e82b435087bab05e46120e83e60eed90fef5": {
+      "id": "crrl-ppo-724m",
+      "name": "cr-rl PPO 724M",
+      "author": {
+        "name": "Superbaaaaber",
+        "url": "https://github.com/Superbaaaaber"
+      },
+      "url": "https://github.com/Superbaaaaber/cr-rl-public"
+    },
+    "fd756235ec2583f67672efd299091392713fbac4d506c6f3c8d5be6f55af781c": {
+      "id": "royalefish-v275",
+      "name": "RoyaleFish v275",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
+    },
+    "39e3a6e9929227aea0ad9841c5aa050ac10fa0061b8aa969708331a0f73adf12": {
+      "id": "firstlight-everlight",
+      "name": "FirstLight Everlight",
+      "author": {
+        "name": "Jaasssoooonnnnn",
+        "url": "https://github.com/Jaasssoooonnnnn"
+      },
+      "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR/tree/yes-delay"
+    },
+    "d906e131288f810b6409f6760b4b080dc66ba3ce42829ce89fe96db9d9e70965": {
+      "id": "firstlight-everlight",
+      "name": "FirstLight Everlight",
+      "author": {
+        "name": "Jaasssoooonnnnn",
+        "url": "https://github.com/Jaasssoooonnnnn"
+      },
+      "url": "https://github.com/Jaasssoooonnnnn/FirstLight_CR/tree/yes-delay"
+    },
+    "3051f84c9159094472ede45688b642f1222be2c8c6855e1694d2475ec72e30e7": {
+      "id": "royalefish-v3634",
+      "name": "RoyaleFish v3634",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
+    },
+    "517176ed7949297c798b8bb8fd4b786d5758f0609899f2a92ce978139b77b500": {
+      "id": "sfnet",
+      "name": "SF-Net",
+      "author": {
+        "name": null,
+        "url": null
+      },
+      "url": "https://github.com/FreeMoneyHyb/clash-ai-leaked"
+    },
+    "59d9221f90a27f2e9ba860c8e954569c8e239b1f844aafd80478416a292de770": {
+      "id": "buttercup",
+      "name": "Buttercup",
+      "author": {
+        "name": "B)",
+        "url": "https://huggingface.co/beeahk"
+      },
+      "url": "https://huggingface.co/beeahk/buttercup-clash-royale-ai-model"
+    },
+    "3f1ddb5d1947a1d290f8cf418e0d6a38daa9bc1f8d669d529ed17f1d9eeb94bc": {
+      "id": "royalefish-v1881",
+      "name": "RoyaleFish v1881",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
+    },
+    "8c1da4ec171a65178de97de8ede12ed700844dafec3ca6af14d22dc60c38e3ba": {
+      "id": "lightprobe-v7",
+      "name": "Light Probe v7",
+      "author": {
+        "name": "axiomgitt",
+        "url": "https://github.com/axiomgitt"
+      },
+      "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale"
+    },
+    "ed921228f36e66c652c178be812c9749cff3188659781daab8397177c9274434": {
+      "id": "lightprobe-v7",
+      "name": "Light Probe v7",
+      "author": {
+        "name": "axiomgitt",
+        "url": "https://github.com/axiomgitt"
+      },
+      "url": "https://github.com/axiomgitt/Light-Probe-Clash-Royale"
+    },
+    "83d550fdcf6aae2d08f0da4bfc93245a79120d69878e7ee55d997fa6159bb220": {
+      "id": "royalefish-general",
+      "name": "RoyaleFish 12M",
+      "author": {
+        "name": "Sen_normal",
+        "url": "https://github.com/fabiospalla9-tech"
+      },
+      "url": "https://github.com/fabiospalla9-tech/RoyaleFish"
+    },
+    "1510057054b633bc275e397a5725570ade29ebc4bfed52187e0baf0ef01b3419": {
+      "id": "clashformer-v4",
+      "name": "ClashFormer v4",
+      "author": {
+        "name": "azygod",
+        "url": "https://huggingface.co/azygod"
+      },
+      "url": "https://huggingface.co/azygod/clashformer-v2"
+    },
+    "7722450fa11765a9373ff360ca1fa0738680887b2b3e384a9939553dc19d9f62": {
+      "id": "clashformer-v4",
+      "name": "ClashFormer v4",
+      "author": {
+        "name": "azygod",
+        "url": "https://huggingface.co/azygod"
+      },
+      "url": "https://huggingface.co/azygod/clashformer-v2"
+    },
+    "d7b2db3c1e218ccb31b61b5aa0cfba51658df9ade8514d096edde2e21cc3bf47": {
+      "id": "q7-xl-ppo",
+      "name": "Q7",
+      "author": {
+        "name": "Saulildo",
+        "url": "https://github.com/Saulildo"
+      },
+      "url": "https://github.com/Saulildo/clash-royale-ai-ppo"
+    }
+  }
+}

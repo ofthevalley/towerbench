@@ -30,6 +30,17 @@
       "Chance this deck is drawn": "このデッキが配られる確率",
       "Could not load <code>data/decks.json</code>.": "<code>data/decks.json</code> を読み込めませんでした。",
       "Could not load <code>data/board.json</code>.": "<code>data/board.json</code> を読み込めませんでした。"
+    },
+    ru: {
+      "Show more": "Показать ещё", "Show less": "Свернуть", "Show details": "Показать подробности", "Hide details": "Скрыть подробности",
+      "Switch to dark theme": "Переключить на тёмную тему", "Switch to light theme": "Переключить на светлую тему",
+      "Hide deck": "Скрыть колоду", "Show deck": "Показать колоду", "Avg. elixir": "Ср. эликсир",
+      "Evo": "Эволюция", "Hero": "Герой", "Champion": "Чемпион", "Evo Champion": "Эво-чемпион",
+      "Tower troop": "Воин башни", "Other": "Другое", "deck": "колода", "decks": "колод",
+      "The leaderboard was last updated on ": "Рейтинг обновлён ",
+      "Chance this deck is drawn": "Вероятность выпадения этой колоды",
+      "Could not load <code>data/decks.json</code>.": "Не удалось загрузить <code>data/decks.json</code>.",
+      "Could not load <code>data/board.json</code>.": "Не удалось загрузить <code>data/board.json</code>."
     }
   };
   function T(en, zh) { var m = L10N[LANG]; return ZH ? zh : m && Object.prototype.hasOwnProperty.call(m, en) ? m[en] : en; }
@@ -134,7 +145,8 @@
     en: "This model was trained in another environment or on an older version of the game, so it may perform worse here than it would natively.",
     zh: "该模型在其他环境或更早的游戏版本中训练，因此在这里的表现可能不及其原环境。",
     fr: "Ce modèle a été entraîné dans un autre environnement ou sur une version plus ancienne du jeu : il peut donc être moins performant ici que dans son environnement d’origine.",
-    ja: "このモデルは別の環境、または古いバージョンのゲームで学習されているため、ここでは本来の環境より性能が落ちる可能性があります。"
+    ja: "このモデルは別の環境、または古いバージョンのゲームで学習されているため、ここでは本来の環境より性能が落ちる可能性があります。",
+    ru: "Эта модель обучалась в другой среде или на более старой версии игры, поэтому здесь она может играть слабее, чем в родной среде."
   };
   function adaptedMark() {
     var t = esc(ADAPTED_TIP[LANG] || ADAPTED_TIP.en);
@@ -150,11 +162,14 @@
   }
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var RU_MOIS = ["янв.", "февр.", "мар.", "апр.", "мая", "июн.", "июл.", "авг.", "сент.", "окт.", "нояб.", "дек."];
+  var RU_MOIS_LONG = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function longDate(iso) {
     var p = String(iso).split("-");
     if ((ZH || LANG === "ja") && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
     if (LANG === "fr" && p.length === 3) return ((+p[2]) === 1 ? "1er" : +p[2]) + " " + MOIS_LONG[+p[1] - 1] + " " + p[0];
+    if (LANG === "ru" && p.length === 3) return (+p[2]) + " " + RU_MOIS_LONG[+p[1] - 1] + " " + p[0] + " г.";
     return p.length === 3 ? MONTHS_LONG[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
   function medDate(iso) {
@@ -162,6 +177,7 @@
     if (ZH && p.length === 3) return p[0] + "-" + p[1] + "-" + p[2];
     if (LANG === "ja" && p.length === 3) return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日";
     if (LANG === "fr" && p.length === 3) return ((+p[2]) === 1 ? "1er" : +p[2]) + " " + MOIS[+p[1] - 1] + " " + p[0];
+    if (LANG === "ru" && p.length === 3) return (+p[2]) + " " + RU_MOIS[+p[1] - 1] + " " + p[0];
     return p.length === 3 ? MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : esc(iso);
   }
   /* sorting: every column, both ways. The rank number always follows the rating. */
@@ -799,10 +815,17 @@
           share[a] += deck.share || 0;
         });
         order.sort(function (a, b) { return share[b] - share[a] || groups[b].length - groups[a].length || (a < b ? -1 : 1); });
+        function ruDecksWord(n) {
+          var m10 = n % 10, m100 = n % 100;
+          if (m10 === 1 && m100 !== 11) return "колода";
+          if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "колоды";
+          return "колод";
+        }
         body.innerHTML = order.map(function (a) {
           var n = groups[a].length;
+          var dw = LANG === "ru" ? ruDecksWord(n) : T(n === 1 ? "deck" : "decks", "套");
           /* closed by default: only the archetypes and their draw chances show; a click opens the decks */
-          return '<details class="deck-group"><summary><h2 class="arch-head"><span class="arch-chev" aria-hidden="true"></span><span class="arch-title">' + esc(AN[a] || a) + ' <span class="arch-n">' + n + " " + T(n === 1 ? "deck" : "decks", "套") +
+          return '<details class="deck-group"><summary><h2 class="arch-head"><span class="arch-chev" aria-hidden="true"></span><span class="arch-title">' + esc(AN[a] || a) + ' <span class="arch-n">' + n + " " + dw +
             "</span></span>" + (share[a] ? '<span class="arch-share">' + pct(share[a]) + "</span>" : "") + '</h2></summary><ul class="deck-list">' + groups[a].join("") + "</ul></details>";
         }).join("");
       })
