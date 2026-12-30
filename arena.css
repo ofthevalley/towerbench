@@ -640,3 +640,30 @@ tr.is-withdrawn { opacity: 0.58; }
 tr.is-withdrawn td, tr.is-withdrawn .elo, tr.is-withdrawn .rating, tr.is-withdrawn .ci { color: var(--mute, #8b949e) !important; font-weight: 500 !important; }
 tr.is-withdrawn .bci-cell { opacity: 0.55; filter: grayscale(0.7); }
 tr.is-withdrawn:hover { background: transparent !important; }
+
+/* Language switcher in header */
+.social { align-items: center; }
+.social > .lang-menu { position: relative; width: auto; height: auto; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 30px; padding: 0 9px;
+  background: #1a2d62; border: 1px solid #354e8f; border-radius: 4px;
+  color: #e4ecff; font-size: 12px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; list-style: none;
+}
+.lang-btn::-webkit-details-marker { display: none; }
+.lang-btn:hover, .lang-menu[open] .lang-btn { border-color: var(--gold); color: #fff; background: #213775; }
+.lang-btn .icon { width: 14px; height: 14px; }
+.lang-pop {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
+  min-width: 132px; padding: 5px;
+  background: #101f4d; border: 1px solid #354e8f; border-radius: 6px;
+  box-shadow: 0 8px 24px #060e2980;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.lang-pop button {
+  text-align: left; padding: 7px 10px; border-radius: 4px;
+  color: #d7e2ff; font-size: 13px; font-weight: 520; white-space: nowrap;
+}
+.lang-pop button:hover { background: #1e3575; color: #fff; }
+.lang-pop button[aria-checked="true"] { background: #25408a; color: var(--gold); font-weight: 650; }
