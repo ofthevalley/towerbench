@@ -842,16 +842,6 @@
     renderModel(BOARD);
   }
   window.__tbRerender = function () { var c = $("#history-chart"); if (c) render(); };
-
-  if (document.querySelector("#board-body, #model-root")) {
-    fetch(BASE + "data/board.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (b) { BOARD = b; render(); })
-      .catch(function () {
-        var el = $("#board-body") || $("#model-root");
-        if (el) el.innerHTML = '<tr><td colspan="9">' + T("Could not load <code>data/board.json</code>.", "无法加载 <code>data/board.json</code>。") + "</td></tr>";
-      });
-  }
 })();
 
 /* Tooltip for the "!" mark on adapted models. A fixed-position element, so the
