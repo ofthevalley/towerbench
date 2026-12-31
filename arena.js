@@ -26,8 +26,8 @@ function fmtDate(iso) {
   } catch { return String(iso); }
 }
 const boardURL = () => SITE_ROOT;
-const specialistsURL = () => `${SITE_ROOT}specialists.html`;
-const pageURL = k => k === "board" ? SITE_ROOT : `${SITE_ROOT}${k}.html`;
+const specialistsURL = () => `${SITE_ROOT}specialists/`;
+const pageURL = k => k === "board" ? SITE_ROOT : `${SITE_ROOT}${k}/`;
 function deckName(d) { return (L?.decks && L.decks[d.short]) || d.short; }
 function cardName(c) { return (L?.cards && L.cards[c]) || c; }
 const icons = {
@@ -691,7 +691,7 @@ function compare(routeInfo) {
       <section>${esc(t("expected_win"))}</section>
       <div><strong>${fmtRange(top.redRange)}</strong></div></div>` : ""}</div>
       ${lowerHtml}`;
-    history.replaceState(null, "", `${SITE_ROOT}compare.html?a=${a}&b=${b}${isMirror && deck ? "&deck=" + deck.id : ""}`);
+    history.replaceState(null, "", `${pageURL("compare")}?a=${a}&b=${b}${isMirror && deck ? "&deck=" + deck.id : ""}`);
     $("#swap").onclick = () => { [a,b] = [b,a]; render(); };
     $("#a").onchange = e => { if (e.target.value === b) b = a; a = e.target.value; render(); };
     $("#b").onchange = e => { if (e.target.value === a) a = b; b = e.target.value; render(); };
@@ -775,7 +775,7 @@ const simplePages = {
 function matchRoutePath(u) {
   let pathname = u.pathname;
   if (!pathname.startsWith(SITE_ROOT)) return null;
-  const rel = pathname.slice(SITE_ROOT.length).replace(/^\/+/, "").replace(/\/+$/, "");
+  const rel = pathname.slice(SITE_ROOT.length).replace(/^\/+/, "").replace(/\/index\.html$/, "").replace(/\/+$/, "");
   if (rel === "specialists" || rel === "specialists/index.html" || rel === "specialists.html") {
     return { page: "board", boardMode: "specialists" };
   }
@@ -804,8 +804,10 @@ function resolveRoute(url = location.href) {
     if (qid && typeof models !== "undefined" && models?.has(qid)) {
       canonicalUrl = modelURL(models.get(qid));
     }
-  } else if (m.page === "board" && m.boardMode === "specialists" && !u.pathname.endsWith("specialists.html")) {
+  } else if (m.page === "board" && m.boardMode === "specialists" && u.pathname.endsWith("specialists.html")) {
     canonicalUrl = specialistsURL();
+  } else if (m.page && m.page !== "board" && m.page !== "model" && u.pathname.endsWith(".html")) {
+    canonicalUrl = pageURL(m.page) + u.search + u.hash;
   }
   return { ...m, params: u.searchParams, hash, url: u, canonicalUrl };
 }
