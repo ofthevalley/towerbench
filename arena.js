@@ -1,5 +1,9 @@
 const $ = s => document.querySelector(s);
-const BASE = document.documentElement.dataset.base || "";
+const _initHref = (!location.pathname.endsWith("/") && !/\.[^/]+$/.test(location.pathname))
+  ? location.origin + location.pathname + "/" + location.search + location.hash
+  : location.href;
+const ASSET = new URL(document.documentElement.dataset.base || "./", _initHref).pathname;
+const SITE_ROOT = new URL(document.documentElement.dataset.root || "./", _initHref).pathname;
 const LANG_CODES = ["en", "fr", "pt", "ru", "ja", "zh"];
 let locales = null;
 let curLang = "en";
@@ -11,6 +15,19 @@ function t(k, vars = {}) {
   for (const [vk, vv] of Object.entries(vars)) s = s.replaceAll(`{${vk}}`, String(vv));
   return s;
 }
+function fmtDate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return String(iso || "");
+  const [y, m, d] = String(iso).split("-").map(Number);
+  const locMap = { en: "en-US", fr: "fr-FR", pt: "pt-BR", ru: "ru-RU", ja: "ja-JP", zh: "zh-CN" };
+  try {
+    return new Intl.DateTimeFormat(locMap[curLang] || L?.html_lang || "en-US", {
+      month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+    }).format(new Date(Date.UTC(y, m - 1, d)));
+  } catch { return String(iso); }
+}
+const boardURL = () => SITE_ROOT;
+const specialistsURL = () => `${SITE_ROOT}specialists/`;
+const pageURL = k => k === "board" ? SITE_ROOT : `${SITE_ROOT}${k}.html`;
 function deckName(d) { return (L?.decks && L.decks[d.short]) || d.short; }
 function cardName(c) { return (L?.cards && L.cards[c]) || c; }
 const icons = {
@@ -28,8 +45,8 @@ const icons = {
 };
 const icon = k => `<svg aria-hidden="true" class="icon ${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${icons[k]}</svg>`;
 const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const modelURL = m => `model.html?id=${encodeURIComponent(m.id)}`;
-const deckURL = d => `./#${d.slug}`;
+const modelURL = m => `${SITE_ROOT}model/${encodeURIComponent(m.id)}/`;
+const deckURL = d => `${SITE_ROOT}deck/${encodeURIComponent(d.slug)}/`;
 const pct = n => (100*n).toFixed(n < .01 ? 2 : 1) + "%";
 const fmtDur = sec => `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
 const eloWin = gap => 100 / (1 + 10 ** (-gap / 400));
@@ -94,8 +111,8 @@ function mountShell() {
   document.body.innerHTML = `
     <a class="skip" href="#main">${esc(t("skip"))}</a>
     <header><div class="wrap">
-      <a href="./" class="brand"><svg class="brand-mark" width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b01e"/><path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/><path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/><rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/><rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/></svg>Tower<span>Bench</span></a>
-      <nav aria-label="Main">${Object.entries(routes).map(([k,v])=>`<a href="${k==="board"?"./":k+".html"}" data-route="${k}">${esc(v)}</a>`).join("")}
+      <a href="${boardURL()}" class="brand"><svg class="brand-mark" width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2b01e"/><path d="M8 24V8h3v3h3.5V8h3v3H21V8h3v16Z" fill="#16245c"/><path d="M14 24v-4.2a2 2 0 0 1 4 0V24Z" fill="#f2b01e"/><rect x="11.2" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/><rect x="18.6" y="13.5" width="2.2" height="3" rx="1" fill="#f2b01e"/></svg>Tower<span>Bench</span></a>
+      <nav aria-label="Main">${Object.entries(routes).map(([k,v])=>`<a href="${pageURL(k)}" data-route="${k}">${esc(v)}</a>`).join("")}
       </nav>
       <div class="social">
         <details class="lang-menu" id="lang-menu"><summary class="lang-btn" aria-label="${esc(t("lang"))}: ${esc(L.name)}" title="${esc(t("lang"))}">${icon("globe")}<span>${esc(L.short)}</span></summary><div class="lang-pop" role="menu">${langItems}</div></details>
@@ -141,7 +158,7 @@ function card(name, form = "normal") {
   const key = name.replaceAll(".","").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const variant = form==="normal" ? "" : `-${form}`;
   const alt = esc(cardName(name) + (variant ? ` (${form})` : ""));
-  return `<img src="${BASE}assets/cards/${key}${variant}.webp" alt="${alt}" width="156" height="197">`;
+  return `<img src="${ASSET}assets/cards/${key}${variant}.webp" alt="${alt}" width="156" height="197">`;
 }
 
 function cards(d, mini = false) {
@@ -165,6 +182,7 @@ function lineup(d) {
 }
 
 function rating(row) {
+  if (!row || !Number.isFinite(row.elo)) return `<div class="rating"><span class="mute">—</span></div>`;
   return `<div class="rating">${number(row.elo,row.ci)}</div>`;
 }
 
@@ -243,9 +261,15 @@ function ordered(list, {key,dir}) {
   return list.sort((a,b)=>dir*(typeof a[key]==="string" ? a[key].localeCompare(b[key]) : a[key]-b[key]));
 }
 
+function withdrawnReason(m) {
+  if (m.withdrawn_reason === "author_request") return t("withdrawn_author_request");
+  if (m.withdrawn_reason === "unavailable") return t("withdrawn_unavailable");
+  return m.withdrawn_reason || m.broken_reason || t("withdrawn_tip");
+}
+
 function source(m) {
   if (m.broken) {
-    const reason = m.broken_reason || t("unavailable");
+    const reason = m.withdrawn_reason ? withdrawnReason(m) : (m.broken_reason || t("unavailable"));
     return `<span class="get disabled" tabindex="0" data-tip="${esc(reason)}" aria-label="${esc(t("get_model"))}: ${esc(reason)}">${esc(t("get_model"))} ${icon("external")}</span>`;
   }
   return `<a class="get" href="${esc(m.weights||m.repo_url)}" target="_blank" rel="noopener" aria-label="${esc(t("get_model"))}: ${esc(m.name)}">${esc(t("get_model"))} ${icon("external")}</a>`;
@@ -277,9 +301,9 @@ const frontExplain = `<div class="about-grid">
 
 function board(routeInfo) {
   setShell("board", routes.board, [
-    t("updated", {v: data.meta.updated}),
+    t("updated", {v: fmtDate(data.meta.updated)}),
     t("game_version", {v: data.meta.game_version}),
-    { html: `<a class="banner-archive" href="${live}archive.html" target="_blank" rel="noopener">${esc(t("archive"))} ${icon("external")}</a>` }
+    { html: `<a class="banner-archive" href="${pageURL("archive")}">${esc(t("archive"))} ${icon("external")}</a>` }
   ]);
   const tracks = {generalists: t("generalists"), specialists: t("specialists")};
   const hardware = [
@@ -304,25 +328,31 @@ function board(routeInfo) {
   };
   $("#search").oninput = render;
   document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => {
-    navigate(`./#${btn.dataset.tab}`, { scroll: false });
+    navigate(btn.dataset.tab === "specialists" ? specialistsURL() : boardURL(), { scroll: false });
   });
 
-  function applyHash(hash) {
-    const found = data.decks.find(d => d.slug === hash || d.id === hash);
-    if (hash === "main" && mode) return;
+  function applyRoute(info) {
+    const slug = info.deckSlug || info.hash || "";
+    const found = data.decks.find(d => d.slug === slug || d.id === slug);
+    if (info.hash === "main" && !info.deckSlug && !info.boardMode && mode) return;
     if (mode) {
       $("#search").value = "";
       filters.querySelectorAll("input").forEach(el => el.checked = false);
     }
     deck = found;
-    mode = found ? "deck" : Object.hasOwn(tracks, hash) ? hash : "generalists";
+    mode = found ? "deck" : (info.boardMode || (Object.hasOwn(tracks, info.hash) ? info.hash : "generalists"));
     document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === mode));
     order.key = "elo"; order.dir = -1;
     $(".tabs").hidden = mode === "deck";
     $("#deck")?.remove();
     if (mode === "deck") {
-      $(".toolbar").insertAdjacentHTML("afterbegin", `<div id="deck" data-id="${deck.id}"><a href="decks.html">${esc(routes.decks)}</a>${icon("right")}<h2>${esc(deckName(deck))}</h2></div>`);
+      $(".toolbar").insertAdjacentHTML("afterbegin", `<div id="deck" data-id="${deck.id}"><a href="${pageURL("decks")}">${esc(routes.decks)}</a>${icon("right")}<h2>${esc(deckName(deck))}</h2></div>`);
     }
+    document.title = mode === "deck"
+      ? `${deckName(deck)} · TowerBench`
+      : mode === "specialists"
+        ? `${t("specialists")} · TowerBench`
+        : `${routes.board} · TowerBench`;
     document.querySelectorAll("nav a[data-route]").forEach(a => {
       const want = mode === "deck" ? "decks" : "board";
       if (a.dataset.route === want) a.setAttribute("aria-current", "page");
@@ -331,7 +361,11 @@ function board(routeInfo) {
     $("#choice").innerHTML = mode === "deck"
       ? `<div class="deck-choice">${lineup(deck)}<div class="deck-stats"><div class="deck-meta"><strong>${deck.avg_elixir.toFixed(1)}</strong><span>${esc(t("avg_elixir"))}</span></div><div class="deck-meta"><strong>${pct(deck.share)}</strong><span>${esc(t("meta_share"))}</span></div></div></div>`
       : "";
-    $("#about").innerHTML = mode === "deck" ? "" : L.about_html;
+    $("#about").innerHTML = mode === "deck"
+      ? ""
+      : L.about_html
+          .replaceAll('href="evaluation.html"', `href="${pageURL("evaluation")}"`)
+          .replaceAll('href="faq.html"', `href="${pageURL("faq")}"`);
     render();
   }
 
@@ -340,7 +374,9 @@ function board(routeInfo) {
     $("#filters summary span").textContent = selected.length || "";
     const q = $("#search").value;
     let baseList = [...models.values()];
-    if (mode === "specialists") {
+    if (mode === "generalists") {
+      baseList = baseList.filter(m => !m.specialist_only);
+    } else if (mode === "specialists") {
       baseList = baseList.filter(m => m.specialist).map(m => ({...m, ...m.specialist, deck: m.specialist}))
         .sort((a,b) => b.elo - a.elo);
       let sRank = 0;
@@ -358,35 +394,38 @@ function board(routeInfo) {
     if (!list.length) return $("#results").innerHTML = empty("models");
     const ciHead = `<div class="ci-axis board-axis"><span>${axisLo}</span><span class="axis-label">${esc(t("likely_range"))}</span><span>${axisHi}</span></div>`;
     const cols = mode === "specialists"
-      ? [[t("rank"),"rank","rank"],[t("model"),"name","name"],[t("rating"),"elo","elo"],[t("main_deck"),null,"best"],["",null,"links"]]
-      : [[t("rank"),"rank","rank"],[t("model"),"name","name"],[t("rating"),"elo","elo"],[ciHead,null,"bci-col"],["",null,"links"]];
+      ? [[t("rank"),"rank","rank"],[t("model"),"name","name"],[t("deck_rating"),"elo","elo"],[t("main_deck"),null,"best"],["",null,"links"]]
+      : [[t("rank"),"rank","rank"],[t("model"),"name","name"],[mode === "deck" ? t("deck_rating") : t("rating"),"elo","elo"],[ciHead,null,"bci-col"],["",null,"links"]];
     const rows = ordered(list, order).map(m => {
+      const specDeck = mode === "specialists" ? decks.get(m.specialist?.deck_id) : null;
+      const mainCell = mode === "specialists"
+        ? (specDeck
+            ? `<td class="main-preview"><a class="deck" href="${deckURL(specDeck)}">${cards(specDeck,true)}${esc(deckName(specDeck))}</a></td>`
+            : `<td class="main-preview"><span class="deck">${cards(m.deck,true)}${esc(m.deck_name)}</span></td>`)
+        : `<td class="bci-cell">${ciPlot(m, axisLo, span, null, "neutral", ticks)}</td>`;
       if (m.withdrawn) {
-        return `<tr class="is-withdrawn" title="${esc(t("withdrawn_tip"))}">
+        const tip = withdrawnReason(m);
+        return `<tr class="is-withdrawn">
       <td class="rank"><span class="place place-withdrawn" aria-label="${esc(t("unranked"))}">–</span></td>
-      <td><span class="model model-withdrawn" title="${esc(t("withdrawn_tip"))}">${esc(m.name)}</span><small class="author author-withdrawn">${esc(m.author || "")}</small></td>
+      <td><span class="withdrawn-tip-wrap" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(m.name)}: ${esc(tip)}"><span class="model model-withdrawn">${esc(m.name)}</span></span><small class="author author-withdrawn">${esc(m.author || "")}</small></td>
       <td>${rating(m)}</td>
-      ${mode === "specialists"
-        ? `<td class="main-preview"><span class="deck">${cards(m.deck,true)}${esc(m.deck_name)}</span></td>`
-        : `<td class="bci-cell">${ciPlot(m, axisLo, span, null, "neutral", ticks)}</td>`}
-      <td class="links"></td></tr>`;
+      ${mainCell}
+      <td class="links"><span class="get get-withdrawn" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(t("get_model"))}: ${esc(tip)}"><span class="get-withdrawn-label">${esc(t("get_model"))} ${icon("external")}</span></span></td></tr>`;
       }
       return `<tr data-link="${modelURL(m)}">
       <td class="rank"><span class="place r${m.rank}">${m.rank}</span></td>
       <td><a class="model" href="${modelURL(m)}">${esc(m.name)}</a>${modelBadges(m)}<small class="author">${esc(m.author)}</small></td>
       <td>${rating(m)}</td>
-      ${mode === "specialists"
-        ? `<td class="main-preview"><span class="deck">${cards(m.deck,true)}${esc(m.deck_name)}</span></td>`
-        : `<td class="bci-cell">${ciPlot(m, axisLo, span, null, "neutral", ticks)}</td>`}
+      ${mainCell}
       <td class="links">${source(m)}</td></tr>`;
     });
     $("#results").innerHTML = table(cols, rows, order, `board${mode === "specialists" ? " spec-board" : ""}`);
     sorting(order, render);
   }
 
-  applyHash(routeInfo.hash);
+  applyRoute(routeInfo);
   return {
-    updateHash: applyHash,
+    updateRoute: applyRoute,
     cleanup() {
       document.removeEventListener("click", onDocClick);
       document.removeEventListener("keydown", onDocKey);
@@ -395,7 +434,7 @@ function board(routeInfo) {
 }
 
 function explore() {
-  setShell("decks", routes.decks, [t("updated", {v: data.meta.updated}), t("game_version", {v: data.meta.game_version})]);
+  setShell("decks", routes.decks, [t("updated", {v: fmtDate(data.meta.updated)}), t("game_version", {v: data.meta.game_version})]);
   $("#main").innerHTML = strip(searchBox(t("search_decks"))) + `<section id="results"></section>`;
   const order = {key:"share", dir:-1};
   function render() {
@@ -408,11 +447,11 @@ function explore() {
       return `<tr data-link="${deckURL(d)}"><td><a class="model" href="${deckURL(d)}" aria-label="${esc(d._label)}">${esc(d._label)}</a></td>
          <td class="meta-share">${pct(d.share)}</td>
          <td>${lineup(d)}</td>
-         <td><span class="top-model-wrap"><a class="model" href="${modelURL(m)}">${esc(m.name)}</a>${first.unsure?unsureMark():""}</span></td>
+         <td><span class="top-model-wrap"><a class="model" href="${deckURL(d)}">${esc(m.name)}</a>${first.unsure?unsureMark():""}</span></td>
          <td class="elo-cell">${rating(first)}</td></tr>`;
     });
     $("#results").innerHTML = rows.length
-      ? table([[t("deck"),"_label"],[t("meta_share"),"share","share-col"],[t("cards"),null,"cards-col"],[t("top_model"),null,"top-col"],[t("rating"),"top_elo","elo-col"]], rows, order, "explore")
+      ? table([[t("deck"),"_label"],[t("meta_share"),"share","share-col"],[t("cards"),null,"cards-col"],[t("top_model"),null,"top-col"],[t("deck_rating"),"top_elo","elo-col"]], rows, order, "explore")
       : empty("decks");
     sorting(order, render);
   }
@@ -475,16 +514,28 @@ function styleAnalysis(m) {
 }
 
 function profile(routeInfo) {
-  const m = models.get(routeInfo.params.get("id"));
+  const m = models.get(routeInfo.modelId || routeInfo.params.get("id"));
   if (!m) { setShell("model", t("model"), []); $("#main").innerHTML = empty("models"); return; }
   const hasDeckRatings = Array.isArray(m.decks) && m.decks.length > 0;
-  setShell("model", m.name, [m.specialist ? t("generalist_spec") : t("generalist"), t("uploaded", {v: m.released})]);
+  const isSpecOnly = Boolean(m.specialist_only);
+  const roleLabel = isSpecOnly ? t("specialist") : (m.specialist ? t("generalist_spec") : t("generalist"));
+  setShell("model", m.name, [roleLabel, t("uploaded", {v: fmtDate(m.released)})]);
   const order = {key:"elo", dir:-1};
-  const rankBadge = m.rank <= 3
-    ? `<span class="place r${m.rank}">${m.rank}</span>`
-    : `<h2>#${m.rank}</h2>`;
+  let dispRank = m.rank;
+  if (isSpecOnly && m.specialist) {
+    const specOrder = [...models.values()].filter(x => x.specialist && !x.withdrawn).sort((a,b) => b.specialist.elo - a.specialist.elo);
+    const idxS = specOrder.findIndex(x => x.id === m.id);
+    dispRank = idxS >= 0 ? idxS + 1 : null;
+  }
+  const rankBadge = dispRank == null
+    ? `<h2>—</h2>`
+    : (dispRank <= 3 ? `<span class="place r${dispRank}">${dispRank}</span>` : `<h2>#${dispRank}</h2>`);
+  const dispRatingLabel = isSpecOnly ? t("deck_rating") : t("rating");
+  const dispElo = isSpecOnly && m.specialist ? m.specialist.elo : m.elo;
+  const dispCi = isSpecOnly && m.specialist ? m.specialist.ci : m.ci;
+  const specDeck = m.specialist ? decks.get(m.specialist.deck_id) : null;
   const deckSlot = m.specialist
-    ? `<div class="summary-cell summary-main-deck"><small>${esc(t("main_deck"))}</small><div class="summary-val">${lineup(m.specialist)}</div></div>`
+    ? `<div class="summary-cell summary-main-deck"><small>${esc(t("main_deck"))}</small><div class="summary-val">${specDeck ? `<a class="lineup-link" href="${deckURL(specDeck)}" title="${esc(deckName(specDeck))}">${lineup(m.specialist)}</a>` : lineup(m.specialist)}</div></div>`
     : `<div class="summary-cell"><small>${esc(t("top_decks"))}</small><div class="summary-val">${topDecksInline(m, 3)}</div></div>`;
 
   const tabMap = hasDeckRatings
@@ -495,7 +546,7 @@ function profile(routeInfo) {
   $("#main").innerHTML = `<section class="profile">
     <div class="summary">
       <div class="summary-cell summary-rank"><small>${esc(t("rank"))}</small><div class="summary-val">${rankBadge}</div></div>
-      <div class="summary-cell"><small>${esc(t("rating"))}</small><div class="summary-val"><h2>${number(m.elo,m.ci)}</h2></div></div>
+      <div class="summary-cell"><small>${esc(dispRatingLabel)}</small><div class="summary-val"><h2>${number(dispElo,dispCi)}</h2></div></div>
       ${deckSlot}
       <div class="actions">${source(m)}</div>
     </div>
@@ -506,9 +557,9 @@ function profile(routeInfo) {
     $("#results").innerHTML = `<div class="twocol"><section><h2>${esc(t("runtime"))}</h2>${facts([
       [t("parameters"),m.params],[t("runtime"),m.runtime],[t("device"),deviceHint(m)]])}</section>
       <section><h2>${esc(t("model_details"))}</h2>${facts([[t("author"),m.author_url?`<a href="${esc(m.author_url)}" target="_blank" rel="noopener">${esc(m.author)}</a>`:esc(m.author)],
-      [t("eval_games"),m.games_band],[t("source"),m.broken?`<span class="mute">${esc(m.broken_reason||t("unavailable"))}</span>`:`<a href="${esc(m.repo_url)}" target="_blank" rel="noopener">${esc(t("model_repo"))} ${icon("external")}</a>`],
+      [t("eval_games"),m.games_band],[t("source"),m.broken?`<span class="mute">${esc(m.withdrawn_reason?withdrawnReason(m):(m.broken_reason||t("unavailable")))}</span>`:`<a href="${esc(m.repo_url)}" target="_blank" rel="noopener">${esc(t("model_repo"))} ${icon("external")}</a>`],
       [t("license"),esc(m.license||t("none_stated"))],[t("upstream"),esc(m.upstream||"—")],
-      ...(m.specialist?[[t("main_deck"),esc(m.specialist.deck_name)]]:[])])}</section></div>`;
+      ...(m.specialist?[[t("main_deck"),specDeck?`<a href="${deckURL(specDeck)}">${esc(deckName(specDeck))}</a>`:esc(m.specialist.deck_name)]]:[])])}</section></div>`;
   }
 
   function renderDecks() {
@@ -519,12 +570,13 @@ function profile(routeInfo) {
     const list = allCells.filter(r => deckMatch(r, $("#search").value));
     if (!list.length) return $("#results").innerHTML = empty("decks");
     const { axisLo, axisHi, span, ticks } = ciScale(allCells);
-    const refPct = m.elo > axisLo && m.elo < axisHi ? (m.elo-axisLo)/span*100 : null;
-    const label = refPct > 24 && refPct < 76 ? `<span class="ref-tick" style="left:${refPct}%">${esc(t("overall", {v: m.elo}))}</span>` : esc(t("likely_range"));
+    const hasOv = !isSpecOnly && Number.isFinite(m.elo);
+    const refPct = hasOv && m.elo > axisLo && m.elo < axisHi ? (m.elo-axisLo)/span*100 : null;
+    const label = refPct != null && refPct > 24 && refPct < 76 ? `<span class="ref-tick" style="left:${refPct}%">${esc(t("overall", {v: m.elo}))}</span>` : esc(t("likely_range"));
     const ciHeader = `<div class="ci-axis"><span>${axisLo}</span>${label}<span>${axisHi}</span></div>`;
 
     const rows = ordered(list, order).map(r => {
-      const tone = r.elo - r.ci > m.elo ? "above" : r.elo + r.ci < m.elo ? "below" : "neutral";
+      const tone = !hasOv ? "neutral" : (r.elo - r.ci > m.elo ? "above" : r.elo + r.ci < m.elo ? "below" : "neutral");
       return `<tr data-link="${deckURL(r)}">
         <td><a class="deck" href="${deckURL(r)}">${cards(r,true)}${esc(r._label)}</a></td>
         <td class="num"><span class="deck-rank">${r.deck_rank}${rankMark(r)}</span></td>
@@ -535,7 +587,7 @@ function profile(routeInfo) {
     $("#results").innerHTML = table([
       [t("deck"),"_label","deck-col"],
       [t("rank"),"deck_rank","rank-col"],
-      [t("rating"),"elo","elo-col"],
+      [t("deck_rating"),"elo","elo-col"],
       [ciHeader,null,"ci-col"],
       [t("meta_share"),"share","share-col"]
     ], rows, order, "proficiency");
@@ -560,14 +612,18 @@ function compare(routeInfo) {
 
   let a = ids.includes(routeInfo.params.get("a")) ? routeInfo.params.get("a") : ids[0];
   let b = ids.includes(routeInfo.params.get("b")) && routeInfo.params.get("b") !== a ? routeInfo.params.get("b") : ids.find(id => id !== a);
-  let deck = decks.get(routeInfo.params.get("deck"));
-  setShell("compare", routes.compare, [t("updated", {v: data.meta.updated}), t("game_version", {v: data.meta.game_version})]);
+  let deck = decks.get(routeInfo.params.get("deck")) || null;
+  let tabMode = deck ? "mirror" : "ratings";
+  setShell("compare", routes.compare, [t("updated", {v: fmtDate(data.meta.updated)}), t("game_version", {v: data.meta.game_version})]);
   function render() {
     const match = d => {
-      const get = id => d ? models.get(id).decks.find(r => r.deck_id === d.id) : models.get(id);
+      const get = id => {
+        const mod = models.get(id);
+        return d ? (mod?.decks || []).find(r => r.deck_id === d.id) : mod;
+      };
       const l = get(a), r = get(b);
-      if (!l || !r) return null;
-      const delta = l.elo - r.elo, ciDiff = Math.hypot(l.ci, r.ci);
+      if (!l || !r || !Number.isFinite(l.elo) || !Number.isFinite(r.elo)) return null;
+      const delta = l.elo - r.elo, ciDiff = Math.hypot(l.ci || 0, r.ci || 0);
       const blueRange = winRange(delta, ciDiff);
       const redRange = [100 - blueRange[1], 100 - blueRange[0]];
       const mid = Math.max(blueRange[0], Math.min(blueRange[1], Math.round(eloWin(delta))));
@@ -575,10 +631,20 @@ function compare(routeInfo) {
     };
     const opts = ids.map(id => [id, models.get(id).name]);
     const shared = data.decks.filter(d => match(d));
-    if (deck && !shared.includes(deck)) deck = shared[0];
+    if (tabMode === "mirror") {
+      if (!shared.length) deck = null;
+      else if (!deck || !shared.includes(deck)) deck = shared[0];
+    } else {
+      deck = null;
+    }
+    const isMirror = tabMode === "mirror";
     const mirrorOptions = deckOptions.filter(([id]) => shared.some(d => d.id === id));
-    const top = match(deck);
-    const deltas = shared.map(match).sort((u,v) => v.delta - u.delta);
+    const ma = models.get(a), mb = models.get(b);
+    const anySpecOnly = Boolean(ma?.specialist_only || mb?.specialist_only);
+    const showCompareRatings = isMirror ? Boolean(deck) : !anySpecOnly;
+    const top = isMirror ? (deck ? match(deck) : null) : (!anySpecOnly ? match(null) : null);
+    const topLabel = isMirror ? t("deck_rating") : t("overall_rating");
+    const deltas = shared.map(match).filter(Boolean).sort((u,v) => v.delta - u.delta);
     const names = [a,b].map(id => esc(models.get(id).name));
     const extent = Math.max(1,...deltas.map(r=>Math.abs(r.delta)+r.ciDiff));
     const gapBar = r => {
@@ -595,37 +661,48 @@ function compare(routeInfo) {
     const rows = deltas.map(r => {
       const d = decks.get(r.deck_id);
       return `<tr data-link="${deckURL(d)}"><td><a class="deck" href="${deckURL(d)}">${cards(d,true)}${esc(deckName(d))}</a></td>
-        <td class="win-left"><button class="result blue" data-deck="${d.id}"><b>${deck?fmtRange(r.blueRange):r.l.elo}</b></button></td>
-        <td class="scale">${deck?winPlot(r):gapBar(r)}</td>
-        <td class="win-right"><button class="result red" data-deck="${d.id}"><b>${deck?fmtRange(r.redRange):r.r.elo}</b></button></td></tr>`;
+        <td class="win-left"><button class="result blue" data-deck="${d.id}"><b>${isMirror?fmtRange(r.blueRange):r.l.elo}</b></button></td>
+        <td class="scale">${isMirror?winPlot(r):gapBar(r)}</td>
+        <td class="win-right"><button class="result red" data-deck="${d.id}"><b>${isMirror?fmtRange(r.redRange):r.r.elo}</b></button></td></tr>`;
     });
-    $("#main").innerHTML = strip(tabs({ratings: t("skill_gap"), mirror: t("mirror_matchup")}, deck ? "mirror" : "ratings")) + `
+    const mirrorBarHtml = isMirror && deck
+      ? (mirrorOptions.length > 1
+          ? `<div class="mirror-bar">${select("mirror",t("mirror_deck"),mirrorOptions,deck.id)}</div>`
+          : `<div class="mirror-bar mirror-single"><strong>${esc(deckName(deck))}</strong></div>`)
+      : "";
+    const showTable = shared.length > 0 && (!isMirror || shared.length > 1);
+    const lowerHtml = shared.length === 0
+      ? `<div class="empty" role="status">${esc(t("no_shared_decks"))}</div>`
+      : (showTable ? table([
+          [t("shared_deck")],
+          [`<span class="blue">${esc(isMirror?t("win_rate"):t("deck_rating"))}</span>`,null,"win-left"],
+          [isMirror ? `<div class="opponents percent-axis"><strong>0%</strong><strong>50%</strong><strong>100%</strong></div>`
+                : `<div class="opponents"><span>${names[0]}</span><strong>+0</strong><span>${names[1]}</span></div>`,null,"scale"],
+          [`<span class="red">${esc(isMirror?t("win_rate"):t("deck_rating"))}</span>`,null,"win-right"]
+        ], rows, null, "matchups") : "");
+    $("#main").innerHTML = strip(tabs({ratings: t("skill_gap"), mirror: t("mirror_matchup")}, tabMode)) + `
       <div class="versus">
-      ${deck ? `<div class="mirror-bar">${select("mirror",t("mirror_deck"),mirrorOptions,deck.id)}</div><div class="mirror-tray">${lineup(deck)}</div>` : ""}
+      ${isMirror && deck ? `${mirrorBarHtml}<div class="mirror-tray">${lineup(deck)}</div>` : ""}
       <div class="pick">${select("a",t("first_model"),opts,a)}
       <button id="swap" aria-label="${esc(t("swap_models"))}">${icon("swap")}</button>${select("b",t("second_model"),opts,b)}</div>
-      <div class="compare-ratings">${rating(top.l)}<span>${esc(deck?t("deck_rating"):t("overall_rating"))}</span>${rating(top.r)}</div>
-      ${deck?`<div class="forecast"><div><strong>${fmtRange(top.blueRange)}</strong></div>
+      ${showCompareRatings && top ? `<div class="compare-ratings">${rating(top.l)}<span>${esc(topLabel)}</span>${rating(top.r)}</div>` : ""}
+      ${isMirror && deck && top ? `<div class="balance" style="--split:${top.mid}%"></div>
+      <div class="forecast"><div><strong>${fmtRange(top.blueRange)}</strong></div>
       <section>${esc(t("expected_win"))}</section>
-      <div><strong>${fmtRange(top.redRange)}</strong></div></div>
-      <div class="balance" style="--split:${top.mid}%"></div>`:""}</div>
-      ${table([
-        [t("shared_deck")],
-        [`<span class="blue">${esc(deck?t("win_rate"):t("rating"))}</span>`,null,"win-left"],
-        [deck ? `<div class="opponents percent-axis"><strong>0%</strong><strong>50%</strong><strong>100%</strong></div>`
-              : `<div class="opponents"><span>${names[0]}</span><strong>+0</strong><span>${names[1]}</span></div>`,null,"scale"],
-        [`<span class="red">${esc(deck?t("win_rate"):t("rating"))}</span>`,null,"win-right"]
-      ], rows, null, "matchups")}`;
-    history.replaceState(null, "", `compare.html?a=${a}&b=${b}${deck ? "&deck=" + deck.id : ""}`);
+      <div><strong>${fmtRange(top.redRange)}</strong></div></div>` : ""}</div>
+      ${lowerHtml}`;
+    history.replaceState(null, "", `${SITE_ROOT}compare.html?a=${a}&b=${b}${isMirror && deck ? "&deck=" + deck.id : ""}`);
     $("#swap").onclick = () => { [a,b] = [b,a]; render(); };
     $("#a").onchange = e => { if (e.target.value === b) b = a; a = e.target.value; render(); };
     $("#b").onchange = e => { if (e.target.value === a) a = b; b = e.target.value; render(); };
-    if (deck) $("#mirror").onchange = e => { deck = decks.get(e.target.value); render(); };
+    if (isMirror && $("#mirror")) $("#mirror").onchange = e => { deck = decks.get(e.target.value); render(); };
     document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => {
-      deck = btn.dataset.tab === "mirror" ? deck || data.decks[0] : null;
+      tabMode = btn.dataset.tab === "mirror" ? "mirror" : "ratings";
+      deck = tabMode === "mirror" ? (deck || shared[0] || null) : null;
       render();
     });
     document.querySelectorAll("[data-deck]").forEach(btn => btn.onclick = () => {
+      tabMode = "mirror";
       deck = decks.get(btn.dataset.deck);
       render();
       window.scrollTo(0, 0);
@@ -637,7 +714,7 @@ function compare(routeInfo) {
 function evaluation() {
   setShell("evaluation", routes.evaluation, []);
   $("#main").innerHTML = L.eval_html
-    .replaceAll("{{UPDATED}}", esc(data.meta.updated))
+    .replaceAll("{{UPDATED}}", esc(fmtDate(data.meta.updated)))
     .replaceAll("{{ENGINE_TAG}}", esc(data.meta.engine_tag))
     .replaceAll("{{ENGINE_COMMIT}}", esc(data.meta.engine_commit))
     .replaceAll("{{DATA_VERSION}}", esc(data.meta.data_version));
@@ -645,12 +722,39 @@ function evaluation() {
 
 function faq() {
   setShell("faq", routes.faq, []);
-  $("#main").innerHTML = L.faq_html.replaceAll("{{LIVE}}", live);
+  $("#main").innerHTML = L.faq_html
+    .replaceAll("{{LIVE}}archive.html", pageURL("archive"))
+    .replaceAll("{{LIVE}}", live);
+}
+
+let cachedVersions = null;
+function archive() {
+  setShell("archive", t("archive"), [
+    t("updated", {v: fmtDate(data.meta.updated)}),
+    t("game_version", {v: data.meta.game_version})
+  ], "board");
+  const renderList = list => {
+    const items = (list || []).filter(v => !v.current);
+    $("#main").innerHTML = `<article class="doc-page">
+      <p>${esc(t("archive_intro"))}</p>
+      <ul class="spec-list archive-list">
+        ${items.map(v => `<li><a href="${ASSET}${encodeURIComponent(v.dir)}/index.html">${esc(v.label)}</a>${v.frozen ? ` <span class="mute">· ${esc(t("archive_frozen", {v: fmtDate(v.frozen)}))}</span>` : ""}</li>`).join("")}
+      </ul>
+    </article>`;
+  };
+  if (cachedVersions) { renderList(cachedVersions); return; }
+  fetch(`${ASSET}versions.json`).then(r => r.json()).then(list => {
+    cachedVersions = list;
+    if (activePage === "archive") renderList(list);
+  }).catch(() => renderList([
+    { dir: "v17.456.261210", label: "Season 90 (Dec 10)", current: false, frozen: "2026-12-13" },
+    { dir: "v16.635.8", label: "Season 89 (Nov 3)", current: false, frozen: "2026-12-11" }
+  ]));
 }
 
 // Client-side SPA router: keeps header/banner/footer & data mounted across navigation
-const views = { board, model: profile, decks: explore, compare, evaluation, faq };
-const fileToPage = {
+const views = { board, model: profile, decks: explore, compare, evaluation, faq, archive };
+const simplePages = {
   "": "board",
   "index": "board",
   "index.html": "board",
@@ -664,31 +768,67 @@ const fileToPage = {
   "evaluation.html": "evaluation",
   "faq": "faq",
   "faq.html": "faq",
+  "archive": "archive",
+  "archive.html": "archive",
 };
+
+function matchRoutePath(u) {
+  let pathname = u.pathname;
+  if (!pathname.startsWith(SITE_ROOT)) return null;
+  const rel = pathname.slice(SITE_ROOT.length).replace(/^\/+/, "").replace(/\/+$/, "");
+  if (rel === "specialists" || rel === "specialists/index.html" || rel === "specialists.html") {
+    return { page: "board", boardMode: "specialists" };
+  }
+  const deckM = rel.match(/^deck\/([^/]+)(?:\/index\.html)?$/);
+  if (deckM) return { page: "board", boardMode: "deck", deckSlug: decodeURIComponent(deckM[1]) };
+  const modelM = rel.match(/^model\/([^/]+)(?:\/index\.html)?$/);
+  if (modelM) return { page: "model", modelId: decodeURIComponent(modelM[1]) };
+  if (Object.hasOwn(simplePages, rel)) return { page: simplePages[rel] };
+  return null;
+}
 
 function resolveRoute(url = location.href) {
   const u = new URL(url, location.href);
-  const seg = u.pathname.split("/").pop() || "";
-  const page = Object.hasOwn(fileToPage, seg) ? fileToPage[seg] : "board";
-  return { page, params: u.searchParams, hash: decodeURIComponent(u.hash.slice(1)), url: u };
+  const m = matchRoutePath(u) || { page: "board" };
+  const hash = decodeURIComponent(u.hash.slice(1));
+  let canonicalUrl = null;
+  if (m.page === "board" && !m.boardMode && hash) {
+    if (hash === "specialists") {
+      canonicalUrl = specialistsURL();
+    } else if (typeof data !== "undefined" && data?.decks) {
+      const found = data.decks.find(d => d.slug === hash || d.id === hash);
+      if (found) canonicalUrl = deckURL(found);
+    }
+  } else if (m.page === "model" && !m.modelId) {
+    const qid = u.searchParams.get("id");
+    if (qid && typeof models !== "undefined" && models?.has(qid)) {
+      canonicalUrl = modelURL(models.get(qid));
+    }
+  } else if (m.page === "board" && m.boardMode === "specialists" && u.pathname.endsWith("specialists.html")) {
+    canonicalUrl = specialistsURL();
+  }
+  return { ...m, params: u.searchParams, hash, url: u, canonicalUrl };
 }
 
 function isInternalRoute(href) {
   if (!href || href.startsWith("mailto:") || href.startsWith("javascript:")) return false;
   const u = new URL(href, location.href);
   if (u.origin !== location.origin) return false;
-  const seg = u.pathname.split("/").pop() || "";
-  return Object.hasOwn(fileToPage, seg);
+  return matchRoutePath(u) !== null;
 }
 
 let activeView = null;
 let activePage = null;
 
 function renderRoute({ scroll = true } = {}) {
-  const info = resolveRoute();
-  if (info.page === "board" && activePage === "board" && activeView?.updateHash) {
-    activeView.updateHash(info.hash);
-    if (scroll && info.hash && info.hash !== "generalists" && info.hash !== "specialists") window.scrollTo(0, 0);
+  let info = resolveRoute();
+  if (info.canonicalUrl && info.canonicalUrl !== (location.pathname + location.search + location.hash)) {
+    history.replaceState(null, "", info.canonicalUrl);
+    info = resolveRoute();
+  }
+  if (info.page === "board" && activePage === "board" && activeView?.updateRoute) {
+    activeView.updateRoute(info);
+    if (scroll && (info.deckSlug || (info.hash && info.hash !== "generalists" && info.hash !== "specialists"))) window.scrollTo(0, 0);
     return;
   }
   activeView?.cleanup?.();
@@ -733,14 +873,14 @@ document.addEventListener("click", e => {
 
 window.addEventListener("popstate", () => renderRoute({ scroll: false }));
 window.addEventListener("hashchange", () => {
-  if (activePage === "board" && activeView?.updateHash) {
-    activeView.updateHash(resolveRoute().hash);
+  if (activePage === "board" && activeView?.updateRoute) {
+    activeView.updateRoute(resolveRoute());
   }
 });
 
 const [data, loadedLocales] = await Promise.all([
-  fetch(`${BASE}mock_data.json`).then(r => r.json()),
-  fetch(`${BASE}locales.json`).then(r => r.json())
+  fetch(`${ASSET}mock_data.json`).then(r => r.json()),
+  fetch(`${ASSET}locales.json`).then(r => r.json())
 ]).catch(error => {
   document.body.textContent = "Could not load TowerBench data.";
   throw error;
