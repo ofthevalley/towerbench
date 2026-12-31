@@ -4,6 +4,8 @@ const _initHref = (!location.pathname.endsWith("/") && !/\.[^/]+$/.test(location
   : location.href;
 const ASSET = new URL(document.documentElement.dataset.base || "./", _initHref).pathname;
 const SITE_ROOT = new URL(document.documentElement.dataset.root || "./", _initHref).pathname;
+const _fav = document.querySelector('link[rel="icon"]');
+if (_fav) _fav.setAttribute("href", `${ASSET}assets/favicon.svg`);
 const LANG_CODES = ["en", "fr", "pt", "ru", "ja", "zh"];
 let locales = null;
 let curLang = "en";
@@ -267,12 +269,14 @@ function withdrawnReason(m) {
   return m.withdrawn_reason || m.broken_reason || t("withdrawn_tip");
 }
 
-function source(m) {
+function source(m, rankOverride = null) {
   if (m.broken) {
     const reason = m.withdrawn_reason ? withdrawnReason(m) : (m.broken_reason || t("unavailable"));
     return `<span class="get disabled" tabindex="0" data-tip="${esc(reason)}" aria-label="${esc(t("get_model"))}: ${esc(reason)}">${esc(t("get_model"))} ${icon("external")}</span>`;
   }
-  return `<a class="get" href="${esc(m.weights||m.repo_url)}" target="_blank" rel="noopener" aria-label="${esc(t("get_model"))}: ${esc(m.name)}">${esc(t("get_model"))} ${icon("external")}</a>`;
+  const rk = rankOverride ?? m.rank ?? 0;
+  const rankAttr = Number.isFinite(rk) && rk > 0 ? ` data-ev-rank="${rk}"` : "";
+  return `<a class="get" href="${esc(m.weights||m.repo_url)}" target="_blank" rel="noopener" data-ev="model_repo" data-ev-target="${esc(m.name)}"${rankAttr} aria-label="${esc(t("get_model"))}: ${esc(m.name)}">${esc(t("get_model"))} ${icon("external")}</a>`;
 }
 
 function topDecksInline(m, limit = 2) {
@@ -548,16 +552,17 @@ function profile(routeInfo) {
       <div class="summary-cell summary-rank"><small>${esc(t("rank"))}</small><div class="summary-val">${rankBadge}</div></div>
       <div class="summary-cell"><small>${esc(dispRatingLabel)}</small><div class="summary-val"><h2>${number(dispElo,dispCi)}</h2></div></div>
       ${deckSlot}
-      <div class="actions">${source(m)}</div>
+      <div class="actions">${source(m, dispRank)}</div>
     </div>
     </section>${strip(tabs(tabMap, initialTab)+`<div class="actions" id="tools" ${initialTab==="decks"?"":"hidden"}>${searchBox(t("search_decks"))}</div>`)}
     <section id="results"></section>`;
 
   function renderInfo() {
+    const rkAttr = Number.isFinite(dispRank) && dispRank > 0 ? ` data-ev-rank="${dispRank}"` : "";
     $("#results").innerHTML = `<div class="twocol"><section><h2>${esc(t("runtime"))}</h2>${facts([
       [t("parameters"),m.params],[t("runtime"),m.runtime],[t("device"),deviceHint(m)]])}</section>
-      <section><h2>${esc(t("model_details"))}</h2>${facts([[t("author"),m.author_url?`<a href="${esc(m.author_url)}" target="_blank" rel="noopener">${esc(m.author)}</a>`:esc(m.author)],
-      [t("eval_games"),m.games_band],[t("source"),m.broken?`<span class="mute">${esc(m.withdrawn_reason?withdrawnReason(m):(m.broken_reason||t("unavailable")))}</span>`:`<a href="${esc(m.repo_url)}" target="_blank" rel="noopener">${esc(t("model_repo"))} ${icon("external")}</a>`],
+      <section><h2>${esc(t("model_details"))}</h2>${facts([[t("author"),m.author_url?`<a href="${esc(m.author_url)}" target="_blank" rel="noopener" data-ev="author" data-ev-target="${esc(m.author)}"${rkAttr}>${esc(m.author)}</a>`:esc(m.author)],
+      [t("eval_games"),m.games_band],[t("source"),m.broken?`<span class="mute">${esc(m.withdrawn_reason?withdrawnReason(m):(m.broken_reason||t("unavailable")))}</span>`:`<a href="${esc(m.repo_url)}" target="_blank" rel="noopener" data-ev="model_repo" data-ev-target="${esc(m.name)}"${rkAttr}>${esc(t("model_repo"))} ${icon("external")}</a>`],
       [t("license"),esc(m.license||t("none_stated"))],[t("upstream"),esc(m.upstream||"—")],
       ...(m.specialist?[[t("main_deck"),specDeck?`<a href="${deckURL(specDeck)}">${esc(deckName(specDeck))}</a>`:esc(m.specialist.deck_name)]]:[])])}</section></div>`;
   }
@@ -872,6 +877,65 @@ document.addEventListener("click", e => {
     navigate(row.dataset.link);
   }
 });
+
+/* Cookieless, first-party aggregate outbound click counter (respects DNT/GPC; links untouched). */
+function currentBoardContext() {
+  const info = resolveRoute();
+  if (info.page === "board") {
+    if (info.boardMode === "deck" && info.deckSlug) return `deck:${info.deckSlug}`;
+    if (info.boardMode === "specialists") return "specialists";
+    return "generalists";
+  }
+  if (info.page === "model") {
+    const id = info.modelId || info.params.get("id") || "";
+    return id ? `model:${id}` : "model";
+  }
+  return info.page || "generalists";
+}
+
+function sendClickBeacon(ev, target, dest, board, rank = 0) {
+  if (location.hostname !== "ofthevalley.cc") return;
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const qs = new URLSearchParams({
+    e: ev,
+    t: String(target || "").trim().slice(0, 100),
+    u: String(dest || "").trim().slice(0, 120),
+    b: String(board || "generalists").slice(0, 60),
+    l: String(curLang || document.documentElement.lang || "en").slice(0, 8).toLowerCase()
+  });
+  if (rank > 0) qs.set("r", String(rank));
+  const ep = "/towerbench/_ev?" + qs.toString();
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon(ep);
+  } else if (window.fetch) {
+    fetch(ep, { method: "POST", keepalive: true }).catch(() => {});
+  }
+}
+
+function trackOutboundClick(e) {
+  if (e.type === "auxclick" && e.button !== 1) return;
+  const a = e.target?.closest?.("a[href]");
+  if (!a) return;
+  const rawHref = a.getAttribute("href") || "";
+  if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("javascript:")) return;
+  let url;
+  try { url = new URL(a.href, location.href); } catch { return; }
+  const isMailto = url.protocol === "mailto:";
+  const isHttp = url.protocol === "http:" || url.protocol === "https:";
+  if (!isHttp && !isMailto) return;
+  const isExternal = isMailto || url.origin !== location.origin || !url.pathname.startsWith("/towerbench/");
+  if (!isExternal && !a.dataset.ev) return;
+  const dest = isMailto
+    ? `mailto:${url.pathname}`
+    : (url.host + url.pathname).replace(/\/$/, "");
+  const ev = a.dataset.ev || "outbound";
+  const target = a.dataset.evTarget || a.getAttribute("aria-label") || a.getAttribute("title") || (a.textContent || "").trim() || dest;
+  const rank = parseInt(a.dataset.evRank || "0", 10) || 0;
+  sendClickBeacon(ev, target, dest, currentBoardContext(), rank);
+}
+
+document.addEventListener("click", trackOutboundClick);
+document.addEventListener("auxclick", trackOutboundClick);
 
 window.addEventListener("popstate", () => renderRoute({ scroll: false }));
 window.addEventListener("hashchange", () => {
