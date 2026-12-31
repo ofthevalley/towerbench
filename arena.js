@@ -26,7 +26,7 @@ function fmtDate(iso) {
   } catch { return String(iso); }
 }
 const boardURL = () => SITE_ROOT;
-const specialistsURL = () => `${SITE_ROOT}specialists/`;
+const specialistsURL = () => `${SITE_ROOT}specialists.html`;
 const pageURL = k => k === "board" ? SITE_ROOT : `${SITE_ROOT}${k}.html`;
 function deckName(d) { return (L?.decks && L.decks[d.short]) || d.short; }
 function cardName(c) { return (L?.cards && L.cards[c]) || c; }
@@ -804,7 +804,7 @@ function resolveRoute(url = location.href) {
     if (qid && typeof models !== "undefined" && models?.has(qid)) {
       canonicalUrl = modelURL(models.get(qid));
     }
-  } else if (m.page === "board" && m.boardMode === "specialists" && u.pathname.endsWith("specialists.html")) {
+  } else if (m.page === "board" && m.boardMode === "specialists" && !u.pathname.endsWith("specialists.html")) {
     canonicalUrl = specialistsURL();
   }
   return { ...m, params: u.searchParams, hash, url: u, canonicalUrl };
