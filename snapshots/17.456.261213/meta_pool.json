@@ -1,50 +1,282 @@
 {
-  "updated_at": "2026-12-30T17:49:26Z",
+  "schema_version": 1,
+  "snapshot_id": "17.456.261213-20261231",
+  "game_data": "17.456.261213",
+  "updated_at": "2026-12-31T16:54:45Z",
+  "published_at": "2026-12-31T16:54:45Z",
+  "deck_count": 45,
   "weights": {
-    "royal-hogs": 0.093063,
-    "minion-giant": 0.082368,
-    "ram-rider": 0.071065,
-    "x-bow": 0.053628,
-    "goblin-drill": 0.052107,
-    "electro-giant": 0.046202,
-    "golem": 0.042629,
-    "log-bait": 0.039258,
-    "bridge-spam": 0.038396,
-    "pekka-ram-rider": 0.037788,
-    "suspicious-bush-bait": 0.031933,
-    "lava-hound": 0.029931,
-    "royal-recruits": 0.029551,
-    "elixir-golem": 0.029298,
-    "royal-giant": 0.026687,
-    "mk-ram-rider": 0.023899,
-    "giant-graveyard": 0.022455,
-    "pekka-bridge-spam": 0.020681,
-    "hog-26": 0.019718,
-    "hyperbait": 0.019616,
-    "pump-bridge-spam": 0.019287,
-    "mortar": 0.017817,
-    "giant-sparky": 0.016702,
-    "hog-eq": 0.01655,
-    "mk-wall-breakers": 0.013001,
-    "balloon-freeze": 0.012292,
-    "miner-balloon": 0.011988,
-    "lava-loon": 0.011785,
-    "mk-hog": 0.009986,
-    "goblin-giant": 0.007806,
-    "hog-freeze": 0.006539,
-    "graveyard-freeze": 0.006235,
-    "miner-wall-breakers": 0.005753,
-    "giant-double-prince": 0.005246,
-    "lumber-loon": 0.005094,
-    "splashyard": 0.004258,
-    "graveyard-cycle": 0.003548,
-    "hog-exe-nado": 0.003168,
-    "three-musketeers": 0.003067,
-    "gob-giant-sparky": 0.002636,
-    "pump-bow": 0.002458,
-    "giant-balloon": 0.001546,
-    "ice-bow": 0.001495,
-    "miner-rocket": 0.000887,
-    "rocket-cycle": 0.000583
-  }
+    "royal-hogs": 0.0979,
+    "minion-giant": 0.1058,
+    "ram-rider": 0.0688,
+    "x-bow": 0.0484,
+    "goblin-drill": 0.0617,
+    "electro-giant": 0.0408,
+    "golem": 0.0338,
+    "log-bait": 0.0483,
+    "bridge-spam": 0.0329,
+    "pekka-ram-rider": 0.0336,
+    "suspicious-bush-bait": 0.0321,
+    "lava-hound": 0.0316,
+    "royal-recruits": 0.0299,
+    "elixir-golem": 0.015,
+    "royal-giant": 0.0352,
+    "mk-ram-rider": 0.0378,
+    "giant-graveyard": 0.0283,
+    "pekka-bridge-spam": 0.0182,
+    "hog-26": 0.0106,
+    "hyperbait": 0.0177,
+    "pump-bridge-spam": 0.0139,
+    "mortar": 0.013,
+    "giant-sparky": 0.0099,
+    "hog-eq": 0.0156,
+    "mk-wall-breakers": 0.0052,
+    "balloon-freeze": 0.0099,
+    "miner-balloon": 0.0056,
+    "lava-loon": 0.013,
+    "mk-hog": 0.015,
+    "goblin-giant": 0.0072,
+    "hog-freeze": 0.0078,
+    "graveyard-freeze": 0.0023,
+    "miner-wall-breakers": 0.0099,
+    "giant-double-prince": 0.0066,
+    "lumber-loon": 0.0022,
+    "splashyard": 0.0057,
+    "graveyard-cycle": 0.0055,
+    "hog-exe-nado": 0.0047,
+    "three-musketeers": 0.0029,
+    "gob-giant-sparky": 0.0023,
+    "pump-bow": 0.0023,
+    "giant-balloon": 0.0036,
+    "ice-bow": 0.0035,
+    "miner-rocket": 0.002,
+    "rocket-cycle": 0.002
+  },
+  "decks": [
+    {
+      "slug": "royal-hogs",
+      "name": "Royal Hogs",
+      "weight": 0.0979
+    },
+    {
+      "slug": "minion-giant",
+      "name": "Minion Giant",
+      "weight": 0.1058
+    },
+    {
+      "slug": "ram-rider",
+      "name": "Ram Rider",
+      "weight": 0.0688
+    },
+    {
+      "slug": "x-bow",
+      "name": "X-Bow",
+      "weight": 0.0484
+    },
+    {
+      "slug": "goblin-drill",
+      "name": "Goblin Drill",
+      "weight": 0.0617
+    },
+    {
+      "slug": "electro-giant",
+      "name": "Electro Giant",
+      "weight": 0.0408
+    },
+    {
+      "slug": "golem",
+      "name": "Golem",
+      "weight": 0.0338
+    },
+    {
+      "slug": "log-bait",
+      "name": "Classic Log Bait",
+      "weight": 0.0483
+    },
+    {
+      "slug": "bridge-spam",
+      "name": "Bridge Spam",
+      "weight": 0.0329
+    },
+    {
+      "slug": "pekka-ram-rider",
+      "name": "PEKKA Ram Rider",
+      "weight": 0.0336
+    },
+    {
+      "slug": "suspicious-bush-bait",
+      "name": "Suspicious Bush Bait",
+      "weight": 0.0321
+    },
+    {
+      "slug": "lava-hound",
+      "name": "Lava Hound",
+      "weight": 0.0316
+    },
+    {
+      "slug": "royal-recruits",
+      "name": "Royal Recruits",
+      "weight": 0.0299
+    },
+    {
+      "slug": "elixir-golem",
+      "name": "Elixir Golem",
+      "weight": 0.015
+    },
+    {
+      "slug": "royal-giant",
+      "name": "Royal Giant",
+      "weight": 0.0352
+    },
+    {
+      "slug": "mk-ram-rider",
+      "name": "MK Ram Rider",
+      "weight": 0.0378
+    },
+    {
+      "slug": "giant-graveyard",
+      "name": "Giant Graveyard",
+      "weight": 0.0283
+    },
+    {
+      "slug": "pekka-bridge-spam",
+      "name": "PEKKA Bridge Spam",
+      "weight": 0.0182
+    },
+    {
+      "slug": "hog-26",
+      "name": "Hog 2.6",
+      "weight": 0.0106
+    },
+    {
+      "slug": "hyperbait",
+      "name": "Hyperbait",
+      "weight": 0.0177
+    },
+    {
+      "slug": "pump-bridge-spam",
+      "name": "Pump Bridge Spam",
+      "weight": 0.0139
+    },
+    {
+      "slug": "mortar",
+      "name": "Mortar",
+      "weight": 0.013
+    },
+    {
+      "slug": "giant-sparky",
+      "name": "Giant Sparky",
+      "weight": 0.0099
+    },
+    {
+      "slug": "hog-eq",
+      "name": "Hog EQ",
+      "weight": 0.0156
+    },
+    {
+      "slug": "mk-wall-breakers",
+      "name": "MK Wall Breakers",
+      "weight": 0.0052
+    },
+    {
+      "slug": "balloon-freeze",
+      "name": "Balloon Freeze",
+      "weight": 0.0099
+    },
+    {
+      "slug": "miner-balloon",
+      "name": "Miner Balloon",
+      "weight": 0.0056
+    },
+    {
+      "slug": "lava-loon",
+      "name": "Lava Loon",
+      "weight": 0.013
+    },
+    {
+      "slug": "mk-hog",
+      "name": "MK Hog",
+      "weight": 0.015
+    },
+    {
+      "slug": "goblin-giant",
+      "name": "Goblin Giant",
+      "weight": 0.0072
+    },
+    {
+      "slug": "hog-freeze",
+      "name": "Hog Freeze",
+      "weight": 0.0078
+    },
+    {
+      "slug": "graveyard-freeze",
+      "name": "Graveyard Freeze",
+      "weight": 0.0023
+    },
+    {
+      "slug": "miner-wall-breakers",
+      "name": "Miner Wall Breakers",
+      "weight": 0.0099
+    },
+    {
+      "slug": "giant-double-prince",
+      "name": "Giant Double Prince",
+      "weight": 0.0066
+    },
+    {
+      "slug": "lumber-loon",
+      "name": "Lumber Loon",
+      "weight": 0.0022
+    },
+    {
+      "slug": "splashyard",
+      "name": "Splashyard",
+      "weight": 0.0057
+    },
+    {
+      "slug": "graveyard-cycle",
+      "name": "Graveyard Cycle",
+      "weight": 0.0055
+    },
+    {
+      "slug": "hog-exe-nado",
+      "name": "Hog Exe Nado",
+      "weight": 0.0047
+    },
+    {
+      "slug": "three-musketeers",
+      "name": "3M",
+      "weight": 0.0029
+    },
+    {
+      "slug": "gob-giant-sparky",
+      "name": "Gob Giant Sparky",
+      "weight": 0.0023
+    },
+    {
+      "slug": "pump-bow",
+      "name": "Pump Bow",
+      "weight": 0.0023
+    },
+    {
+      "slug": "giant-balloon",
+      "name": "Giant Balloon",
+      "weight": 0.0036
+    },
+    {
+      "slug": "ice-bow",
+      "name": "Ice Bow",
+      "weight": 0.0035
+    },
+    {
+      "slug": "miner-rocket",
+      "name": "Miner Rocket",
+      "weight": 0.002
+    },
+    {
+      "slug": "rocket-cycle",
+      "name": "Rocket Cycle",
+      "weight": 0.002
+    }
+  ]
 }
